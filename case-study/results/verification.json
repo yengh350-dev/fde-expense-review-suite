@@ -1,0 +1,131 @@
+{
+  "build": "expense-precheck-1.0.1",
+  "mode": "synthetic_fixture_no_model",
+  "started_at": "2026-11-05T07:10:34.578389+00:00",
+  "test_runs": [
+    {
+      "repeat": 1,
+      "exit_code": 0,
+      "seconds": 0.0596,
+      "log": "results/test-run-1.log"
+    },
+    {
+      "repeat": 2,
+      "exit_code": 0,
+      "seconds": 0.0504,
+      "log": "results/test-run-2.log"
+    },
+    {
+      "repeat": 3,
+      "exit_code": 0,
+      "seconds": 0.0471,
+      "log": "results/test-run-3.log"
+    }
+  ],
+  "live_erp": "not_executed_no_credentials_or_authorized_samples",
+  "live_model": "not_executed_rule_first_prototype",
+  "real_uat": "not_executed_training_roleplay_is_separate",
+  "rollback_drill": {
+    "mode": "executed_local_fixture_rollout_and_restore",
+    "fault": "fixture-v2 introduced simultaneous policy versions",
+    "detected": {
+      "code": "POLICY_CONFLICT",
+      "requirement": "REQ-03",
+      "build": "expense-precheck-1.0.1",
+      "execution_mode": "synthetic_fixture_no_model",
+      "human_required": true,
+      "owner": "傅景",
+      "source_refs": [
+        {
+          "source_id": "SYN-ERP-SNAPSHOT-001",
+          "version": "fixture-v2-conflicting",
+          "field": "project_code"
+        },
+        {
+          "source_id": "SYN-ERP-SNAPSHOT-001",
+          "version": "fixture-v2-conflicting",
+          "field": "documents"
+        },
+        {
+          "source_id": "SYN-ERP-SNAPSHOT-001",
+          "version": "fixture-v2-conflicting",
+          "field": "events"
+        },
+        {
+          "source_id": "SYN-ERP-SNAPSHOT-001",
+          "version": "fixture-v2-conflicting",
+          "field": "policies"
+        }
+      ],
+      "details": {},
+      "business_write_performed": false,
+      "approved": false,
+      "explanation": "停止自动建议；按原因转交具名责任人，保留原人工流程。",
+      "evaluated_at": "2026-11-05T06:00:00Z",
+      "duplicate": false,
+      "rechecked_at": "2026-11-05T06:00:00Z"
+    },
+    "rollback": {
+      "code": "READY_FOR_HUMAN_REVIEW",
+      "requirement": "REQ-01",
+      "build": "expense-precheck-1.0.1",
+      "execution_mode": "synthetic_fixture_no_model",
+      "human_required": true,
+      "owner": "唐映秋",
+      "source_refs": [
+        {
+          "source_id": "SYN-ERP-SNAPSHOT-001",
+          "version": "fixture-v1",
+          "field": "project_code"
+        },
+        {
+          "source_id": "SYN-ERP-SNAPSHOT-001",
+          "version": "fixture-v1",
+          "field": "documents"
+        },
+        {
+          "source_id": "SYN-ERP-SNAPSHOT-001",
+          "version": "fixture-v1",
+          "field": "events"
+        },
+        {
+          "source_id": "SYN-ERP-SNAPSHOT-001",
+          "version": "fixture-v1",
+          "field": "policies"
+        }
+      ],
+      "details": {
+        "missing": [],
+        "observed_state": "supplemented",
+        "handoff_eligible": false,
+        "policy": {
+          "id": "SYN-POLICY",
+          "version": "fixture-v1",
+          "effective": "2026-01-01T00:00:00Z",
+          "source_id": "SYN-POLICY-DOCUMENT"
+        }
+      },
+      "business_write_performed": false,
+      "approved": false,
+      "explanation": "字段核对完成，仍须具名审核员确认；不代表报销通过或已付款。",
+      "evaluated_at": "2026-11-05T06:00:00Z",
+      "duplicate": false,
+      "rechecked_at": "2026-11-05T06:00:00Z"
+    },
+    "restored_snapshot_sha256": "9abad4fc6bf8b158c5873801de6af309e626d4fff10dccd2b1e54b659436df88",
+    "restored_bytes_match": true,
+    "production_release": false,
+    "responsibility_mapping_only": {
+      "technical": "秦芮",
+      "risk": "傅景",
+      "business": "顾明岚"
+    }
+  },
+  "artifacts": {
+    "src/expense_review.py": "09a2b67904cd03706abd40085899ab05c0c3270f6236ce6ec2d337fb785397b0",
+    "tests/test_review.py": "ad696527c797155e3cfc150ca3ece494d2c00ab854e666c4795cffafd2a6056e",
+    "data/synthetic-normal.json": "a98e6a354c74884394216e2914a96b5a7cf0fbf1b4d522b0107859807d261e47",
+    "data/synthetic-identity.json": "a7b4e555bb917251cba2c4a4664ba08341e127d9de6c3749fb52b5a83175ca08"
+  },
+  "finished_at": "2026-11-05T07:10:34.743192+00:00"
+}

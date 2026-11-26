@@ -1,0 +1,17 @@
+from,to,nature,label,fact_ids,interview_ids
+A01,A02,I,准备后提交（顺序归纳）,research-f01;research-f23,INT-001;INT-007
+A01,E01,I,遇争议时（分支位置归纳）,research-f14,INT-006
+E01,A02,C,说明后回系统补录,research-f14,INT-006
+A02,A03,I,提交进入批审队列（两角色归纳）,research-f01;research-f20,INT-001;INT-007
+A03,A04,C,按批次初审,research-f20,INT-007
+A04,A05,C,先查票／余额／制度，再查申请,research-f20,INT-007
+A05,A06,I,无缺件阻断时继续（放行条件待核）,research-f01;research-f20,INT-001;INT-007
+A06,A07,C,总体业务主链,research-f01,INT-001
+A07,A08,R,按交接要求移交,research-f23;research-f50,INT-007;INT-018
+A08,A09,R,接手人明确确认,research-f23,INT-007
+A09,A10,R,满足出纳接收条件，具体执行待核,research-f23;research-f50,INT-007;INT-018;INT-033
+A10,A11,B,进入原人工付款流程（范围外）,research-f01;research-f52,INT-001;INT-019
+A04,E02,C,初审可因缺件退回；该单具体节点待核,research-f01;research-f10,INT-001;INT-004;INT-007
+E02,A02,I,再次补交；具体再入点待事件台账,research-f01;research-f31,INT-001;INT-011
+A04,E03,R,争议按制度角色核定,research-f21;research-f24;research-f40,INT-009;INT-017;INT-024
+E03,A04,R,核定版本后再核对；不是已完成裁定,research-f24;research-f40,INT-009;INT-017

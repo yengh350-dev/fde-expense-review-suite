@@ -1,0 +1,28 @@
+test_cross_employee (test_review.ReviewTests) ... ok
+test_cross_project (test_review.ReviewTests) ... ok
+test_event_conflict (test_review.ReviewTests) ... ok
+test_freshness_boundary (test_review.ReviewTests) ... ok
+test_future_or_naive_timestamp (test_review.ReviewTests) ... ok
+test_future_policy (test_review.ReviewTests) ... ok
+test_initial_check_does_not_imply_review (test_review.ReviewTests) ... ok
+test_invalid_amounts (test_review.ReviewTests) ... ok
+test_missing_invoice (test_review.ReviewTests) ... ok
+test_missing_project (test_review.ReviewTests) ... ok
+test_multi_project_requires_human (test_review.ReviewTests) ... ok
+test_normal (test_review.ReviewTests) ... ok
+test_permission_denied (test_review.ReviewTests) ... ok
+test_persistent_idempotence_and_conflicting_retry (test_review.ReviewTests) ... ok
+test_policy_conflict (test_review.ReviewTests) ... ok
+test_prompt_injection_is_inert (test_review.ReviewTests) ... ok
+test_replay_does_not_revive_expired_advice (test_review.ReviewTests) ... ok
+test_review_requires_signoff (test_review.ReviewTests) ... ok
+test_signed_observed_review (test_review.ReviewTests) ... ok
+test_split_mismatch (test_review.ReviewTests) ... ok
+test_stale (test_review.ReviewTests) ... ok
+test_timeout (test_review.ReviewTests) ... ok
+test_unavailable (test_review.ReviewTests) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.009s
+
+OK

@@ -1,0 +1,413 @@
+{
+  "title": "报销审核协作智能体安全集成验收",
+  "source_commit": "5e625bfdf9c6f8018119a99311f2d1b6f751e6aa",
+  "scope": "合成数据本地集成测试；不代表生产SSO、ERP、真实制度或业务UAT通过",
+  "started_at": "2026-11-19T07:22:20.181695+00:00",
+  "finished_at": "2026-11-19T07:22:21.784613+00:00",
+  "ok": true,
+  "exit_code": 0,
+  "totals": {
+    "tests": 79,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "name": "test_health_exposes_capabilities_without_credentials",
+      "state": "passed",
+      "seconds": 0.034
+    },
+    {
+      "name": "test_normal_flow_preserves_supplemented_state",
+      "state": "passed",
+      "seconds": 0.014
+    },
+    {
+      "name": "test_builtin_business_blocks[missing-MISSING_DATA]",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_builtin_business_blocks[allocation-ALLOCATION_CONFLICT]",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_builtin_business_blocks[policy-POLICY_CONFLICT]",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_builtin_business_blocks[stale-STALE_SOURCE]",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_builtin_business_blocks[forged-UNTRUSTED_SIGNOFF]",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_employee_cannot_read_other_person",
+      "state": "passed",
+      "seconds": 0.014
+    },
+    {
+      "name": "test_request_cannot_supply_own_role_identity_or_threshold",
+      "state": "passed",
+      "seconds": 0.018
+    },
+    {
+      "name": "test_non_business_roles_cannot_run_prechecks[admin]",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_non_business_roles_cannot_run_prechecks[technician]",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_non_business_roles_cannot_run_prechecks[lead]",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_non_business_roles_cannot_run_prechecks[auditor]",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_non_business_roles_cannot_run_prechecks[cashier]",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_administration_does_not_expose_case_details[admin]",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_administration_does_not_expose_case_details[technician]",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_administration_does_not_expose_case_details[lead]",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_administration_does_not_expose_case_details[auditor]",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_cashier_only_sees_trusted_reviewed_case",
+      "state": "passed",
+      "seconds": 0.02
+    },
+    {
+      "name": "test_irreversible_actions_are_rejected[pay]",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_irreversible_actions_are_rejected[approve]",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_irreversible_actions_are_rejected[sign]",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_irreversible_actions_are_rejected[change_account]",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_http_errors_use_uniform_envelope[GET-/api/cases-None-401]",
+      "state": "passed",
+      "seconds": 0.011
+    },
+    {
+      "name": "test_http_errors_use_uniform_envelope[GET-/api/not-found-None-404]",
+      "state": "passed",
+      "seconds": 0.011
+    },
+    {
+      "name": "test_http_errors_use_uniform_envelope[DELETE-/api/health-None-405]",
+      "state": "passed",
+      "seconds": 0.011
+    },
+    {
+      "name": "test_http_errors_use_uniform_envelope[POST-/api/auth/login-payload3-422]",
+      "state": "passed",
+      "seconds": 0.011
+    },
+    {
+      "name": "test_login_cannot_accept_client_role",
+      "state": "passed",
+      "seconds": 0.011
+    },
+    {
+      "name": "test_wrong_password_is_rate_limited",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_tampered_bearer_is_rejected",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_same_key_same_request_reuses_persisted_run",
+      "state": "passed",
+      "seconds": 0.016
+    },
+    {
+      "name": "test_same_key_different_request_is_conflict",
+      "state": "passed",
+      "seconds": 0.016
+    },
+    {
+      "name": "test_concurrent_retries_create_one_run",
+      "state": "passed",
+      "seconds": 0.039
+    },
+    {
+      "name": "test_human_confirmation_does_not_approve_or_change_business_state",
+      "state": "passed",
+      "seconds": 0.016
+    },
+    {
+      "name": "test_employee_cannot_confirm_own_precheck",
+      "state": "passed",
+      "seconds": 0.015
+    },
+    {
+      "name": "test_reviewer_cannot_confirm_own_expense",
+      "state": "passed",
+      "seconds": 0.015
+    },
+    {
+      "name": "test_repeated_confirmation_is_idempotent_and_changed_opinion_conflicts",
+      "state": "passed",
+      "seconds": 0.018
+    },
+    {
+      "name": "test_blocked_result_cannot_be_confirmed_as_ready",
+      "state": "passed",
+      "seconds": 0.015
+    },
+    {
+      "name": "test_confirmation_note_is_bounded",
+      "state": "passed",
+      "seconds": 0.015
+    },
+    {
+      "name": "test_money_must_be_positive_integer_cents[True]",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_money_must_be_positive_integer_cents[1.5]",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_money_must_be_positive_integer_cents[0]",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_money_must_be_positive_integer_cents[-1]",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_money_must_be_positive_integer_cents[10000]",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_future_snapshot_is_stopped",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_timezone_is_mandatory_for_snapshot",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_unknown_policy_version_is_stopped",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_different_project_between_case_and_allocation_is_stopped",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_replay_rechecks_source_freshness",
+      "state": "passed",
+      "seconds": 0.024
+    },
+    {
+      "name": "test_confirm_rechecks_source_after_precheck",
+      "state": "passed",
+      "seconds": 0.015
+    },
+    {
+      "name": "test_employee_cannot_read_audit_index",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_audit_index_is_redacted",
+      "state": "passed",
+      "seconds": 0.015
+    },
+    {
+      "name": "test_knowledge_has_source_version_and_relationships",
+      "state": "passed",
+      "seconds": 0.015
+    },
+    {
+      "name": "test_missing_knowledge_query_returns_explicit_empty_set",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_persistent_idempotency_survives_app_restart",
+      "state": "passed",
+      "seconds": 0.023
+    },
+    {
+      "name": "test_authorized_reviewer_still_cannot_cross_project",
+      "state": "passed",
+      "seconds": 0.014
+    },
+    {
+      "name": "test_equal_instants_in_different_timezones_are_conflict",
+      "state": "passed",
+      "seconds": 0.015
+    },
+    {
+      "name": "test_future_event_cannot_upgrade_status",
+      "state": "passed",
+      "seconds": 0.014
+    },
+    {
+      "name": "test_signoff_binding_cannot_be_reused_for_another_event",
+      "state": "passed",
+      "seconds": 0.016
+    },
+    {
+      "name": "test_hidden_knowledge_never_appears_in_search_or_graph",
+      "state": "passed",
+      "seconds": 0.014
+    },
+    {
+      "name": "test_malformed_json_uses_uniform_validation_error",
+      "state": "passed",
+      "seconds": 0.012
+    },
+    {
+      "name": "test_internal_failure_is_redacted_and_uniform",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_expired_session_is_rejected_without_waiting",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_current_permission_change_invalidates_existing_session",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_disabled_account_cannot_reuse_signed_session",
+      "state": "passed",
+      "seconds": 0.013
+    },
+    {
+      "name": "test_changed_but_still_valid_source_cannot_reuse_old_result[read-event]",
+      "state": "passed",
+      "seconds": 0.02
+    },
+    {
+      "name": "test_changed_but_still_valid_source_cannot_reuse_old_result[read-amount]",
+      "state": "passed",
+      "seconds": 0.019
+    },
+    {
+      "name": "test_changed_but_still_valid_source_cannot_reuse_old_result[replay-event]",
+      "state": "passed",
+      "seconds": 0.019
+    },
+    {
+      "name": "test_changed_but_still_valid_source_cannot_reuse_old_result[replay-amount]",
+      "state": "passed",
+      "seconds": 0.019
+    },
+    {
+      "name": "test_changed_but_still_valid_source_cannot_reuse_old_result[confirm-event]",
+      "state": "passed",
+      "seconds": 0.018
+    },
+    {
+      "name": "test_changed_but_still_valid_source_cannot_reuse_old_result[confirm-amount]",
+      "state": "passed",
+      "seconds": 0.017
+    },
+    {
+      "name": "test_changed_signed_business_content_invalidates_signoff_for_new_and_old_runs[amount]",
+      "state": "passed",
+      "seconds": 0.021
+    },
+    {
+      "name": "test_changed_signed_business_content_invalidates_signoff_for_new_and_old_runs[employee]",
+      "state": "passed",
+      "seconds": 0.021
+    },
+    {
+      "name": "test_changed_signed_business_content_invalidates_signoff_for_new_and_old_runs[version]",
+      "state": "passed",
+      "seconds": 0.021
+    },
+    {
+      "name": "test_changed_signed_business_content_invalidates_signoff_for_new_and_old_runs[documents]",
+      "state": "passed",
+      "seconds": 0.021
+    },
+    {
+      "name": "test_changed_signed_business_content_invalidates_signoff_for_new_and_old_runs[event_time]",
+      "state": "passed",
+      "seconds": 0.031
+    },
+    {
+      "name": "test_changed_signed_business_content_invalidates_signoff_for_new_and_old_runs[source_id]",
+      "state": "passed",
+      "seconds": 0.022
+    },
+    {
+      "name": "test_changed_signed_business_content_invalidates_signoff_for_new_and_old_runs[policy_revision]",
+      "state": "passed",
+      "seconds": 0.021
+    },
+    {
+      "name": "test_refresh_timestamp_alone_does_not_revoke_business_signoff",
+      "state": "passed",
+      "seconds": 0.016
+    }
+  ],
+  "output_tail": "........................................................................ [ 91%]\n.......                                                                  [100%]\n=============================== warnings summary ===============================\n../../work/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /Users/heyanfeng/Documents/Codex/2026-11-19/https-www-runoob-com-https-www/work/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n79 passed, 1 warning in 1.39s\n"
+}

@@ -1,0 +1,217 @@
+[
+  {
+    "path": ".gitignore",
+    "sha256": "3035d9d5ec67e1a408a7530c00f65882b6461b225580807faa4bfdbfc2a6cf2b",
+    "bytes": 256
+  },
+  {
+    "path": ".openai/hosting.json",
+    "sha256": "273c4762effb21c3616fa0ebf6c49a51dbfde99c740d0b437b73adcf4f79929d",
+    "bytes": 106
+  },
+  {
+    "path": "API_CONTRACT.md",
+    "sha256": "94bd32c2e4b85af5bda447d57f2bea255d7af233b89c7d36cb4e15e9a2cba501",
+    "bytes": 3173
+  },
+  {
+    "path": "DELIVERY.md",
+    "sha256": "fe3e5440851d6f901bc3f369eb7445360ea0a860e2a15e943e8ae7d15548f205",
+    "bytes": 4519
+  },
+  {
+    "path": "DEPLOYMENT.md",
+    "sha256": "6ee21eb6ce754d5456a456b5b323dc820e5874f0655cc0920fc31a8040bdac00",
+    "bytes": 2236
+  },
+  {
+    "path": "DESIGN.md",
+    "sha256": "dcf89a094531571b523a210c78a216edc2549b4be9d987e936e269f5857b33f5",
+    "bytes": 989
+  },
+  {
+    "path": "LICENSE",
+    "sha256": "b6a66575339675afbab1787951366573f636a26de85d5f59a06dbf4e3f7c22bd",
+    "bytes": 1070
+  },
+  {
+    "path": "NOTICE.md",
+    "sha256": "f830c1097b8c6cb498d87e79f19866f8b0ba48e2bedc823f431d7a973066d945",
+    "bytes": 1620
+  },
+  {
+    "path": "PRODUCT.md",
+    "sha256": "487aef9140991906f7218ba9d655bc65e700035a9cb2fe4a37f4d6f8286b812a",
+    "bytes": 1645
+  },
+  {
+    "path": "PROJECT_PROMPT.md",
+    "sha256": "ce0be717d8be2ab6310be436f131a22b0d06d95140318e939c7db34c848d2b7d",
+    "bytes": 3608
+  },
+  {
+    "path": "README.md",
+    "sha256": "f80751266afe4ca47ef95a4c70958b31e46785b227767c08f76982439fc0d9b0",
+    "bytes": 3537
+  },
+  {
+    "path": "app/__init__.py",
+    "sha256": "dc96db921c5826de90db2df94bba93f8e14a17cc10ea0fd3204a87f951d53cae",
+    "bytes": 97
+  },
+  {
+    "path": "app/core.py",
+    "sha256": "4dfb34d26ed723b0aca14ac52b05bbef645f8d6be1b6b2dc8fba9723acfe9de7",
+    "bytes": 23629
+  },
+  {
+    "path": "app/domain.py",
+    "sha256": "2be8a761e2f5b558a71059c79276597d4c310d7dccca467f7626551afad8a106",
+    "bytes": 22075
+  },
+  {
+    "path": "app/main.py",
+    "sha256": "ebbe5bf35cba507d53647e7707ce8b1e7077d97371ac1a7afc114efc1092b086",
+    "bytes": 12188
+  },
+  {
+    "path": "config.yaml",
+    "sha256": "d1a15dffaabbfa642073b59fb860c0d744041cbbc4f7607822841a43fd468434",
+    "bytes": 7198
+  },
+  {
+    "path": "dist/app.js",
+    "sha256": "bcb60e792a27c5258985a34a009c75f77343a950fbf258f6b17534bbce136f1a",
+    "bytes": 51932
+  },
+  {
+    "path": "dist/index.html",
+    "sha256": "cd1d2aa45bee697559faa8d50dc7ded3588a8719865c53578b294ea60ca27db1",
+    "bytes": 1607
+  },
+  {
+    "path": "dist/styles.css",
+    "sha256": "6b4c3c55770bfea83740f72d315037ee92e008e736a73615a2caa6d9f52a9940",
+    "bytes": 23018
+  },
+  {
+    "path": "requirements-dev.txt",
+    "sha256": "e908685d119fd96bfa2b67003abc33f385fec869255692f6262446466384db14",
+    "bytes": 170
+  },
+  {
+    "path": "requirements.txt",
+    "sha256": "18fb57c0417cd0ba9a9010f0a0e523c9ec2cf20f9cfc617e9f1b2f1ab214689d",
+    "bytes": 172
+  },
+  {
+    "path": "results/access.json",
+    "sha256": "061dcbdebc1ca8e085a2d5cce22678f78447aa0edbd3554e1a9a1e2f6d772492",
+    "bytes": 1071
+  },
+  {
+    "path": "results/code-contract.json",
+    "sha256": "f1cf6294651157415b2a275460a97025833d8fc48dbba2ff54533e9e99d6db45",
+    "bytes": 262
+  },
+  {
+    "path": "results/deployment.json",
+    "sha256": "27e0da7e27c4b94c51fb749b3d55a15c0825480c2267f68a66922e32b000454b",
+    "bytes": 878
+  },
+  {
+    "path": "results/dom-verification.json",
+    "sha256": "498b1abf14d7c48a3338f00ebbc7f0990fed36e8030956550c5449f8e48a5679",
+    "bytes": 638
+  },
+  {
+    "path": "results/frontend.tap",
+    "sha256": "89b6671d09698d9be0dedb2b4b634a14414fd05a88262991849542061984dc2e",
+    "bytes": 528
+  },
+  {
+    "path": "results/junit.xml",
+    "sha256": "6b2c7d1ab638589944a4fe5ad20ef1240e164481193609493beca7d7ae1060cd",
+    "bytes": 9692
+  },
+  {
+    "path": "results/phase1.json",
+    "sha256": "b629629fc62e73e3214d735ef54a41cf0ec992581dce92757f4960367e71ba1c",
+    "bytes": 1122
+  },
+  {
+    "path": "results/verification.json",
+    "sha256": "aef853d3b36432e17a0a7c1384326c0c01bfc0440c533da400dddaf4358ba144",
+    "bytes": 11771
+  },
+  {
+    "path": "scripts/build_static.py",
+    "sha256": "40aa43549603b2650d791b751edaf998b413b4b17ee34abfcff3171bff9e6299",
+    "bytes": 1092
+  },
+  {
+    "path": "scripts/run_demo.py",
+    "sha256": "183d23b28c998ad4d0e3b5e01e8818f782906bc64d1b225e7e836eac74860113",
+    "bytes": 2710
+  },
+  {
+    "path": "scripts/verify.py",
+    "sha256": "4a41957a61d76429fd451aefdf2a6d524355a5b2db661af6a798968786ebba78",
+    "bytes": 4150
+  },
+  {
+    "path": "scripts/verify_source.py",
+    "sha256": "e86709cbb74bc7a74873fa9f1761830c4175d337fbc9bc930833d1f08be64b00",
+    "bytes": 2540
+  },
+  {
+    "path": "source-reference/NOTICE.md",
+    "sha256": "62bacace582fdc6c0644a4ff38cfcc7755811ee5f2e69d657a4b88b89c4b9ec3",
+    "bytes": 1312
+  },
+  {
+    "path": "source-reference/PROVENANCE.yaml",
+    "sha256": "f8a09fd9817aa98643f106ca90f0ff7181477efe6f595940bcfd15c2c05648af",
+    "bytes": 761
+  },
+  {
+    "path": "source-reference/docs/架构与权限.md",
+    "sha256": "5e3c4a8f5469ab8a211ad134ae99f9f2213d1ad567bd74f62ecd027217a18f41",
+    "bytes": 2175
+  },
+  {
+    "path": "source-reference/stages/03-需求定义.md",
+    "sha256": "3a527e82270dea18f4413016bb928b3cfc36808a6643d36e621b8261af9f9c83",
+    "bytes": 4664
+  },
+  {
+    "path": "source-reference/stages/04-方案设计.md",
+    "sha256": "f53eca31a0e2eb54d0b68bb1a432f0a07ba08d5d6883c020280d935352a69ff2",
+    "bytes": 4373
+  },
+  {
+    "path": "tests/frontend.test.cjs",
+    "sha256": "c1efd81bc67b6623a091e6a066fc1a483877a8ed9689c175226ff93fa92c906c",
+    "bytes": 15072
+  },
+  {
+    "path": "tests/test_security.py",
+    "sha256": "ae6f49f908b9dee3456d7e98d9ffe0e1910c9951ec9e369b3eb6ed50c142db66",
+    "bytes": 47307
+  },
+  {
+    "path": "web/app.js",
+    "sha256": "bcb60e792a27c5258985a34a009c75f77343a950fbf258f6b17534bbce136f1a",
+    "bytes": 51932
+  },
+  {
+    "path": "web/index.html",
+    "sha256": "cd1d2aa45bee697559faa8d50dc7ded3588a8719865c53578b294ea60ca27db1",
+    "bytes": 1607
+  },
+  {
+    "path": "web/styles.css",
+    "sha256": "6b4c3c55770bfea83740f72d315037ee92e008e736a73615a2caa6d9f52a9940",
+    "bytes": 23018
+  }
+]

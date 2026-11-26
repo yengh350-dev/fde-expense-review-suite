@@ -1,0 +1,15 @@
+id,label,role,nature,fact_ids,interview_ids,caveat
+A01,准备发票、出差申请与项目编码,员工／林亦舟,I,research-f10;research-f20;research-f23,INT-004;INT-007;INT-008,材料构成有陈述，准备动作的先后顺序为分析归纳。
+A02,提交报销单／回系统补录,员工,C,research-f01;research-f14;research-f30,INT-001;INT-006;INT-011,ERP存单据、OA存申请；具体提交页面与字段尚缺系统原件。
+A03,排队等待每天两次批量初审,财务审核／唐映秋,C,research-f20,INT-007,批次事实已陈述，具体钟点、等待分布和当前积压未测。
+A04,初审核发票、项目余额和制度,财务审核／唐映秋,C,research-f20;research-f21,INT-007;INT-024,不等于发票已具备实时验真；2024/2026制度存在冲突。
+A05,再核对出差申请,财务审核／唐映秋,C,research-f20;research-f30,INT-007;INT-011,OA申请与ERP单据关联需工号映射，真实字段和匹配质量待核。
+A06,项目负责人确认,项目负责人（姓名待核实）,C,research-f01,INT-001,角色来自总体流程；该单确认记录、具名负责人及耗时未取得。
+A07,财务复核,具名财务复核人（待核实）,C,research-f01;research-f22;research-f50,INT-001;INT-008;INT-018,复核不由AI代签；具体人名和原始签核尚未取得。
+A08,交接单据、编码、事件、条款和版本,移交岗／接收岗,R,research-f23,INT-007;INT-009,这是访谈陈述的现行协作要求，不表示所有单据已实际遵守。
+A09,接手人明确确认接收,接收岗；出纳端为叶书,R,research-f23;research-f50,INT-007;INT-033,接收确认是既有交接口径；具体签收记录未取得。情境复述不是实际签收。
+A10,仅已复核单据进入出纳付款清单,出纳／叶书,R,research-f50;research-f52,INT-018;INT-019,这是出纳接收条件；不能由初审或补交状态推定满足。
+A11,原人工出纳付款流程,出纳,B,research-f01;research-f52,INT-001;INT-019,现有总体业务的下一步，排除在本项目实现和训练执行之外。
+E01,争议先在群聊／个人表说明,员工／林亦舟,C,research-f11;research-f14,INT-004;INT-006,跨项目票据或制度争议时的系统外做法；发生频次与审批效力未核。
+E02,因缺件退回员工并补交,审核岗／员工,C,research-f01;research-f10;research-f31,INT-001;INT-004;INT-007;INT-011,初审可因缺件退回；最近一单究竟在哪个节点退回、补几轮未知。
+E03,争议由制度与审计确认版本,傅景／业务规则负责人,R,research-f21;research-f24;research-f40,INT-009;INT-017;INT-024,现行规则要求明确生效日和适用项目；不是已观察到的自动转派或已完成裁定。

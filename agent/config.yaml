@@ -1,0 +1,104 @@
+app: # 应用元数据全部集中配置。
+  title: 报销审核协作智能体 # 网页和健康检查使用中文标题。
+  host: 127.0.0.1 # 本地演示默认仅绑定回环地址。
+  port: 8000 # 启动脚本从统一配置读取端口。
+  log_level: warning # 避免访问日志记录不必要运行信息。
+  mode: synthetic_demo # 明确标注合成演示，不能冒充生产。
+  source_commit: 5e625bfdf9c6f8018119a99311f2d1b6f751e6aa # 固定业务证据版本。
+security: # 会话和登录保护配置。
+  session_secret_env: EXPENSE_SESSION_SECRET # 仅引用环境变量，禁止存入真实密钥。
+  ttl_seconds: 3600 # 会话最长有效一小时。
+  login_max_attempts: 8 # 同一来源及账户在窗口内的失败次数上限。
+  login_window_seconds: 300 # 登录失败统计窗口。
+rules: # 服务端安全规则，不接受客户端覆盖。
+  max_age_seconds: 43200 # 十二小时仅为合成演示的工程阈值。
+trusted_policy: # 可信演示制度登记，来源字段必须完整一致。
+  id: POLICY-DEMO # 制度唯一标识。
+  version: demo-v1 # 当前可信合成制度版本。
+  effective: '2026-01-01T00:00:00Z' # 合成制度生效时间。
+  source_id: SYNTHETIC-POLICY-001 # 合成制度依据来源。
+storage: # 合成结果和脱敏审计存储。
+  database: work/expense.sqlite # 相对于配置文件目录解析。
+model: # 本轮使用确定性解释，不调用外部模型。
+  enabled: false # 禁用意味着所有解释均为规则模板。
+  endpoint_env: EXPENSE_MODEL_ENDPOINT # 若后续接入，地址必须来自该环境变量。
+  key_env: EXPENSE_MODEL_KEY # 若后续接入，令牌必须来自该环境变量。
+  name_env: EXPENSE_MODEL_NAME # 若后续接入，模型名称必须来自该环境变量。
+  timeout_seconds: 15 # 为后续明确授权接入保留超时配置。
+users: # 所有账户仅用于合成演示，不代替生产认证。
+  - username: employee # 员工演示用户名。
+    name: 林亦舟 # 具名业务责任展示。
+    subject: EMP001 # 员工只能读取本人单据。
+    role: employee # 员工角色由服务端确定。
+    projects: [PRJ001] # 授权项目由服务端确定。
+    password_env: EXPENSE_EMPLOYEE_PASSWORD # 密码仅来自环境变量。
+  - username: reviewer # 审核员演示用户名。
+    name: 唐映秋 # 业务复核责任人。
+    subject: REV001 # 独立主体，防止自审。
+    role: reviewer # 只确认预检查意见，不审批。
+    projects: [PRJ001] # 只读取获准项目。
+    password_env: EXPENSE_REVIEWER_PASSWORD # 密码仅来自环境变量。
+  - username: cashier # 出纳演示用户名。
+    name: 叶书 # 下游交接接收人。
+    subject: CASH001 # 独立出纳主体。
+    role: cashier # 仅可查看可信复核交接单。
+    projects: [PRJ001] # 只读取获准项目。
+    password_env: EXPENSE_CASHIER_PASSWORD # 密码仅来自环境变量。
+  - username: admin # 技术管理演示用户名。
+    name: 演示管理员 # 仅管理诊断与脱敏索引。
+    subject: ADMIN001 # 独立管理主体。
+    role: admin # 管理权不能替代业务权限。
+    projects: [] # 默认不授予单据正文权限。
+    password_env: EXPENSE_ADMIN_PASSWORD # 密码仅来自环境变量。
+  - username: auditor # 制度审计演示用户名。
+    name: 傅景 # 制度冲突人工责任人。
+    subject: AUD001 # 独立审计主体。
+    role: auditor # 仅可读授权知识及脱敏审计。
+    projects: [PRJ001] # 限定知识依据范围。
+    password_env: EXPENSE_AUDITOR_PASSWORD # 密码仅来自环境变量。
+  - username: technician # 技术演示用户名。
+    name: 秦芮 # 系统异常人工责任人。
+    subject: TECH001 # 独立技术主体。
+    role: technician # 仅可看脱敏诊断。
+    projects: [] # 技术角色不能读取业务单据。
+    password_env: EXPENSE_TECHNICIAN_PASSWORD # 密码仅来自环境变量。
+  - username: lead # 牵头人演示用户名。
+    name: 顾明岚 # 跨部门范围协调角色。
+    subject: LEAD001 # 独立牵头主体。
+    role: lead # 牵头权限不替代审批或复核。
+    projects: [] # 本轮不开放原始单据。
+    password_env: EXPENSE_LEAD_PASSWORD # 密码仅来自环境变量。
+fixtures: # 下列均为作者自建合成夹具，时间在服务启动时生成。
+  - {id: normal, title: 普通差旅单, scenario: normal, employee: EMP001, project: PRJ001, offset_seconds: -60} # 正常待人工检查。
+  - {id: missing, title: 缺少附件, scenario: missing, employee: EMP001, project: PRJ001, offset_seconds: -60} # 缺件必须停止。
+  - {id: allocation, title: 跨项目分摊, scenario: allocation, employee: EMP001, project: PRJ001, offset_seconds: -60} # 跨项目必须转人工。
+  - {id: policy, title: 制度版本冲突, scenario: policy, employee: EMP001, project: PRJ001, offset_seconds: -60} # 不能自动选制度。
+  - {id: stale, title: 数据快照过期, scenario: stale, employee: EMP001, project: PRJ001, offset_seconds: -86400} # 超过受控阈值。
+  - {id: foreign, title: 其他员工单据, scenario: foreign, employee: EMP002, project: PRJ001, offset_seconds: -60} # 同项目仍须验证本人。
+  - {id: reviewed, title: 已有可信演示复核, scenario: reviewed, employee: EMP001, project: PRJ001, offset_seconds: -60} # 仅内部可信签核登记有效。
+  - {id: forged, title: 伪造复核引用, scenario: forged, employee: EMP001, project: PRJ001, offset_seconds: -60} # 字符串存在不能代替可信签核。
+knowledge: # 有来源的合成知识，不代表真实研究院制度。
+  - id: K001 # 附件条款标识。
+    title: 差旅附件清单 # 中文检索标题。
+    text: 境内普通差旅预检查需要项目编码、发票和出差申请；缺项交唐映秋补核。 # 确定性条款原文。
+    version: demo-v1 # 显式演示版本。
+    effective: '2026-01-01T00:00:00Z' # 合成生效时间。
+    source_id: SYNTHETIC-POLICY-001 # 合成来源标识。
+    project: PRJ001 # 项目授权边界。
+    relates_to: [K002, K003] # 明确关系索引，不靠模型猜测。
+  - id: K002 # 分摊条款标识。
+    title: 金额与分摊边界 # 中文检索标题。
+    text: 金额使用整数分；分摊必须合计相等且只属于本单项目，跨项目转人工，不自动分配。 # 确定性条款原文。
+    version: demo-v1 # 显式演示版本。
+    effective: '2026-01-01T00:00:00Z' # 合成生效时间。
+    source_id: SYNTHETIC-POLICY-001 # 合成来源标识。
+    project: PRJ001 # 项目授权边界。
+    relates_to: [K001, K003] # 明确关系索引。
+  - id: K003 # 人工复核条款标识。
+    title: 人工确认与可信交接 # 中文检索标题。
+    text: 补交和初审不等于复核；只有可信演示签核可供交接查看，预检查意见确认不产生审批或付款。 # 确定性条款原文。
+    version: demo-v1 # 显式演示版本。
+    effective: '2026-01-01T00:00:00Z' # 合成生效时间。
+    source_id: SYNTHETIC-POLICY-001 # 合成来源标识。
+    project: PRJ001 # 项目授权边界。
+    relates_to: [K001] # 明确关系索引。

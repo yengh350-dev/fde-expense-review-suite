@@ -1,0 +1,19 @@
+# 本地虚拟环境
+.venv/
+# Python 与测试缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+# 运行凭据
+.env
+.env.*
+# 本地审计与数据库
+work/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+# 系统和本地托管临时状态
+.DS_Store
+.openai/*.local.json

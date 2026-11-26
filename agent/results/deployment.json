@@ -1,0 +1,21 @@
+{
+  "id": "appgdep_6afea6f6ef748191a12211c0b0fd9461",
+  "project_id": "appgprj_6afe9fb5b20c8191af8bf3d2640a3907",
+  "title": "报销审核协作智能体",
+  "version_id": "appgprj_6afe9fb5b20c8191af8bf3d2640a3907~appgver_fbed264478b88191b85057174e40469a",
+  "type": "publish",
+  "status": "succeeded",
+  "url": "https://expense-review-agent-yengh350.yengh350.chatgpt.site",
+  "has_mcp": false,
+  "screenshot_asset_pointer": null,
+  "provider_deployment_id": "release---6afea6f6ef748191a12211c0b0fd9461",
+  "failure_message": null,
+  "env_set_revision": 0,
+  "updated_at": "2026-11-19T07:36:34.329052+00:00",
+  "source_commit": "5a98776e0ac9f76f619c4152b2481c9fd7effd92",
+  "scope": "仅静态合成演示前端；FastAPI后端本地运行",
+  "audience": "owner_private",
+  "visual_qa": "未完成：浏览器控制通道超时",
+  "backend_tests": 79,
+  "frontend_tests": 6
+}

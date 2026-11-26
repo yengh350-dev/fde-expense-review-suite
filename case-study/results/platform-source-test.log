@@ -1,0 +1,5 @@
+Executed on inspected downloaded source: node --test demo.test.mjs
+Top-level tests: 2; pass: 2; fail: 0
+Tests include evaluateProjectDemo boundary cases and unknown record rejection.
+Observed tool duration: 39.448541 ms. This file transcribes the observed test result.
+No package installation; no production or model calls in these tests.

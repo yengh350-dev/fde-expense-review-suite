@@ -1,0 +1,7 @@
+{
+  "provenance": "LOCAL_IDENTITY_STUB_NOT_AUTHENTICATION",
+  "subject": "EMP001",
+  "role": "employee",
+  "scopes": ["expense:read"],
+  "projects": ["P001"]
+}

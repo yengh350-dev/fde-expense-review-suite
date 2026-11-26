@@ -1,0 +1,38 @@
+[
+  {
+    "id": "research-01",
+    "name": "客户简报",
+    "html": "docs/原始资料/research-01-客户简报.html",
+    "markdown": "docs/原始资料/research-01-客户简报.md",
+    "section_sha256": "f24bf0112fe2a9603effe723fbec76a8402ed912d8a637717c832a2870d1905f",
+    "source_section": 1,
+    "source_sha256": "fcf28638051a2fd4a9a9d9c3f3adf233a49fd4af65d94c3cd16fb421041710ef"
+  },
+  {
+    "id": "research-02",
+    "name": "现状信息请求表",
+    "html": "docs/原始资料/research-02-现状信息请求表.html",
+    "markdown": "docs/原始资料/research-02-现状信息请求表.md",
+    "section_sha256": "6e76eab9bd3257caa69a2b36881450d90845ddc023347065a3dff2b31e731203",
+    "source_section": 2,
+    "source_sha256": "fcf28638051a2fd4a9a9d9c3f3adf233a49fd4af65d94c3cd16fb421041710ef"
+  },
+  {
+    "id": "research-03",
+    "name": "业务发现访谈问题库",
+    "html": "docs/原始资料/research-03-业务发现访谈问题库.html",
+    "markdown": "docs/原始资料/research-03-业务发现访谈问题库.md",
+    "section_sha256": "0d7b074cb1695dc0d154273b997cde42dbc3d74a1b0a0bceea273759d5a99120",
+    "source_section": 3,
+    "source_sha256": "fcf28638051a2fd4a9a9d9c3f3adf233a49fd4af65d94c3cd16fb421041710ef"
+  },
+  {
+    "id": "research-04",
+    "name": "利益相关者资料与分工",
+    "html": "docs/原始资料/research-04-利益相关者资料与分工.html",
+    "markdown": "docs/原始资料/research-04-利益相关者资料与分工.md",
+    "section_sha256": "96e46bf70c76c965f35c39ba8208845cb9160f555395bd91d8a530197e1f9a29",
+    "source_section": 4,
+    "source_sha256": "fcf28638051a2fd4a9a9d9c3f3adf233a49fd4af65d94c3cd16fb421041710ef"
+  }
+]

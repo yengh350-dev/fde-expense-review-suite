@@ -1,0 +1,8 @@
+需求ID,可测试行为,访谈事实research-前缀,业务确认角色,tests/test_review.py测试test_前缀,类别,执行模式,真实验收
+REQ-01,缺项目编码或必要附件，停止并列出缺项,f10/f12/f33,唐映秋,normal;missing_project;missing_invoice;invalid_amounts,正常/边界,synthetic_fixture_no_model,待授权数据与客户确认
+REQ-02,分摊以整数分核对，跨项目不自动分配,f11/f15/f44,唐映秋,split_mismatch;multi_project_requires_human,边界,synthetic_fixture_no_model,待授权数据与客户确认
+REQ-03,制度版本与依据唯一、有效；冲突交人工,f21/f40/f42,傅景,policy_conflict;future_policy,边界/故障,synthetic_fixture_no_model,待授权数据与客户确认
+REQ-04,项目角色本人权限校验，禁止业务写入,f22/f41/f52,傅景,permission_denied;cross_employee;cross_project;prompt_injection_is_inert,权限/对抗,synthetic_fixture_no_model,待授权数据与客户确认
+REQ-05,时效、超时、接口不可用均可停止转人,f34/f35/f44,秦芮,timeout;unavailable;stale;freshness_boundary;future_or_naive_timestamp;replay_does_not_revive_expired_advice,故障/边界,synthetic_fixture_no_model,待授权数据与客户确认
+REQ-06,持久幂等，不同内容同键冲突并审计,f35/f45,秦芮,persistent_idempotence_and_conflicting_retry,故障,synthetic_fixture_no_model,待授权数据与客户确认
+REQ-07,事件与签核保留，补交初审不等于复核,f23/f31/f50,唐映秋、叶书,event_conflict;initial_check_does_not_imply_review;review_requires_signoff;signed_observed_review,正常/边界/故障,synthetic_fixture_no_model,待授权数据与客户确认

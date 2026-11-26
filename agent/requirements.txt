@@ -1,0 +1,3 @@
+fastapi==0.165.0  # 用户指定的 HTTP 接口框架
+uvicorn==0.54.0  # FastAPI 所需的 ASGI 启动器
+PyYAML==6.0.3  # 读取统一配置文件所需的 YAML 解析器

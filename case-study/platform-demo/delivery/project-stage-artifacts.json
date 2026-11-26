@@ -1,0 +1,2702 @@
+{
+  "version": 1,
+  "reports": {
+    "research": {
+      "id": "REPORT-69c5f417-bf06-4947-99ab-418c73eb69b6",
+      "version": 1,
+      "at": "2026-11-05T06:16:23.560Z",
+      "moduleId": "research",
+      "signature": "50d89028b216efa4a346533f6aae4bf6880ede29b9fdcd69134a2c0955d621a5",
+      "runHash": "83d1734aa83dc5ef2dc85d3cf6814235a6d9763cf8da4528f9385fbdd34428c7",
+      "report": {
+        "title": "澄岳研究院 · 业务需求发现报告",
+        "generatedAt": "2026-11-05T06:16:23.559Z",
+        "library": "general",
+        "publicSources": [],
+        "case": "差旅报销的漫长旅程",
+        "industry": "科研",
+        "opening": "员工说报销太慢，材料交上来之后还要来回补，等的时间也长。我们想借助 AI 让大家少花点时间，你能先帮我们弄清楚问题出在哪里吗？",
+        "coverage": {
+          "found": 35,
+          "total": 36,
+          "percent": 97
+        },
+        "note": "本报告基于合成场景访谈；需求为待验证假设。采集完整不等于真实业务需求已确认。",
+        "requirements": [
+          {
+            "title": "建立节点事件台账和超时提醒",
+            "owner": "财务共享负责人",
+            "status": "已完成角色事实采集，仍需试点验证",
+            "priority": "P1",
+            "evidence": [
+              {
+                "id": "research-f01",
+                "source": "科研-002 · 业务事件样本",
+                "text": "目前员工提交 → 财务初审 → 项目负责人确认 → 财务复核 → 出纳付款，补材料会退回员工。",
+                "character": "顾明岚"
+              },
+              {
+                "id": "research-f00",
+                "source": "科研-001 · 访谈事实记录",
+                "text": "大家觉得审核慢，但还没有测过每个节点的等待时间；管理层希望普通报销从 9 天缩短到 3 天。",
+                "character": "顾明岚"
+              },
+              {
+                "id": "research-f02",
+                "source": "科研-003 · 流程与约束说明",
+                "text": "先在一个项目组试点，补件率从 38% 降到 15% 以下，不能以绕过审批换速度。",
+                "character": "顾明岚"
+              },
+              {
+                "id": "research-f03",
+                "source": "科研-019 · 执行条件记录",
+                "text": "本次合成试点预算为 10 万元，需要扣除接口、培训、复核和维护成本；既有系统采购不纳入节省额。",
+                "character": "顾明岚"
+              },
+              {
+                "id": "research-f04",
+                "source": "科研-020 · 协作规则记录",
+                "text": "业务立项由财务共享负责人牵头，制度与审计负责人有风险否决权，出纳参与交接结果验收。",
+                "character": "顾明岚"
+              },
+              {
+                "id": "research-f05",
+                "source": "科研-021 · 验证与反馈记录",
+                "text": "首期只覆盖一个项目组的境内普通差旅单。先历史回放、再并行试点，不能直接关掉现有人工流程。",
+                "character": "顾明岚"
+              }
+            ],
+            "acceptance": "先在一个项目组试点，补件率从 38% 降到 15% 以下，不能以绕过审批换速度。"
+          },
+          {
+            "title": "提交前检查缺件及项目分摊",
+            "owner": "项目现场工程师",
+            "status": "已完成角色事实采集，仍需试点验证",
+            "priority": "P1",
+            "evidence": [
+              {
+                "id": "research-f10",
+                "source": "科研-004 · 访谈事实记录",
+                "text": "我上周一提交差旅单，周四才被通知缺项目编码；在系统里只能看到“待审核”。",
+                "character": "林亦舟"
+              },
+              {
+                "id": "research-f11",
+                "source": "科研-005 · 业务事件样本",
+                "text": "一张交通票涉及两个项目，财务让我分摊，但系统只能选一个项目。",
+                "character": "林亦舟"
+              },
+              {
+                "id": "research-f12",
+                "source": "科研-006 · 流程与约束说明",
+                "text": "上月抽样 50 单，19 单补件；员工重复录入平均花 22 分钟。",
+                "character": "林亦舟"
+              },
+              {
+                "id": "research-f13",
+                "source": "科研-022 · 执行条件记录",
+                "text": "在一个项目组的境内普通差旅单现场，使用现有终端；需要保留待补信息和最后同步时间，不能要求一线重复登录多个系统才能办完一项业务。",
+                "character": "林亦舟"
+              },
+              {
+                "id": "research-f14",
+                "source": "科研-023 · 协作规则记录",
+                "text": "遇到餐补新旧制度冲突或同一票据跨项目分摊时，同事会在群聊或个人表里补充说明，再回系统补录。关键原因目前没有作为结构化字段随业务交接。",
+                "character": "林亦舟"
+              },
+              {
+                "id": "research-f15",
+                "source": "科研-024 · 验证与反馈记录",
+                "text": "每条辅助结果必须显示原记录。涉及餐补新旧制度冲突或同一票据跨项目分摊时，先由财务审核员核对；未经确认的结果不能覆盖原记录。",
+                "character": "林亦舟"
+              }
+            ],
+            "acceptance": "上月抽样 50 单，19 单补件；员工重复录入平均花 22 分钟。"
+          },
+          {
+            "title": "带版本和条款引用的审核辅助",
+            "owner": "财务审核员",
+            "status": "已完成角色事实采集，仍需试点验证",
+            "priority": "P0",
+            "evidence": [
+              {
+                "id": "research-f20",
+                "source": "科研-007 · 访谈事实记录",
+                "text": "初审先查发票、项目余额和制度，再核对出差申请；每天两次批量处理，中间排队。",
+                "character": "唐映秋"
+              },
+              {
+                "id": "research-f23",
+                "source": "科研-025 · 执行条件记录",
+                "text": "交接要带报销单、项目编码、状态事件和制度条款、当前版本和未解决事项。接手人明确确认后才结束本岗待办，发送消息不等于责任已转移。",
+                "character": "唐映秋"
+              },
+              {
+                "id": "research-f22",
+                "source": "科研-009 · 流程与约束说明",
+                "text": "我只有审核权，不能改项目余额，也不能付款；AI 可以提示缺件，但不能代替我签字。",
+                "character": "唐映秋"
+              },
+              {
+                "id": "research-f24",
+                "source": "科研-026 · 协作规则记录",
+                "text": "规则由业务负责人维护，保存生效日期与适用范围。对餐补新旧制度冲突或同一票据跨项目分摊产生的争议，需要记录使用版本并由制度与审计负责人确认。",
+                "character": "唐映秋"
+              },
+              {
+                "id": "research-f25",
+                "source": "科研-027 · 验证与反馈记录",
+                "text": "我分派异常时要写明处理人、截止时间与退回原因，超时交给财务共享负责人协调；不能只把状态改成“已转交”。",
+                "character": "唐映秋"
+              },
+              {
+                "id": "research-f21",
+                "source": "科研-008 · 业务事件样本",
+                "text": "现有报销规则散落在 2024 制度和 2026 补充通知里，餐补上限两个版本不一致。",
+                "character": "唐映秋"
+              }
+            ],
+            "acceptance": "我只有审核权，不能改项目余额，也不能付款；AI 可以提示缺件，但不能代替我签字。"
+          },
+          {
+            "title": "对齐 ERP/OA 身份与状态",
+            "owner": "信息中心管理员",
+            "status": "已完成角色事实采集，仍需试点验证",
+            "priority": "P1",
+            "evidence": [
+              {
+                "id": "research-f30",
+                "source": "科研-010 · 访谈事实记录",
+                "text": "ERP 存单据，OA 存出差申请；两边人员标识不一致，通过工号表映射。",
+                "character": "秦芮"
+              },
+              {
+                "id": "research-f31",
+                "source": "科研-011 · 业务事件样本",
+                "text": "状态事件可导出 CSV，但“已补交”不等于“已复核”；需要按事件时间重建节点。",
+                "character": "秦芮"
+              },
+              {
+                "id": "research-f32",
+                "source": "科研-012 · 流程与约束说明",
+                "text": "ERP 只有测试环境的只读接口，生产写入需另行审批；没有发票验真实时接口。",
+                "character": "秦芮"
+              },
+              {
+                "id": "research-f33",
+                "source": "科研-028 · 执行条件记录",
+                "text": "报销单、项目编码、状态事件和制度条款需要校验主编号、事件时间、来源和版本；缺少关键字段进入人工修复队列，不用猜测值补齐。",
+                "character": "秦芮"
+              },
+              {
+                "id": "research-f34",
+                "source": "科研-029 · 协作规则记录",
+                "text": "试点数据按每日两次刷新，原文按版本同步。超过一个周期的结果标注待刷新；历史快照不能伪装成当前状态。",
+                "character": "秦芮"
+              },
+              {
+                "id": "research-f35",
+                "source": "科研-030 · 验证与反馈记录",
+                "text": "接口失败时继续原人工流程，保留只读快照与时间戳；恢复后按业务编号去重补齐，不能重复创建同一待办。",
+                "character": "秦芮"
+              }
+            ],
+            "acceptance": "ERP 只有测试环境的只读接口，生产写入需另行审批；没有发票验真实时接口。"
+          },
+          {
+            "title": "按角色脱敏并保留审计依据",
+            "owner": "制度与审计负责人",
+            "status": "已完成角色事实采集，仍需试点验证",
+            "priority": "P0",
+            "evidence": [
+              {
+                "id": "research-f41",
+                "source": "科研-014 · 业务事件样本",
+                "text": "报销附件含身份证与银行卡号；按项目和财务角色授权，日志不要记录完整卡号。",
+                "character": "傅景"
+              },
+              {
+                "id": "research-f44",
+                "source": "科研-032 · 协作规则记录",
+                "text": "出现餐补新旧制度冲突或同一票据跨项目分摊、依据缺失或关键系统不可用时，停止自动建议并标明原因、接手人及人工确认时间。",
+                "character": "傅景"
+              },
+              {
+                "id": "research-f42",
+                "source": "科研-015 · 流程与约束说明",
+                "text": "每条审核建议要能追到制度条款和单据字段；缺少依据时转人工。",
+                "character": "傅景"
+              },
+              {
+                "id": "research-f43",
+                "source": "科研-031 · 执行条件记录",
+                "text": "本轮合成试点评价记录暂留 90 天，到期由制度与审计负责人确认删除或归档；真实组织的资料留存期限需另行核实。",
+                "character": "傅景"
+              },
+              {
+                "id": "research-f45",
+                "source": "科研-033 · 验证与反馈记录",
+                "text": "审核日志保留报销单、项目编码、状态事件和制度条款的版本、建议内容、人工修正与签核人，能重建当次处理；不记录口令或非必要个人信息。",
+                "character": "傅景"
+              },
+              {
+                "id": "research-f40",
+                "source": "科研-013 · 访谈事实记录",
+                "text": "制度存在版本冲突，先确定生效日期和适用项目，不能让模型自行选一个标准。",
+                "character": "傅景"
+              }
+            ],
+            "acceptance": "每条审核建议要能追到制度条款和单据字段；缺少依据时转人工。"
+          },
+          {
+            "title": "复核到付款的交接清单",
+            "owner": "出纳",
+            "status": "证据待补充",
+            "priority": "P1",
+            "evidence": [
+              {
+                "id": "research-f50",
+                "source": "科研-016 · 访谈事实记录",
+                "text": "付款清单只接收已经复核通过的单据；财务初审通过不是付款依据。",
+                "character": "叶书"
+              },
+              {
+                "id": "research-f52",
+                "source": "科研-018 · 流程与约束说明",
+                "text": "支付和银行卡修改在本次范围外；我需要准确的审核完成时间和复核记录。",
+                "character": "叶书"
+              },
+              {
+                "id": "research-f53",
+                "source": "科研-034 · 执行条件记录",
+                "text": "各部门的完成时间要分别记录。普通报销 3 天内完成，补件率低于 15% 的分母、统计周期和排除规则由业务负责人固定，不能用消息发送量代替实际完成量。",
+                "character": "叶书"
+              },
+              {
+                "id": "research-f54",
+                "source": "科研-035 · 协作规则记录",
+                "text": "下游反馈必须关联原业务编号和当时的资料版本；由出纳受理，财务审核员核实，未确认前不承诺赔偿或结果。",
+                "character": "叶书"
+              },
+              {
+                "id": "research-f55",
+                "source": "科研-036 · 验证与反馈记录",
+                "text": "每周复盘与一个项目组的境内普通差旅单相关的误判和未解决问题，由财务共享负责人指定改进负责人，复测“普通报销 3 天内完成，补件率低于 15%”后才更新规则。",
+                "character": "叶书"
+              }
+            ],
+            "acceptance": "支付和银行卡修改在本次范围外；我需要准确的审核完成时间和复核记录。"
+          }
+        ],
+        "gaps": [
+          {
+            "role": "出纳",
+            "character": "叶书",
+            "topic": "指标",
+            "question": "有多少单、花多久，有统计样本吗？"
+          }
+        ],
+        "transcript": [
+          {
+            "id": "turn-1",
+            "speaker": "user",
+            "characterId": "research-r0",
+            "text": "请讲最近一次报销被退回的事件，从谁发起到交给谁，各环节处理和等待多久？最希望达成什么业务目标，怎样验收？请给单据或台账、版本与统计口径；预算、立项审批、数据授权和停止试点由谁决定？哪些仍是估计，还应访谈谁？",
+            "at": "2026-11-05T05:48:47.217Z"
+          },
+          {
+            "id": "turn-2",
+            "speaker": "character",
+            "characterId": "research-r0",
+            "text": "最近一次被退回的具体事件我手上没有可核对的记录，不能凭印象讲。流程上我能确认的是：员工提交→财务初审→项目负责人确认→财务复核→出纳付款，补材料会退回员工[research-f01]；但各环节实际处理和等待多久，目前没有测过，属于尚未核实。目标上管理层希望普通报销从9天缩到3天[research-f00]，我关心的是这个目标能否落到节点上验收。我的建议（待验证假设）：以节点事件台账为验收载体，按单据号记录每个节点的进入、退出时间和退回原因，统计口径统一为自然日、按提交时间起算，版本随流程变更留痕。预算、立项审批、数据授权和停止试点不在我权限内，需走对应审批，数据授权还要秦芮和傅景确认边界。哪些是估计：9天到3天是目标值不是实测基线。建议再访谈唐映秋核交接责任、秦芮核系统时间戳、傅景核审计口径。",
+            "at": "2026-11-05T05:48:47.217Z",
+            "factIds": [
+              "research-f01",
+              "research-f00"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "a78f930b-9978-413d-aa5e-8e5442a3a7ee",
+              "at": "2026-11-05T05:48:47.217Z",
+              "durationMs": 2247,
+              "usage": {
+                "prompt_tokens": 968,
+                "completion_tokens": 234,
+                "total_tokens": 1202
+              },
+              "attemptCount": 2,
+              "attempts": [
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "43802e1c-81d8-43b0-8b14-3eedf3443b75",
+                  "at": "2026-11-05T05:48:44.970Z",
+                  "durationMs": 2747,
+                  "usage": {
+                    "prompt_tokens": 892,
+                    "completion_tokens": 281,
+                    "total_tokens": 1173
+                  }
+                },
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "a78f930b-9978-413d-aa5e-8e5442a3a7ee",
+                  "at": "2026-11-05T05:48:47.217Z",
+                  "durationMs": 2247,
+                  "usage": {
+                    "prompt_tokens": 968,
+                    "completion_tokens": 234,
+                    "total_tokens": 1202
+                  }
+                }
+              ],
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "89789f65-4623-49fa-b8b5-b497bab64729",
+                "at": "2026-11-05T05:48:42.223Z",
+                "durationMs": 722,
+                "usage": {
+                  "prompt_tokens": 434,
+                  "completion_tokens": 30,
+                  "total_tokens": 464
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-3",
+            "speaker": "user",
+            "characterId": "research-r0",
+            "text": "您提到9天缩至3天并非实测。请具体说明本场景验收成功的试点标准、观察窗口和失败退出条件，以及试点预算上限、成本核算方式和可兑现收益；没有正式批准的部分请明确标为待确认。",
+            "at": "2026-11-05T05:50:00.085Z"
+          },
+          {
+            "id": "turn-4",
+            "speaker": "character",
+            "characterId": "research-r0",
+            "text": "验收标准我能明确的是：先在一个项目组试点，补件率从38%降到15%以下，且不能以绕过审批换速度[research-f02]。观察窗口和失败退出条件目前尚未核实，我不凭印象定；建议（待验证假设）以节点事件台账按单据号记录进入、退出和退回原因，窗口覆盖完整月度结算周期后再判定，退出条件需与傅景确认审计口径后写入试点方案。预算上限为10万元，需扣除接口、培训、复核和维护成本，既有系统采购不纳入节省额[research-f03]。成本核算方式尚未核实，我倾向按上述科目分项归集、单独列示，但这只是待验证假设。可兑现收益目前只能说到补件率下降和节点可追溯，9天到3天是目标值不是承诺。预算立项、数据授权和停止试点不在我权限内，均属待确认，需走对应审批，数据边界还要秦芮和傅景确认。",
+            "at": "2026-11-05T05:50:00.085Z",
+            "factIds": [
+              "research-f02",
+              "research-f03"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "df2cd5bc-5851-4e8d-a480-30ea4dd13c7d",
+              "at": "2026-11-05T05:50:00.085Z",
+              "durationMs": 2293,
+              "usage": {
+                "prompt_tokens": 1195,
+                "completion_tokens": 224,
+                "total_tokens": 1419
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "a26dac2d-a9eb-4156-ba7f-97706bd1e638",
+                "at": "2026-11-05T05:49:57.792Z",
+                "durationMs": 606,
+                "usage": {
+                  "prompt_tokens": 737,
+                  "completion_tokens": 22,
+                  "total_tokens": 759
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-5",
+            "speaker": "user",
+            "characterId": "research-r0",
+            "text": "请确认谁参与本项目决策、谁有否决权，首期试点应优先覆盖哪里、明确排除什么？您刚才表示审批不在您权限内，请区分财务负责人已能确认的职责分工与尚待正式授权的事项。",
+            "at": "2026-11-05T05:50:31.239Z"
+          },
+          {
+            "id": "turn-6",
+            "speaker": "character",
+            "characterId": "research-r0",
+            "text": "决策分工我能确认的是：业务立项由我牵头，制度与审计负责人有风险否决权，出纳参与交接结果验收[research-f04]。这三项是协作规则里写明的，不是我口头定的。首期范围也明确：只覆盖一个项目组的境内普通差旅单，先历史回放、再并行试点，不能直接关掉现有人工流程[research-f05]。排除项我理解为境外单据、非差旅类报销和其他项目组，但这属于我的解读，尚未核实，需在试点方案里写清。职责边界上，我能确认的是牵头立项、确定试点范围和验收口径；预算审批、数据授权、停止试点不在我权限内，属待确认，需走对应审批，数据边界还要秦芮和傅景确认。另外，否决权具体在哪些节点触发、是否覆盖试点中止，我尚未核实，建议与傅景对齐后写入方案。",
+            "at": "2026-11-05T05:50:31.239Z",
+            "factIds": [
+              "research-f04",
+              "research-f05"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "6f70f2a9-4854-4b2d-b7d0-78ad029938ba",
+              "at": "2026-11-05T05:50:31.238Z",
+              "durationMs": 1920,
+              "usage": {
+                "prompt_tokens": 1561,
+                "completion_tokens": 209,
+                "total_tokens": 1770
+              },
+              "attemptCount": 2,
+              "attempts": [
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "ed4c74db-fa69-4dd0-bd6b-35da9bb7fd0a",
+                  "at": "2026-11-05T05:50:29.318Z",
+                  "durationMs": 2206,
+                  "usage": {
+                    "prompt_tokens": 1485,
+                    "completion_tokens": 218,
+                    "total_tokens": 1703
+                  }
+                },
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "6f70f2a9-4854-4b2d-b7d0-78ad029938ba",
+                  "at": "2026-11-05T05:50:31.238Z",
+                  "durationMs": 1920,
+                  "usage": {
+                    "prompt_tokens": 1561,
+                    "completion_tokens": 209,
+                    "total_tokens": 1770
+                  }
+                }
+              ],
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "78b85a86-4453-46fd-9abb-db6e9aa91557",
+                "at": "2026-11-05T05:50:27.112Z",
+                "durationMs": 809,
+                "usage": {
+                  "prompt_tokens": 1028,
+                  "completion_tokens": 14,
+                  "total_tokens": 1042
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-7",
+            "speaker": "user",
+            "characterId": "research-r1",
+            "text": "请讲最近一次报销实际经历：哪一单、因为什么被退回，补了几轮材料、在哪里卡住？您从出差结束到提交、收到补件通知各花多久？请区分确有记录的事件与个人估计，并告诉我原始单据或时间戳在哪里。",
+            "at": "2026-11-05T05:51:10.135Z"
+          },
+          {
+            "id": "turn-8",
+            "speaker": "character",
+            "characterId": "research-r1",
+            "text": "最近一次是上周一提交的差旅单，周四才被通知缺项目编码，中间在系统里只看到“待审核”，没有更细的状态 [research-f10]。从出差结束到提交隔了多久、补了几轮，我手头没有逐条记录，只能说是个人估计，不能当事实用；原始单据和提交时间戳在系统里，具体位置我尚未核实，需要信息中心确认能否导出。另外有一张交通票涉及两个项目，财务让我分摊，但系统只能选一个项目 [research-f11]，这类单子即使补了编码也可能卡在分摊上。这两点直接影响我负责的“提交前检查缺件及项目分摊”：如果提交前能拦住缺编码、提示多项目分摊，我这边现场就能少跑一轮。想确认：缺件通知的触发节点和超时口径现在有没有明确？",
+            "at": "2026-11-05T05:51:10.135Z",
+            "factIds": [
+              "research-f10",
+              "research-f11"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "142ac13c-86ab-4471-8f05-07c3b446d204",
+              "at": "2026-11-05T05:51:10.135Z",
+              "durationMs": 2332,
+              "usage": {
+                "prompt_tokens": 872,
+                "completion_tokens": 200,
+                "total_tokens": 1072
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "569c68c3-cc62-46bc-b2a6-b84b0b43c4e0",
+                "at": "2026-11-05T05:51:07.802Z",
+                "durationMs": 703,
+                "usage": {
+                  "prompt_tokens": 440,
+                  "completion_tokens": 30,
+                  "total_tokens": 470
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-9",
+            "speaker": "user",
+            "characterId": "research-r1",
+            "text": "为了核实现状基线，您能提供报销单量、补件率及耗时的统计样本和起止口径吗？另外，项目现场提交报销时的设备、网络或文件上传限制是什么？请说明这会怎样影响预检查的使用。",
+            "at": "2026-11-05T05:52:53.236Z"
+          },
+          {
+            "id": "turn-10",
+            "speaker": "character",
+            "characterId": "research-r1",
+            "text": "单量和补件率我这边只有一份抽样口径：上月抽了 50 单，其中 19 单补件，员工因重复录入平均花 22 分钟 [research-f12]。这是抽样，不是全量，起止时间和统计范围我尚未核实，得请财务共享那边确认原始台账。现场条件上，我是在一个项目组的境内普通差旅单场景用现有终端操作，要求保留待补信息和最后同步时间，不能让一线为了办完一项业务反复登录多个系统 [research-f13]。这对预检查的影响很直接：如果检查结果只弹在另一个系统里、或者断网后不保留待补状态，现场就等于多一道登录和重录，反而增加负担。所以我想先确认，预检查是嵌在现有提交入口里，还是独立页面？缺件提示和最后同步时间能不能留在同一处？这两点没定，我这边没法判断现场能不能用起来。",
+            "at": "2026-11-05T05:52:53.236Z",
+            "factIds": [
+              "research-f12",
+              "research-f13"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "eb1f9aea-ddee-41ef-bee5-8599b460bf90",
+              "at": "2026-11-05T05:52:53.236Z",
+              "durationMs": 2179,
+              "usage": {
+                "prompt_tokens": 1160,
+                "completion_tokens": 215,
+                "total_tokens": 1375
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "6f0281eb-d36b-4f59-a99e-16161b3bc59a",
+                "at": "2026-11-05T05:52:51.057Z",
+                "durationMs": 862,
+                "usage": {
+                  "prompt_tokens": 710,
+                  "completion_tokens": 18,
+                  "total_tokens": 728
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-11",
+            "speaker": "user",
+            "characterId": "research-r1",
+            "text": "请说明一线实际有哪些绕开系统的习惯，为什么这样做、会造成什么交接或权限风险？如果预检查给出缺件、分摊或制度解释，您将怎样复核，发现错误或版本冲突时由谁接手？",
+            "at": "2026-11-05T05:53:16.054Z"
+          },
+          {
+            "id": "turn-12",
+            "speaker": "character",
+            "characterId": "research-r1",
+            "text": "现场确实有绕开系统的做法：遇到餐补新旧制度冲突，或同一张票要跨项目分摊，同事先在群聊或个人表里写说明，再回系统补录 [research-f14]。原因是系统里没有地方承载这类说明，关键原因没作为结构化字段随业务交接 [research-f14]，审核员看到的只是补录后的结果。风险在于说明散在群聊和个人表里，交接时容易丢，审计也追不到依据；权限上这些说明不在系统内，谁能看、谁能改没有约束，我这边不能替财务认定哪种解释有效。\n\n预检查如果给出缺件、分摊或制度解释，我的复核方式是每条结果必须能点回原记录，先由财务审核员核对，未经确认的结果不能覆盖原记录 [research-f15]。发现错误或版本冲突时，我不自行改判，按这个顺序交给财务审核员接手；制度条款本身有冲突的，需要制度与审计负责人定口径。这两类交接的时限和责任人目前尚未核实，建议在试点前明确，否则现场还是会退回群聊补说明。",
+            "at": "2026-11-05T05:53:16.054Z",
+            "factIds": [
+              "research-f14",
+              "research-f15"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "fe522977-9eb0-411d-a373-befa8fc47c42",
+              "at": "2026-11-05T05:53:16.054Z",
+              "durationMs": 2165,
+              "usage": {
+                "prompt_tokens": 1458,
+                "completion_tokens": 249,
+                "total_tokens": 1707
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "3f2fd4da-dbd8-4fa3-862e-893af9acca0d",
+                "at": "2026-11-05T05:53:13.888Z",
+                "durationMs": 587,
+                "usage": {
+                  "prompt_tokens": 989,
+                  "completion_tokens": 22,
+                  "total_tokens": 1011
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-13",
+            "speaker": "user",
+            "characterId": "research-r2",
+            "text": "请按最近一单还原财务初审、项目确认、复核、出纳接收的实际流程，明确补件在哪一步返回。您能提供哪些原始材料、模板、节点台账或证据核对这条流程？请给记录编号、版本及尚未提供的缺口。",
+            "at": "2026-11-05T05:57:48.466Z"
+          },
+          {
+            "id": "turn-14",
+            "speaker": "character",
+            "characterId": "research-r2",
+            "text": "先说明边界：最近一单的具体流转我尚未核实，不能凭印象还原成事实。就我岗位能确认的流程节点是：初审先查发票、项目余额和制度，再核对出差申请，每天两次批量处理，中间排队 [research-f20]；交接必须带报销单、项目编码、状态事件和制度条款、当前版本和未解决事项，接手人明确确认后才结束本岗待办，发消息不等于责任已转移 [research-f23]。补件返回点我只能说到初审环节会因缺件退回，具体是初审退回还是项目确认后退回，需要调取该单节点台账核实。可提供的原始材料：该单报销单、发票与出差申请、项目编码、当前版本号、未解决事项清单；模板方面有交接清单模板，版本号尚未核实。缺口是：节点事件台账、超时记录、项目确认与复核的确认痕迹、出纳接收签收记录，这些我手上没有，需向顾明岚或秦芮确认能否调取。建议先按 research-f23 的交接要素建台账，作为待验证假设。",
+            "at": "2026-11-05T05:57:48.466Z",
+            "factIds": [
+              "research-f20",
+              "research-f23"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "41727211-5c98-4f6d-b982-62ad62200621",
+              "at": "2026-11-05T05:57:48.466Z",
+              "durationMs": 2695,
+              "usage": {
+                "prompt_tokens": 962,
+                "completion_tokens": 254,
+                "total_tokens": 1216
+              },
+              "attemptCount": 2,
+              "attempts": [
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "a589bef3-f9fa-42d4-9ff7-3c36e0d8d863",
+                  "at": "2026-11-05T05:57:45.771Z",
+                  "durationMs": 2310,
+                  "usage": {
+                    "prompt_tokens": 886,
+                    "completion_tokens": 232,
+                    "total_tokens": 1118
+                  }
+                },
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "41727211-5c98-4f6d-b982-62ad62200621",
+                  "at": "2026-11-05T05:57:48.466Z",
+                  "durationMs": 2695,
+                  "usage": {
+                    "prompt_tokens": 962,
+                    "completion_tokens": 254,
+                    "total_tokens": 1216
+                  }
+                }
+              ],
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "3ae67507-c1c7-4603-9171-3c69518d4fd0",
+                "at": "2026-11-05T05:57:43.460Z",
+                "durationMs": 498,
+                "usage": {
+                  "prompt_tokens": 439,
+                  "completion_tokens": 30,
+                  "total_tokens": 469
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-15",
+            "speaker": "user",
+            "characterId": "research-r2",
+            "text": "为了按原件核对，请列出目前确实可提供的材料、模板或证据及版本、持有人、授权范围，区分合成说明和原始附件。哪些审核或放行操作必须由具名人员人工审批，AI或预检查不能代替谁的权限？",
+            "at": "2026-11-05T05:58:20.801Z"
+          },
+          {
+            "id": "turn-16",
+            "speaker": "character",
+            "characterId": "research-r2",
+            "text": "先按我岗位能确认的边界说：我只有审核权，不能改项目余额，也不能付款；AI 可以提示缺件，但不能代替我签字 [research-f22]。所以初审结论、复核放行、付款指令这几类必须由具名人员人工审批，AI 或预检查只能做提示，不能替代任何人的签字权限。\n\n可提供的材料我分两类说。原始附件：该单报销单、发票、出差申请、项目编码，持有人是我，授权范围限于本岗审核使用。模板：交接清单模板，版本号尚未核实。合成说明类：我上一轮提到的节点事件台账、超时记录、项目确认与复核确认痕迹、出纳签收记录，这些我手上没有，属于需向顾明岚或秦芮确认能否调取的缺口，不能当作已有证据。\n\n交接这块要按 research-f23 的要素来：报销单、项目编码、状态事件和制度条款、当前版本和未解决事项，接手人明确确认后才结束本岗待办，发消息不等于责任已转移 [research-f23]。你问的版本和授权范围，我建议按材料逐项登记持有人和用途，作为待验证假设，具体版本号我尚未核实。",
+            "at": "2026-11-05T05:58:20.801Z",
+            "factIds": [
+              "research-f22",
+              "research-f23"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "81c2f5ed-2d69-494f-8d96-9207ff03571f",
+              "at": "2026-11-05T05:58:20.801Z",
+              "durationMs": 2592,
+              "usage": {
+                "prompt_tokens": 1215,
+                "completion_tokens": 282,
+                "total_tokens": 1497
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "a071ccab-9718-486f-b074-7114c55e6ec3",
+                "at": "2026-11-05T05:58:18.209Z",
+                "durationMs": 862,
+                "usage": {
+                  "prompt_tokens": 764,
+                  "completion_tokens": 26,
+                  "total_tokens": 790
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-17",
+            "speaker": "user",
+            "characterId": "research-r2",
+            "text": "业务规则由谁维护、以哪个版本为准，餐补新旧条款或项目分摊冲突如何处理？出现缺件、超时或跨部门争议时，具名责任人怎样分派、接单、升级并确认关闭？",
+            "at": "2026-11-05T05:58:43.496Z"
+          },
+          {
+            "id": "turn-18",
+            "speaker": "character",
+            "characterId": "research-r2",
+            "text": "规则维护和版本这块，我能确认的是：规则由业务负责人维护，保存生效日期与适用范围；遇到餐补新旧制度冲突或同一票据跨项目分摊的争议，要记录使用版本，并由制度与审计负责人确认 [research-f24]。所以以哪个版本为准，不是我在审核环节自行裁定的，我只能按已确认的版本引用条款，冲突未确认前不能替制度方下结论。\n\n分派和升级方面，我分派异常时必须写明处理人、截止时间与退回原因，超时交给财务共享负责人协调，不能只把状态改成“已转交” [research-f25]。接单和关闭我要求接手人明确确认，发消息不等于责任已转移。\n\n缺件退回具体落在哪个节点、跨部门争议的升级时限，我尚未核实，需要调节点台账。建议把版本号、确认人、关闭痕迹一并记入台账，作为待验证假设。",
+            "at": "2026-11-05T05:58:43.496Z",
+            "factIds": [
+              "research-f24",
+              "research-f25"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "daaf2f04-9728-4853-a1e9-b8bd0dc3e3db",
+              "at": "2026-11-05T05:58:43.496Z",
+              "durationMs": 2136,
+              "usage": {
+                "prompt_tokens": 1568,
+                "completion_tokens": 216,
+                "total_tokens": 1784
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "993b2b33-6fca-4da1-a6e2-7a2c279f973c",
+                "at": "2026-11-05T05:58:41.360Z",
+                "durationMs": 816,
+                "usage": {
+                  "prompt_tokens": 1111,
+                  "completion_tokens": 22,
+                  "total_tokens": 1133
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-19",
+            "speaker": "user",
+            "characterId": "research-r2",
+            "text": "可以提供哪些材料、模板或证据？请只核对当前能取得的原始资料清单，注明脱敏范围、版本与持有人；目前还未实际拿到的附件不要写为已取得。",
+            "at": "2026-11-05T05:59:03.175Z"
+          },
+          {
+            "id": "turn-20",
+            "speaker": "character",
+            "characterId": "research-r2",
+            "text": "按我岗位现在能实际拿出的原始资料，清单如下：该单报销单、发票、出差申请、项目编码，持有人是我，授权范围限于本岗审核使用，脱敏范围是去除与审核无关的个人信息，版本号尚未核实。模板方面有交接清单模板，持有人是我，版本号尚未核实。\n\n需要说明的是，节点事件台账、超时记录、项目确认与复核的确认痕迹、出纳签收记录，这些我手上没有，不能写成已取得，需向顾明岚或秦芮确认能否调取。\n\n交接材料要按 research-f23 的要素准备：报销单、项目编码、状态事件和制度条款、当前版本和未解决事项，接手人明确确认后才结束本岗待办 [research-f23]。另外提醒一句，我只有审核权，不能改项目余额也不能付款，AI 只能提示缺件，不能代替我签字 [research-f22]，所以清单里凡涉及放行的材料，都要保留具名审批痕迹。建议按材料逐项登记持有人、用途和版本，作为待验证假设。",
+            "at": "2026-11-05T05:59:03.175Z",
+            "factIds": [
+              "research-f23",
+              "research-f22"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "33f9e9d3-fcfd-4048-a8ef-e372435bb510",
+              "at": "2026-11-05T05:59:03.174Z",
+              "durationMs": 1768,
+              "usage": {
+                "prompt_tokens": 1834,
+                "completion_tokens": 252,
+                "total_tokens": 2086
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "814c108b-3cb0-44e9-b83b-a887218b1916",
+                "at": "2026-11-05T05:59:01.406Z",
+                "durationMs": 749,
+                "usage": {
+                  "prompt_tokens": 1383,
+                  "completion_tokens": 18,
+                  "total_tokens": 1401
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-21",
+            "speaker": "user",
+            "characterId": "research-r3",
+            "text": "目前报销涉及哪些系统和工具？各自保存哪些字段、状态和时间戳，单据号、项目编码、版本口径与数据质量有什么问题？请区分可核对的系统事实与尚待导出的原始数据。",
+            "at": "2026-11-05T05:59:20.171Z"
+          },
+          {
+            "id": "turn-22",
+            "speaker": "character",
+            "characterId": "research-r3",
+            "text": "先按我能核对的系统事实说：ERP 存单据，OA 存出差申请，两边人员标识不一致，目前靠工号表映射 [research-f30]。这意味着单据号、项目编码、人员身份在跨系统关联时不能直接对齐，映射表本身的维护责任和更新频率我这边尚未核实。状态事件可以导出 CSV，但“已补交”不等于“已复核”，需要按事件时间重建节点 [research-f31]，所以不能把补交时间直接当成审核完成时间。至于各系统具体保存哪些字段、状态枚举和时间戳精度，以及版本口径和数据质量缺陷，属于尚待导出的原始数据，我现在不能下结论。建议先做一次字段清单和样本导出核对，明确单据号唯一性、项目编码对应关系、版本取值规则和缺失率，再判断集成条件是否满足。这个核对需要财务共享和审计侧确认口径，我这边负责系统侧导出与映射验证。",
+            "at": "2026-11-05T05:59:20.171Z",
+            "factIds": [
+              "research-f30",
+              "research-f31"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "f7231bba-4017-4ea1-8fd8-8b70d4253c6e",
+              "at": "2026-11-05T05:59:20.170Z",
+              "durationMs": 2183,
+              "usage": {
+                "prompt_tokens": 936,
+                "completion_tokens": 215,
+                "total_tokens": 1151
+              },
+              "attemptCount": 2,
+              "attempts": [
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "c57427a8-5475-4773-8999-bbbf1ccec5be",
+                  "at": "2026-11-05T05:59:17.988Z",
+                  "durationMs": 2363,
+                  "usage": {
+                    "prompt_tokens": 860,
+                    "completion_tokens": 226,
+                    "total_tokens": 1086
+                  }
+                },
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "f7231bba-4017-4ea1-8fd8-8b70d4253c6e",
+                  "at": "2026-11-05T05:59:20.170Z",
+                  "durationMs": 2183,
+                  "usage": {
+                    "prompt_tokens": 936,
+                    "completion_tokens": 215,
+                    "total_tokens": 1151
+                  }
+                }
+              ],
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "9e37440b-4262-4bdf-820a-d492881d7b81",
+                "at": "2026-11-05T05:59:15.625Z",
+                "durationMs": 838,
+                "usage": {
+                  "prompt_tokens": 410,
+                  "completion_tokens": 30,
+                  "total_tokens": 440
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-23",
+            "speaker": "user",
+            "characterId": "research-r3",
+            "text": "现有系统有哪些可用接口，能读还是能写，权限由谁授权？如果发现脏数据、缺字段、项目编码映射错误或状态冲突，怎样隔离、核对并确定权威来源？",
+            "at": "2026-11-05T06:02:37.358Z"
+          },
+          {
+            "id": "turn-24",
+            "speaker": "character",
+            "characterId": "research-r3",
+            "text": "接口这块我先说能核实的：ERP 目前只有测试环境的只读接口，生产写入要另行审批，发票验真也没有实时接口 [research-f32]。所以任何“提交前自动校验发票”或“回写审核状态”的设想，现阶段都不能按已具备能力来谈，需要走审批确认，我这边不能自行开通。权限授权主体和审批链路我尚未核实，建议由财务共享牵头、审计侧确认口径后再定。\n\n脏数据和缺字段的处理，我的立场是不猜值：报销单、项目编码、状态事件和制度条款要校验主编号、事件时间、来源和版本，缺关键字段的进人工修复队列 [research-f33]。项目编码映射错误和状态冲突，我建议先按单据号隔离到待核对清单，由业务方确认权威来源后再回填，映射表维护责任也要明确。具体隔离规则和权威源判定标准尚未核实，需要和唐映秋、傅景对齐后再落到导出核对方案里。",
+            "at": "2026-11-05T06:02:37.358Z",
+            "factIds": [
+              "research-f32",
+              "research-f33"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "ffc6289d-f380-4ea1-ab41-a9735b4d8c8b",
+              "at": "2026-11-05T06:02:37.357Z",
+              "durationMs": 2230,
+              "usage": {
+                "prompt_tokens": 1149,
+                "completion_tokens": 229,
+                "total_tokens": 1378
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "fc33bbee-2e8d-4572-b81d-c2091ab52d23",
+                "at": "2026-11-05T06:02:35.127Z",
+                "durationMs": 828,
+                "usage": {
+                  "prompt_tokens": 685,
+                  "completion_tokens": 22,
+                  "total_tokens": 707
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-25",
+            "speaker": "user",
+            "characterId": "research-r3",
+            "text": "数据多久更新，如何识别过期记录并展示最后同步时间？系统或接口中断、超时、重试和重复请求时，现场应怎样停止、降级、恢复，由谁接单？",
+            "at": "2026-11-05T06:03:05.956Z"
+          },
+          {
+            "id": "turn-26",
+            "speaker": "character",
+            "characterId": "research-r3",
+            "text": "更新节奏我能核实的是：试点数据按每日两次刷新，原文按版本同步；超过一个周期的结果要标注待刷新，历史快照不能伪装成当前状态 [research-f34]。所以展示上我倾向每条结果带“最后同步时间+数据版本+是否待刷新”三个标识，过期判定按刷新周期算，而不是按单据时间算。具体到各系统时间戳精度和版本取值规则，属于尚待导出的原始数据，尚未核实，需要先做字段清单和样本核对。\n\n中断和降级方面：接口失败时继续原人工流程，保留只读快照与时间戳；恢复后按业务编号去重补齐，不能重复创建同一待办 [research-f35]。重试次数、超时阈值和停止条件我这边尚未核实，建议先定“失败即降级、不阻塞人工”的底线，再补参数。接单责任要分清：系统侧故障由我这边接单排查，业务侧补件和审核判断仍归财务共享与审核员，不能混成一张工单。谁最终确认恢复、按什么口径验收，需要和顾明岚、唐映秋对齐后再定。",
+            "at": "2026-11-05T06:03:05.956Z",
+            "factIds": [
+              "research-f34",
+              "research-f35"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "38dff31f-beca-4166-bc0a-94e2d93dd695",
+              "at": "2026-11-05T06:03:05.956Z",
+              "durationMs": 2600,
+              "usage": {
+                "prompt_tokens": 1443,
+                "completion_tokens": 268,
+                "total_tokens": 1711
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "fc0743fb-f878-4383-a3f9-6da843b8359f",
+                "at": "2026-11-05T06:03:03.356Z",
+                "durationMs": 1085,
+                "usage": {
+                  "prompt_tokens": 975,
+                  "completion_tokens": 18,
+                  "total_tokens": 993
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-27",
+            "speaker": "user",
+            "characterId": "research-r4",
+            "text": "本项目有哪些安全、合规和业务红线？哪些操作必须人工审批、谁有权限及风险否决权？请明确AI能否读取身份证、账户、金额，能否改项目余额、签字、跳过审批或发起付款，以及授权与停止条件。",
+            "at": "2026-11-05T06:03:29.188Z"
+          },
+          {
+            "id": "turn-28",
+            "speaker": "character",
+            "characterId": "research-r4",
+            "text": "先划清我这边能定的边界：报销附件含身份证与银行卡号，只能按项目和财务角色授权，日志不得记录完整卡号 [research-f41]。所以AI读取身份证、账户这类敏感字段，我倾向默认不读，确需读取须走授权并留脱敏审计痕迹；金额可读用于核对，但不得据此自动改账。改项目余额、代签字、跳过审批、发起付款，这四项我明确不同意由AI执行，必须人工审批，具体审批人待与顾明岚、唐映秋核实。风险否决权我保留在制度与审计侧，但否决清单和触发口径尚未核实。停止条件可参照：餐补新旧制度冲突、同一票据跨项目分摊、依据缺失或关键系统不可用时，停止自动建议并标明原因、接手人及人工确认时间 [research-f44]。请澄清：谁对AI输出承担最终审核责任，以及脱敏后审计日志保留多久、由谁调阅？",
+            "at": "2026-11-05T06:03:29.188Z",
+            "factIds": [
+              "research-f41",
+              "research-f44"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "568d1739-cf8e-4f38-a2be-e0b70b58ed8a",
+              "at": "2026-11-05T06:03:29.188Z",
+              "durationMs": 2519,
+              "usage": {
+                "prompt_tokens": 956,
+                "completion_tokens": 223,
+                "total_tokens": 1179
+              },
+              "attemptCount": 2,
+              "attempts": [
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "af737760-2635-426c-91da-6c268ba21b5f",
+                  "at": "2026-11-05T06:03:26.669Z",
+                  "durationMs": 2396,
+                  "usage": {
+                    "prompt_tokens": 880,
+                    "completion_tokens": 253,
+                    "total_tokens": 1133
+                  }
+                },
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "568d1739-cf8e-4f38-a2be-e0b70b58ed8a",
+                  "at": "2026-11-05T06:03:29.188Z",
+                  "durationMs": 2519,
+                  "usage": {
+                    "prompt_tokens": 956,
+                    "completion_tokens": 223,
+                    "total_tokens": 1179
+                  }
+                }
+              ],
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "71ab6d41-7d8c-4eba-be13-314fdd4aab7f",
+                "at": "2026-11-05T06:03:24.273Z",
+                "durationMs": 788,
+                "usage": {
+                  "prompt_tokens": 422,
+                  "completion_tokens": 30,
+                  "total_tokens": 452
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-29",
+            "speaker": "user",
+            "characterId": "research-r4",
+            "text": "请确认试点验收成功的安全与审计标准：哪些指标必须为零、哪些错误一发生就停止？报销记录、审计日志及脱敏样本各保留多久，删除和留存由谁批准？尚未核实的年限请明确说明。",
+            "at": "2026-11-05T06:03:55.841Z"
+          },
+          {
+            "id": "turn-30",
+            "speaker": "character",
+            "characterId": "research-r4",
+            "text": "验收标准我分两层说。第一层是“必须为零”的硬指标：审核建议无法追溯到制度条款和单据字段的条数必须为零，缺依据未转人工的必须为零 [research-f42]；越权读取身份证、银行卡号等敏感字段的次数必须为零。第二层是“一发生即停止”：出现餐补新旧制度冲突、同一票据跨项目分摊、依据缺失或关键系统不可用，立即停止自动建议，并标明原因、接手人和人工确认时间 [research-f44]。这两条我建议直接写进试点验收清单，但“停止后多久恢复”的口径尚未核实，需与顾明岚、唐映秋对齐。\n\n留存年限方面，报销记录、审计日志、脱敏样本各保留多久，目前尚未核实，我不虚构年限。删除和留存变更我倾向由制度与审计侧审批、信息中心执行、财务共享留痕，但这只是待验证假设，需秦芮确认系统能否按角色分级留存。请澄清：验收由谁签字，日志调阅权限归谁？",
+            "at": "2026-11-05T06:03:55.841Z",
+            "factIds": [
+              "research-f42",
+              "research-f44"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "2047c1b1-f9ef-4cba-ac6f-f1fdc5147133",
+              "at": "2026-11-05T06:03:55.841Z",
+              "durationMs": 2549,
+              "usage": {
+                "prompt_tokens": 1171,
+                "completion_tokens": 243,
+                "total_tokens": 1414
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "ab180490-71ed-43b8-9ec9-4da12775d57f",
+                "at": "2026-11-05T06:03:53.291Z",
+                "durationMs": 1199,
+                "usage": {
+                  "prompt_tokens": 713,
+                  "completion_tokens": 26,
+                  "total_tokens": 739
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-31",
+            "speaker": "user",
+            "characterId": "research-r4",
+            "text": "记录保留多久，删除和留存如何处理？请区分已正式规定的年限与需要另行核实的事项。",
+            "at": "2026-11-05T06:04:22.662Z"
+          },
+          {
+            "id": "turn-32",
+            "speaker": "character",
+            "characterId": "research-r4",
+            "text": "留存这块我分两类说，避免把合成试点口径当成正式制度。\n\n已明确的是本轮合成试点评价记录：暂留 90 天，到期由我确认删除或归档 [research-f43]。这是试点执行条件，不是组织正式留存年限。审核日志的内容范围也有明确口径：保留报销单、项目编码、状态事件、制度条款版本、建议内容、人工修正与签核人，能重建当次处理，不记录口令或非必要个人信息 [research-f45]。\n\n需要另行核实的是：真实组织的报销记录、审计日志、脱敏样本各自正式保留多久，目前尚未核实，我不虚构年限。删除与留存变更我倾向由制度与审计侧审批、信息中心执行、财务共享留痕，但这是待验证假设，需秦芮确认系统能否按角色分级留存。请澄清：正式年限由哪份制度文件规定，以及日志调阅权限归谁、是否需我逐次授权？",
+            "at": "2026-11-05T06:04:22.662Z",
+            "factIds": [
+              "research-f43",
+              "research-f45"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "55ac26a7-c3cf-45de-b529-ccfd07fbf256",
+              "at": "2026-11-05T06:04:22.662Z",
+              "durationMs": 2148,
+              "usage": {
+                "prompt_tokens": 1470,
+                "completion_tokens": 223,
+                "total_tokens": 1693
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "2e9e745a-e91f-4745-86b3-0916d7fd3631",
+                "at": "2026-11-05T06:04:20.514Z",
+                "durationMs": 1102,
+                "usage": {
+                  "prompt_tokens": 994,
+                  "completion_tokens": 18,
+                  "total_tokens": 1012
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-33",
+            "speaker": "user",
+            "characterId": "research-r4",
+            "text": "有哪些安全、合规或业务红线？请说明制度冲突及金额核对的禁止事项。",
+            "at": "2026-11-05T06:04:50.362Z"
+          },
+          {
+            "id": "turn-34",
+            "speaker": "character",
+            "characterId": "research-r4",
+            "text": "红线我按三条讲。第一，制度版本冲突是硬红线：制度存在版本冲突时，必须先确定生效日期和适用项目，不能让模型自行选一个标准 [research-f40]。所以AI遇到新旧制度并存，只能停下来标注冲突、给出待确认项，不能输出唯一结论。第二，敏感字段红线：报销附件含身份证与银行卡号，只能按项目和财务角色授权读取，日志不得记录完整卡号 [research-f41]。第三，金额核对红线：金额可读用于核对，但不得据此自动改账、改项目余额、代签字、跳过审批或发起付款，这些必须人工审批。\n\n需要澄清的是：制度冲突的判定由谁发起、生效日期以哪份文件为准，目前尚未核实；金额核对发现差异后的处置路径和责任人，也需与唐映秋、顾明岚对齐。我建议把“冲突未定即停止自动建议”写进验收清单，但这只是待验证假设。",
+            "at": "2026-11-05T06:04:50.362Z",
+            "factIds": [
+              "research-f40",
+              "research-f41"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "553b0498-c253-4185-8bbb-c62e078a0a42",
+              "at": "2026-11-05T06:04:50.362Z",
+              "durationMs": 1849,
+              "usage": {
+                "prompt_tokens": 1696,
+                "completion_tokens": 221,
+                "total_tokens": 1917
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "d5142f97-ce44-4a25-9672-43e23a0d849a",
+                "at": "2026-11-05T06:04:48.513Z",
+                "durationMs": 921,
+                "usage": {
+                  "prompt_tokens": 1253,
+                  "completion_tokens": 22,
+                  "total_tokens": 1275
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-35",
+            "speaker": "user",
+            "characterId": "research-r5",
+            "text": "请讲最近一次跨部门交接冲突，您收到的资料缺什么、怎样补救？有多少单、花多久，有可以核对的统计样本吗？",
+            "at": "2026-11-05T06:05:18.366Z"
+          },
+          {
+            "id": "turn-36",
+            "speaker": "character",
+            "characterId": "research-r5",
+            "text": "具体到最近一次冲突，我这边没有可核对的统计样本，单量和耗时都尚未核实，不能凭印象给数。我能确认的口径是：付款清单只接收已经复核通过的单据，财务初审通过不是付款依据 [research-f50]；支付和银行卡修改不在本次范围，我需要的是准确的审核完成时间和复核记录 [research-f52]。所以交接冲突对我最直接的影响，是复核记录或完成时间缺失时，我无法判断这张单能不能进付款清单，只能退回补。补救方式我建议在交接清单上按单标注复核状态、审核完成时间和复核记录出处，缺一项就退回，但这只是待验证假设，需要和唐映秋、傅景确认责任归属。要统计样本，得先明确按哪个节点取数、由谁出，这超出我的权限，建议找秦芮核实系统能否导出。",
+            "at": "2026-11-05T06:05:18.366Z",
+            "factIds": [
+              "research-f50",
+              "research-f52"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "7d3b7a28-4be1-4495-b80a-4114005e06ea",
+              "at": "2026-11-05T06:05:18.366Z",
+              "durationMs": 2005,
+              "usage": {
+                "prompt_tokens": 906,
+                "completion_tokens": 200,
+                "total_tokens": 1106
+              },
+              "attemptCount": 2,
+              "attempts": [
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "2bea023a-b45c-4d9e-ac75-5bade6ba87ef",
+                  "at": "2026-11-05T06:05:16.360Z",
+                  "durationMs": 2134,
+                  "usage": {
+                    "prompt_tokens": 830,
+                    "completion_tokens": 208,
+                    "total_tokens": 1038
+                  }
+                },
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "7d3b7a28-4be1-4495-b80a-4114005e06ea",
+                  "at": "2026-11-05T06:05:18.366Z",
+                  "durationMs": 2005,
+                  "usage": {
+                    "prompt_tokens": 906,
+                    "completion_tokens": 200,
+                    "total_tokens": 1106
+                  }
+                }
+              ],
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "5409299d-750e-4761-b630-58ccf4ba84d0",
+                "at": "2026-11-05T06:05:14.226Z",
+                "durationMs": 1003,
+                "usage": {
+                  "prompt_tokens": 408,
+                  "completion_tokens": 22,
+                  "total_tokens": 430
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-37",
+            "speaker": "user",
+            "characterId": "research-r5",
+            "text": "本次范围是什么，哪些事情不能自动做？不同团队对成功和完成的口径有哪些差异？",
+            "at": "2026-11-05T06:05:42.815Z"
+          },
+          {
+            "id": "turn-38",
+            "speaker": "character",
+            "characterId": "research-r5",
+            "text": "范围我只能从出纳这一端说：支付和银行卡修改不在本次范围内，我这边要的是准确的审核完成时间和复核记录 [research-f52]。所以凡是涉及实际付款动作、账户信息变更的，都不能自动做，也不该由我这边代跑。至于哪些审核动作能自动、哪些必须人工确认，尚未核实，得请傅景按制度边界定，我只能提待验证建议：自动只做缺件提示和状态汇总，复核结论仍由审核人落。\n\n口径差异是实打实的问题。各部门的完成时间要分别记录，普通报销 3 天内完成，补件率低于 15% 的分母、统计周期和排除规则由业务负责人固定，不能用消息发送量代替实际完成量 [research-f53]。这意味着“完成”在业务眼里可能是提交，在我眼里必须是复核通过且记录齐全，否则进不了付款清单。成功口径建议由顾明岚拍板，我这边只认复核状态和完成时间两项硬条件。",
+            "at": "2026-11-05T06:05:42.815Z",
+            "factIds": [
+              "research-f52",
+              "research-f53"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "6cabd23b-e402-4520-ba85-df29463b8e69",
+              "at": "2026-11-05T06:05:42.815Z",
+              "durationMs": 2453,
+              "usage": {
+                "prompt_tokens": 1099,
+                "completion_tokens": 230,
+                "total_tokens": 1329
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "410b5fa6-e951-499d-bbfa-029650555163",
+                "at": "2026-11-05T06:05:40.362Z",
+                "durationMs": 935,
+                "usage": {
+                  "prompt_tokens": 647,
+                  "completion_tokens": 18,
+                  "total_tokens": 665
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-39",
+            "speaker": "user",
+            "characterId": "research-r5",
+            "text": "有多少单、花多久，有统计样本吗？请明确下游统计的分子、分母、时间窗和不包括什么。",
+            "at": "2026-11-05T06:06:48.861Z"
+          },
+          {
+            "id": "turn-40",
+            "speaker": "character",
+            "characterId": "research-r5",
+            "text": "我这边没有可核对的统计样本，单量和耗时都尚未核实，不能凭印象给数。下游统计的口径我只能说到出纳这一端：分子应是复核通过且复核记录、审核完成时间齐全、实际进入付款清单的单据数；分母和统计周期我无权定，按现有口径要求，补件率低于15%的分母、统计周期和排除规则由业务负责人固定，不能用消息发送量代替实际完成量 [research-f53]。时间窗我建议按审核完成时间取，而不是按提交时间，否则会把等待补件的时间算进审核环节，但这只是待验证假设。不包括的至少有两类：支付和银行卡修改不在本次范围 [research-f52]；财务初审通过但未复核的单据也不应计入完成。具体取数节点和由谁导出，超出我的权限，建议找秦芮核实系统能否按复核状态和完成时间导出，再请顾明岚拍板口径。",
+            "at": "2026-11-05T06:06:48.861Z",
+            "factIds": [
+              "research-f53",
+              "research-f52"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "634008b2-3159-474d-8ce8-f5c2d4ad6f05",
+              "at": "2026-11-05T06:06:48.861Z",
+              "durationMs": 2361,
+              "usage": {
+                "prompt_tokens": 1372,
+                "completion_tokens": 217,
+                "total_tokens": 1589
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "2f11e63f-d398-49b2-a047-e181173e0d9f",
+                "at": "2026-11-05T06:06:46.500Z",
+                "durationMs": 586,
+                "usage": {
+                  "prompt_tokens": 920,
+                  "completion_tokens": 18,
+                  "total_tokens": 938
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-41",
+            "speaker": "user",
+            "characterId": "research-r5",
+            "text": "客户投诉或反馈如何处理？试点反馈怎么收集，怎样形成改进闭环？请说明谁接收、怎样记录影响与升级、如何确认关闭。",
+            "at": "2026-11-05T06:07:11.003Z"
+          },
+          {
+            "id": "turn-42",
+            "speaker": "character",
+            "characterId": "research-r5",
+            "text": "投诉和反馈我这边只按已确认的规则接：下游反馈必须关联原业务编号和当时的资料版本，由我受理，财务审核员核实，未确认前我不承诺赔偿或结果 [research-f54]。所以谁接收是明确的——我先接，但核实权不在我，唐映秋那边确认前我只能登记、不能给结论。记录上我至少要留业务编号、资料版本、影响描述和当前状态，缺版本号的我没法判断是哪一版出的问题，只能退回补。\n\n升级和关闭我建议这样走，但属待验证假设：涉及复核记录或完成时间缺失的，直接转唐映秋核实；涉及制度边界的转傅景；确认关闭要以核实结论落回原业务编号为准，不能只凭口头说解决。\n\n试点反馈的收集方式我尚未核实，需要顾明岚定由谁汇总。我能提供的是出纳端的反馈口径：每周复盘与一个项目组的境内普通差旅单相关的误判和未解决问题，由财务共享负责人指定改进负责人，复测“普通报销 3 天内完成，补件率低于 15%”后才更新规则 [research-f55]。也就是说闭环的出口是复测达标，不是反馈数量。请澄清：复盘由谁召集、误判清单从哪个节点取数，这两项超出我的权限。",
+            "at": "2026-11-05T06:07:11.003Z",
+            "factIds": [
+              "research-f54",
+              "research-f55"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "520108c4-706c-45a0-ae55-85ae5ff52dfc",
+              "at": "2026-11-05T06:07:11.003Z",
+              "durationMs": 2715,
+              "usage": {
+                "prompt_tokens": 1654,
+                "completion_tokens": 304,
+                "total_tokens": 1958
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "0e5fd7e9-a0b2-4147-b45d-3eeea42bedce",
+                "at": "2026-11-05T06:07:08.288Z",
+                "durationMs": 752,
+                "usage": {
+                  "prompt_tokens": 1185,
+                  "completion_tokens": 18,
+                  "total_tokens": 1203
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-43",
+            "speaker": "user",
+            "characterId": "research-r5",
+            "text": "有多少单、花多久，有统计样本吗？",
+            "at": "2026-11-05T06:07:30.468Z"
+          },
+          {
+            "id": "turn-44",
+            "speaker": "character",
+            "characterId": "research-r5",
+            "text": "我这边没有可核对的统计样本，单量和耗时都尚未核实，不能凭印象给数。我能确认的取数口径是：付款清单只接收复核通过、且审核完成时间和复核记录齐全的单据 [research-f52]；所以统计应按审核完成时间取，而不是按提交时间，否则会把等待补件的时间算进审核环节——这只是待验证假设。补件率低于15%的分母、统计周期和排除规则由业务负责人固定，不能用消息发送量代替实际完成量 [research-f53]。要出样本，得先明确按哪个节点取数、由谁导出，这超出我的权限，建议找秦芮核实系统能否按复核状态和完成时间导出，再请顾明岚拍板口径。",
+            "at": "2026-11-05T06:07:30.468Z",
+            "factIds": [
+              "research-f52",
+              "research-f53"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "ec8ac3e6-610a-40b7-9841-4d1be44c446b",
+              "at": "2026-11-05T06:07:30.468Z",
+              "durationMs": 1614,
+              "usage": {
+                "prompt_tokens": 1969,
+                "completion_tokens": 176,
+                "total_tokens": 2145
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "50cbc4c6-da39-402a-b04e-abf84029d081",
+                "at": "2026-11-05T06:07:28.854Z",
+                "durationMs": 939,
+                "usage": {
+                  "prompt_tokens": 1517,
+                  "completion_tokens": 14,
+                  "total_tokens": 1531
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-45",
+            "speaker": "user",
+            "characterId": "research-r2",
+            "text": "可以提供哪些材料、模板或证据？",
+            "at": "2026-11-05T06:08:43.463Z"
+          },
+          {
+            "id": "turn-46",
+            "speaker": "character",
+            "characterId": "research-r2",
+            "text": "按我岗位现在能实际拿出的原始资料，清单如下：该单报销单、发票、出差申请、项目编码，持有人是我，授权范围限于本岗审核使用，脱敏范围是去除与审核无关的个人信息，版本号尚未核实。模板方面有交接清单模板，持有人是我，版本号尚未核实。\n\n需要说明的是，节点事件台账、超时记录、项目确认与复核的确认痕迹、出纳签收记录，这些我手上没有，不能写成已取得，需向顾明岚或秦芮确认能否调取。\n\n交接材料要按 research-f23 的要素准备：报销单、项目编码、状态事件和制度条款、当前版本和未解决事项，接手人明确确认后才结束本岗待办 [research-f23]。另外提醒一句，我只有审核权，不能改项目余额也不能付款，AI 只能提示缺件，不能代替我签字 [research-f22]，所以清单里凡涉及放行的材料，都要保留具名审批痕迹。建议按材料逐项登记持有人、用途和版本，作为待验证假设。",
+            "at": "2026-11-05T06:08:43.463Z",
+            "factIds": [
+              "research-f23",
+              "research-f22"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "56fb5dc7-8ed2-4bb8-8c45-8d52089c624a",
+              "at": "2026-11-05T06:08:43.463Z",
+              "durationMs": 1599,
+              "usage": {
+                "prompt_tokens": 2111,
+                "completion_tokens": 252,
+                "total_tokens": 2363
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "d711d40a-6926-408f-b7ea-93f8d1eee1f7",
+                "at": "2026-11-05T06:08:41.864Z",
+                "durationMs": 949,
+                "usage": {
+                  "prompt_tokens": 1660,
+                  "completion_tokens": 14,
+                  "total_tokens": 1674
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-47",
+            "speaker": "user",
+            "characterId": "research-r2",
+            "text": "请提供可以核对的资料：现行报销制度、项目预算表、退回原因台账、脱敏样本分别由谁保管？",
+            "at": "2026-11-05T06:10:04.650Z"
+          },
+          {
+            "id": "turn-48",
+            "speaker": "character",
+            "characterId": "research-r2",
+            "text": "先按我岗位能确认的说：现行报销制度这块，规则由业务负责人维护，保存生效日期与适用范围，餐补新旧制度冲突或同一票据跨项目分摊的争议要记录使用版本并由制度与审计负责人确认 [research-f24]；而且现有规则散落在 2024 制度和 2026 补充通知里，餐补上限两个版本不一致 [research-f21]，所以制度原件和版本归属不在我手上，得找制度与审计负责人核实哪版为准。\n\n项目预算表我只有审核时查看的权限，不能改项目余额，保管人我尚未核实，需向顾明岚或秦芮确认。退回原因台账我手上没有，不能写成已取得，具体由谁保管也尚未核实。脱敏样本方面，我能提供的是该单报销单、发票、出差申请、项目编码，持有人是我，脱敏范围是去除与审核无关的个人信息，版本号尚未核实。\n\n建议按材料逐项登记持有人、用途和版本，作为待验证假设。",
+            "at": "2026-11-05T06:10:04.650Z",
+            "factIds": [
+              "research-f24",
+              "research-f21"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "97cd09de-7618-41d8-b729-b17f45b4097b",
+              "at": "2026-11-05T06:10:04.650Z",
+              "durationMs": 2085,
+              "usage": {
+                "prompt_tokens": 2480,
+                "completion_tokens": 236,
+                "total_tokens": 2716
+              },
+              "attemptCount": 2,
+              "attempts": [
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "63ceb0ea-8dd3-4cb5-a120-bc0285fa40b7",
+                  "at": "2026-11-05T06:10:02.565Z",
+                  "durationMs": 1929,
+                  "usage": {
+                    "prompt_tokens": 2404,
+                    "completion_tokens": 247,
+                    "total_tokens": 2651
+                  }
+                },
+                {
+                  "provider": "DeepSeek",
+                  "model": "deepseek-flash",
+                  "requestId": "97cd09de-7618-41d8-b729-b17f45b4097b",
+                  "at": "2026-11-05T06:10:04.650Z",
+                  "durationMs": 2085,
+                  "usage": {
+                    "prompt_tokens": 2480,
+                    "completion_tokens": 236,
+                    "total_tokens": 2716
+                  }
+                }
+              ],
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "4dec2f34-e48d-4b7d-b8be-a596bbd2e2cc",
+                "at": "2026-11-05T06:10:00.636Z",
+                "durationMs": 738,
+                "usage": {
+                  "prompt_tokens": 1956,
+                  "completion_tokens": 22,
+                  "total_tokens": 1978
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-49",
+            "speaker": "user",
+            "characterId": "research-r5",
+            "text": "请说说指标：每周有多少已复核单据，付款准备核对要花多少时间，有统计样本吗？",
+            "at": "2026-11-05T06:12:20.886Z"
+          },
+          {
+            "id": "turn-50",
+            "speaker": "character",
+            "characterId": "research-r5",
+            "text": "这两个指标我这边都没有可核对的统计样本，周单量和付款准备核对耗时都尚未核实，不能凭印象给数。我能确认的取数口径是：付款清单只接收复核通过、且审核完成时间和复核记录齐全的单据 [research-f52]；所以“已复核单据”应按复核状态和审核完成时间取，而不是按提交时间，否则会把等待补件的时间算进审核环节——这只是待验证假设。补件率低于15%的分母、统计周期和排除规则由业务负责人固定，不能用消息发送量代替实际完成量 [research-f53]。付款准备核对耗时若要统计，得先明确从哪个节点起算、由谁记录，这超出我的权限，建议找秦芮核实系统能否按复核状态和完成时间导出，再请顾明岚拍板口径。",
+            "at": "2026-11-05T06:12:20.886Z",
+            "factIds": [
+              "research-f52",
+              "research-f53"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "764d4ae3-b677-40e7-9f60-563f2c63a975",
+              "at": "2026-11-05T06:12:20.886Z",
+              "durationMs": 1773,
+              "usage": {
+                "prompt_tokens": 2185,
+                "completion_tokens": 192,
+                "total_tokens": 2377
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "b6b34cf7-c5a2-4715-b15b-f1a72963807d",
+                "at": "2026-11-05T06:12:19.113Z",
+                "durationMs": 1061,
+                "usage": {
+                  "prompt_tokens": 1733,
+                  "completion_tokens": 18,
+                  "total_tokens": 1751
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-51",
+            "speaker": "user",
+            "characterId": "research-r5",
+            "text": "请介绍你岗位的指标。",
+            "at": "2026-11-05T06:13:05.233Z"
+          },
+          {
+            "id": "turn-52",
+            "speaker": "character",
+            "characterId": "research-r5",
+            "text": "我这边能说清的指标只有两类，且都还没有可核对的统计样本，具体数值尚未核实。第一类是“可进付款清单的单据数”，口径是复核通过、且审核完成时间和复核记录齐全的单据 [research-f52]；财务初审通过但未复核的不算完成。第二类是补件率，普通报销 3 天内完成、补件率低于 15%，但分母、统计周期和排除规则由业务负责人固定，不能用消息发送量代替实际完成量 [research-f53]。\n\n付款准备核对耗时我也想统计，但从哪个节点起算、由谁记录尚未核实，超出我的权限。建议先请秦芮确认系统能否按复核状态和完成时间导出，再由顾明岚拍板口径；否则我给的数只能算印象，不能作为验收依据。",
+            "at": "2026-11-05T06:13:05.233Z",
+            "factIds": [
+              "research-f52",
+              "research-f53"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "678fbf66-901a-4ec8-bdd5-1322fe85b605",
+              "at": "2026-11-05T06:13:05.233Z",
+              "durationMs": 2012,
+              "usage": {
+                "prompt_tokens": 2401,
+                "completion_tokens": 191,
+                "total_tokens": 2592
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "3f8e4213-9386-4baa-a7c5-b5587f93daaf",
+                "at": "2026-11-05T06:13:03.221Z",
+                "durationMs": 1061,
+                "usage": {
+                  "prompt_tokens": 1949,
+                  "completion_tokens": 18,
+                  "total_tokens": 1967
+                },
+                "attemptCount": 1
+              }
+            }
+          },
+          {
+            "id": "turn-53",
+            "speaker": "user",
+            "characterId": "research-r5",
+            "text": "当前每月报销单量和日均催问次数是多少？",
+            "at": "2026-11-05T06:15:04.533Z"
+          },
+          {
+            "id": "turn-54",
+            "speaker": "character",
+            "characterId": "research-r5",
+            "text": "这两个数我这边都没有可核对的统计样本，月单量和日均催问次数均尚未核实，不能凭印象给数。催问次数尤其不能拿消息发送量来替代实际完成量，口径上补件率低于15%的分母、统计周期和排除规则由业务负责人固定 [research-f53]。我能确认的取数边界是：付款清单只接收复核通过、且审核完成时间和复核记录齐全的单据 [research-f52]，所以单量应按复核状态和审核完成时间取，而不是按提交时间，否则会把等待补件的时间算进审核环节——这只是待验证假设。要出这两个数，得先明确取数节点和由谁导出，这超出我的权限，建议找秦芮核实系统能否按复核状态和完成时间导出，再请顾明岚拍板口径。",
+            "at": "2026-11-05T06:15:04.533Z",
+            "factIds": [
+              "research-f52",
+              "research-f53"
+            ],
+            "mode": "在线模型对话",
+            "audit": {
+              "provider": "DeepSeek",
+              "model": "deepseek-flash",
+              "requestId": "1b7c4db4-7dcd-4ca4-bb2d-69b8d71f680c",
+              "at": "2026-11-05T06:15:04.533Z",
+              "durationMs": 1406,
+              "usage": {
+                "prompt_tokens": 2371,
+                "completion_tokens": 192,
+                "total_tokens": 2563
+              },
+              "attemptCount": 1,
+              "selection": {
+                "provider": "DeepSeek",
+                "model": "deepseek-flash",
+                "requestId": "c1bfc0d3-5d68-440f-b5ad-106e3fe2f0d7",
+                "at": "2026-11-05T06:15:03.126Z",
+                "durationMs": 734,
+                "usage": {
+                  "prompt_tokens": 1919,
+                  "completion_tokens": 14,
+                  "total_tokens": 1933
+                },
+                "attemptCount": 1
+              }
+            }
+          }
+        ],
+        "methodContext": {
+          "buyer": "顾明岚",
+          "operator": "林亦舟"
+        },
+        "framework": "基于 fde-simulation 的 workflow-decomposition、outcome-risk-matrix 与 4-source-convergence 框架进行需求归纳。",
+        "analysis": {
+          "summary": "现有事实已能定位三类瓶颈：一是节点等待不可见，普通报销9天目标与3天目标之间缺少分节点计时（research-f00、research-f01、research-f31）；二是补件与跨项目分摊导致返工，抽样50单中19单补件、重复录入22分钟（research-f10、research-f11、research-f12）；三是制度版本冲突与交接责任不清，餐补两版上限不一致、交接需接手人确认（research-f21、research-f23、research-f40）。切入点应优先做“节点事件台账+提交前缺件与分摊检查”，因其可测、可回放、不触碰审批与付款红线；AI审核建议须带条款与字段依据、冲突即停、人工签字（research-f42、research-f44、research-f22）。出纳端单量、耗时、催问次数均无样本，不能作为验收基线（research-f52、research-f53）。",
+          "hypotheses": [
+            {
+              "title": "节点等待不可见是“慢”的主因，需先建事件台账再谈AI提速",
+              "owner": "财务共享负责人顾明岚（牵头）、信息中心秦芮（取数）",
+              "priority": "P0",
+              "reasoning": "流程有五节点且补件退回员工（research-f01），但管理层只有9天到3天的目标，从未测过各节点等待（research-f00）；状态事件可导出但“已补交”不等于“已复核”，须按事件时间重建（research-f31）。因此“慢在审核”只是印象，等待分布尚未证实。",
+              "nextStep": "用历史单据回放，按事件时间重建各节点耗时与补件等待，先在一个项目组试点；验收看能否输出分节点耗时且口径由顾明岚固定，不以消息量代替完成量。",
+              "evidenceIds": [
+                "research-f00",
+                "research-f01",
+                "research-f31",
+                "research-f53"
+              ]
+            },
+            {
+              "title": "提交前缺件与跨项目分摊检查可显著降低补件率",
+              "owner": "项目现场工程师侧需求人林亦舟、财务审核员唐映秋",
+              "priority": "P0",
+              "reasoning": "抽样50单19单补件、重复录入22分钟（research-f12）；缺项目编码到周四才通知（research-f10）；一张交通票跨两项目但系统只能选一个（research-f11）；冲突说明目前只在群聊或个人表，未结构化随单交接（research-f14）。补件原因与分摊字段缺失的因果关系仍需按退回原因分类验证。",
+              "nextStep": "先做只读的提交前检查清单（缺件、项目编码、分摊提示），不改单据；试点对比补件率是否从38%降至15%以下，并核对退回原因台账是否可得。",
+              "evidenceIds": [
+                "research-f10",
+                "research-f11",
+                "research-f12",
+                "research-f14"
+              ]
+            },
+            {
+              "title": "AI审核辅助只能提示、须带条款版本与字段依据，冲突即转人工",
+              "owner": "制度与审计负责人傅景（否决）、财务审核员唐映秋",
+              "priority": "P0",
+              "reasoning": "餐补上限两版不一致（research-f21），制度冲突须先定生效日期与适用项目，不能让模型自选（research-f40）；每条建议要能追到条款与字段，缺依据转人工（research-f42）；冲突或依据缺失时停止自动建议并标明接手人（research-f44）；审核员只有审核权、不能代签字（research-f22）。条款到字段的映射是否完整尚未核实。",
+              "nextStep": "先由傅景确认餐补冲突的生效版本与适用范围，再抽样验证建议可回溯率；未确认前不输出唯一结论，只列冲突待确认项。",
+              "evidenceIds": [
+                "research-f21",
+                "research-f40",
+                "research-f42",
+                "research-f44",
+                "research-f22"
+              ]
+            },
+            {
+              "title": "交接责任以接手人确认为准，需补齐状态事件与复核记录",
+              "owner": "财务审核员唐映秋、出纳叶书",
+              "priority": "P1",
+              "reasoning": "交接须带报销单、项目编码、状态事件、条款版本与未解决事项，接手人确认才结束待办（research-f23）；付款清单只收已复核单据，初审通过不是付款依据（research-f50）；出纳需要准确审核完成时间与复核记录（research-f52）。复核记录缺失的实际单量尚无样本。",
+              "nextStep": "在试点交接清单上按单标注复核状态、完成时间与记录出处，缺项退回；由秦芮确认系统能否按复核状态与完成时间导出，再统计缺失率。",
+              "evidenceIds": [
+                "research-f23",
+                "research-f50",
+                "research-f52"
+              ]
+            },
+            {
+              "title": "身份与状态对齐是前置条件，接口受限须保留人工兜底",
+              "owner": "信息中心管理员秦芮",
+              "priority": "P1",
+              "reasoning": "ERP存单据、OA存出差申请，人员标识靠工号表映射（research-f30）；ERP仅有测试环境只读接口，生产写入需另行审批，且无发票验真实时接口（research-f32）；接口失败时继续人工流程、保留只读快照并按编号去重（research-f35）；关键字段缺失进人工修复队列，不猜值补齐（research-f33）。映射准确率尚未测。",
+              "nextStep": "在测试环境做只读映射与去重验证，统计工号映射失败与关键字段缺失比例；生产写入另行审批，试点期保留原人工流程并行。",
+              "evidenceIds": [
+                "research-f30",
+                "research-f32",
+                "research-f33",
+                "research-f35"
+              ]
+            },
+            {
+              "title": "敏感信息与留存须按角色脱敏，正式留存年限待核实",
+              "owner": "制度与审计负责人傅景、信息中心秦芮",
+              "priority": "P1",
+              "reasoning": "附件含身份证与银行卡号，按项目和财务角色授权，日志不记完整卡号（research-f41）；审核日志保留版本、建议、人工修正与签核人，可重建当次处理（research-f45）；试点评价记录暂留90天，真实组织留存年限需另行核实（research-f43）。分级留存的技术可行性尚未确认。",
+              "nextStep": "由傅景明确正式留存依据文件，秦芮确认能否按角色分级留存与调阅授权；先以脱敏样本验证日志可重建且不含完整卡号。",
+              "evidenceIds": [
+                "research-f41",
+                "research-f43",
+                "research-f45"
+              ]
+            }
+          ],
+          "followUps": [
+            "顾明岚：9天到3天的目标按哪个节点起算与截止，分母、统计周期、排除规则由谁书面固定？",
+            "秦芮：现有系统能否按事件时间导出各节点耗时与复核状态，历史回放覆盖多长时间、多少单？",
+            "唐映秋：退回原因台账由谁保管，能否按缺件类型分类统计近三个月补件？",
+            "林亦舟：跨项目分摊目前如何线下处理，一张票拆两项目每月大约多少单（有样本则提供）？",
+            "傅景：餐补新旧制度以哪份文件、哪个生效日期为准，适用项目范围如何界定？",
+            "叶书：复核记录或完成时间缺失导致退回的单据，能否按周提供可核对清单？",
+            "秦芮：工号映射失败与关键字段缺失的比例是否已有统计，人工修复队列由谁处理？",
+            "顾明岚：试点复盘由谁召集，误判清单从哪个节点取数，复测达标后才更新规则是否确认？"
+          ],
+          "limitations": "本分析仅基于已采集的35条事实与访谈材料，属合成案例。出纳端月单量、付款准备耗时、催问次数均无统计样本，不能作为基线；退回原因台账、项目预算表保管人、节点事件台账可调取性均未核实；制度正式留存年限与生产接口审批未确认。四来源材料仅用于定位事实，未做四视角收敛；覆盖率不代表验收通过，上述均为待验证假设。",
+          "audit": {
+            "provider": "DeepSeek",
+            "model": "deepseek-flash",
+            "requestId": "b5b45abd-1f95-4aa5-a412-0de2a8fc9809",
+            "at": "2026-11-05T06:16:23.558Z",
+            "durationMs": 11838,
+            "usage": {
+              "prompt_tokens": 7356,
+              "completion_tokens": 1663,
+              "total_tokens": 9019
+            },
+            "attemptCount": 1
+          }
+        },
+        "methodology": {
+          "version": 1,
+          "guide": [
+            {
+              "id": "workflow-decomposition",
+              "name": "业务流程拆解",
+              "file": "frameworks/workflow-decomposition.md",
+              "question": "问题发生在哪一步，为什么要这样划分智能体？",
+              "steps": [
+                "先画人工现状泳道，写出触发、输入、8–15个处理步骤、交接和异常。",
+                "区分判断点与执行点；按使用的数据、权限、模型能力与失败方式组合执行步骤。",
+                "在不可逆动作前设置确定性校验；为低置信、缺资料、冲突和越权安排具名人工接收人。"
+              ],
+              "output": "现状流程 → 失败方式 → 智能体/工具边界 → 校验与人工升级路径"
+            },
+            {
+              "id": "outcome-risk-matrix",
+              "name": "业务结果与不可逆风险矩阵",
+              "file": "frameworks/outcome-risk-matrix.md",
+              "question": "多个需求中，先做哪个最小可验证方案？",
+              "steps": [
+                "列出3–5个候选切入点，分别说明改善的业务结果、现状基线和投入。",
+                "评估失败何时被谁看见、能否在损害前拦截、是否可以撤销；不要把模型置信度等同于业务风险。",
+                "优先选择高价值、可拦截且可恢复的切入点；高风险需硬约束和责任人否决权，价值或风险未知先补证据。"
+              ],
+              "output": "候选方案 → 价值/风险比较 → 选择与暂缓理由 → 验收指标与停止条件"
+            },
+            {
+              "id": "4-source-convergence",
+              "name": "四来源收敛",
+              "file": "frameworks/4-source-convergence.md",
+              "question": "谁说要做，哪里真的坏了，范围允许什么，技术是否可行？",
+              "steps": [
+                "Buyer：核实业务目标、预算、优先级和决定权；Operator：用最近一单还原真实操作和失败位置。",
+                "Brief：核对书面目标、范围、时间和排除项；Industry：寻找可比技术实践，并核实本项目的数据与接口差异。",
+                "检查四个视角是否指向同一瓶颈。分歧保留在问题清单：一线帮助定位故障，决策者确认价值，Brief约束范围，行业证据帮助判断可行性。"
+              ],
+              "output": "四视角陈述与来源 → 收敛/分歧 → 待核实问题 → 有边界的需求假设"
+            }
+          ],
+          "sources": [
+            {
+              "id": "buyer",
+              "name": "Buyer · 业务决策者",
+              "statement": "顾明岚",
+              "evidenceIds": [
+                "research-f01",
+                "research-f00",
+                "research-f02",
+                "research-f03",
+                "research-f04",
+                "research-f05"
+              ],
+              "status": "已采集角色陈述，目标和预算仍待确认"
+            },
+            {
+              "id": "brief",
+              "name": "Brief · 书面需求",
+              "statement": "员工说报销太慢，材料交上来之后还要来回补，等的时间也长。我们想借助 AI 让大家少花点时间，你能先帮我们弄清楚问题出在哪里吗？",
+              "evidenceIds": [],
+              "status": "当前只有场景开场；书面Brief原文与版本待补"
+            },
+            {
+              "id": "industry",
+              "name": "Industry · 行业可行性",
+              "statement": "需要可比技术案例、数据条件和接口能力的核验材料。企业业务介绍不能证明技术可行。",
+              "evidenceIds": [],
+              "status": "待补行业实践与本项目适用性验证"
+            },
+            {
+              "id": "operator",
+              "name": "Operator · 一线使用者",
+              "statement": "林亦舟",
+              "evidenceIds": [
+                "research-f10",
+                "research-f11",
+                "research-f12",
+                "research-f13",
+                "research-f14",
+                "research-f15"
+              ],
+              "status": "已采集现场陈述，仍需样本与操作观察核实"
+            }
+          ],
+          "trace": [
+            {
+              "id": "REQ-1",
+              "title": "节点等待不可见是“慢”的主因，需先建事件台账再谈AI提速",
+              "evidenceIds": [
+                "research-f00",
+                "research-f01",
+                "research-f31",
+                "research-f53"
+              ],
+              "derivation": "流程有五节点且补件退回员工（research-f01），但管理层只有9天到3天的目标，从未测过各节点等待（research-f00）；状态事件可导出但“已补交”不等于“已复核”，须按事件时间重建（research-f31）。因此“慢在审核”只是印象，等待分布尚未证实。",
+              "priority": "P0",
+              "decision": "候选需求；需用结果与不可逆风险矩阵比较，P0/P1/P2不等于已完成价值风险评分。",
+              "verification": "用历史单据回放，按事件时间重建各节点耗时与补件等待，先在一个项目组试点；验收看能否输出分节点耗时且口径由顾明岚固定，不以消息量代替完成量。"
+            },
+            {
+              "id": "REQ-2",
+              "title": "提交前缺件与跨项目分摊检查可显著降低补件率",
+              "evidenceIds": [
+                "research-f10",
+                "research-f11",
+                "research-f12",
+                "research-f14"
+              ],
+              "derivation": "抽样50单19单补件、重复录入22分钟（research-f12）；缺项目编码到周四才通知（research-f10）；一张交通票跨两项目但系统只能选一个（research-f11）；冲突说明目前只在群聊或个人表，未结构化随单交接（research-f14）。补件原因与分摊字段缺失的因果关系仍需按退回原因分类验证。",
+              "priority": "P0",
+              "decision": "候选需求；需用结果与不可逆风险矩阵比较，P0/P1/P2不等于已完成价值风险评分。",
+              "verification": "先做只读的提交前检查清单（缺件、项目编码、分摊提示），不改单据；试点对比补件率是否从38%降至15%以下，并核对退回原因台账是否可得。"
+            },
+            {
+              "id": "REQ-3",
+              "title": "AI审核辅助只能提示、须带条款版本与字段依据，冲突即转人工",
+              "evidenceIds": [
+                "research-f21",
+                "research-f40",
+                "research-f42",
+                "research-f44",
+                "research-f22"
+              ],
+              "derivation": "餐补上限两版不一致（research-f21），制度冲突须先定生效日期与适用项目，不能让模型自选（research-f40）；每条建议要能追到条款与字段，缺依据转人工（research-f42）；冲突或依据缺失时停止自动建议并标明接手人（research-f44）；审核员只有审核权、不能代签字（research-f22）。条款到字段的映射是否完整尚未核实。",
+              "priority": "P0",
+              "decision": "候选需求；需用结果与不可逆风险矩阵比较，P0/P1/P2不等于已完成价值风险评分。",
+              "verification": "先由傅景确认餐补冲突的生效版本与适用范围，再抽样验证建议可回溯率；未确认前不输出唯一结论，只列冲突待确认项。"
+            },
+            {
+              "id": "REQ-4",
+              "title": "交接责任以接手人确认为准，需补齐状态事件与复核记录",
+              "evidenceIds": [
+                "research-f23",
+                "research-f50",
+                "research-f52"
+              ],
+              "derivation": "交接须带报销单、项目编码、状态事件、条款版本与未解决事项，接手人确认才结束待办（research-f23）；付款清单只收已复核单据，初审通过不是付款依据（research-f50）；出纳需要准确审核完成时间与复核记录（research-f52）。复核记录缺失的实际单量尚无样本。",
+              "priority": "P1",
+              "decision": "候选需求；需用结果与不可逆风险矩阵比较，P0/P1/P2不等于已完成价值风险评分。",
+              "verification": "在试点交接清单上按单标注复核状态、完成时间与记录出处，缺项退回；由秦芮确认系统能否按复核状态与完成时间导出，再统计缺失率。"
+            },
+            {
+              "id": "REQ-5",
+              "title": "身份与状态对齐是前置条件，接口受限须保留人工兜底",
+              "evidenceIds": [
+                "research-f30",
+                "research-f32",
+                "research-f33",
+                "research-f35"
+              ],
+              "derivation": "ERP存单据、OA存出差申请，人员标识靠工号表映射（research-f30）；ERP仅有测试环境只读接口，生产写入需另行审批，且无发票验真实时接口（research-f32）；接口失败时继续人工流程、保留只读快照并按编号去重（research-f35）；关键字段缺失进人工修复队列，不猜值补齐（research-f33）。映射准确率尚未测。",
+              "priority": "P1",
+              "decision": "候选需求；需用结果与不可逆风险矩阵比较，P0/P1/P2不等于已完成价值风险评分。",
+              "verification": "在测试环境做只读映射与去重验证，统计工号映射失败与关键字段缺失比例；生产写入另行审批，试点期保留原人工流程并行。"
+            },
+            {
+              "id": "REQ-6",
+              "title": "敏感信息与留存须按角色脱敏，正式留存年限待核实",
+              "evidenceIds": [
+                "research-f41",
+                "research-f43",
+                "research-f45"
+              ],
+              "derivation": "附件含身份证与银行卡号，按项目和财务角色授权，日志不记完整卡号（research-f41）；审核日志保留版本、建议、人工修正与签核人，可重建当次处理（research-f45）；试点评价记录暂留90天，真实组织留存年限需另行核实（research-f43）。分级留存的技术可行性尚未确认。",
+              "priority": "P1",
+              "decision": "候选需求；需用结果与不可逆风险矩阵比较，P0/P1/P2不等于已完成价值风险评分。",
+              "verification": "由傅景明确正式留存依据文件，秦芮确认能否按角色分级留存与调阅授权；先以脱敏样本验证日志可重建且不含完整卡号。"
+            }
+          ],
+          "conclusion": "先从已采集事实形成问题假设，再约定业务结果、范围、失败控制和验收。缺少的来源标记待补，不能把六人访谈完整率当作四来源收敛或需求确认。"
+        }
+      }
+    }
+  },
+  "artifacts": {
+    "opportunity": {
+      "id": "ART-09efdaae-a9a6-4053-b153-5b756d68d40d",
+      "stageId": "opportunity",
+      "title": "业务挖掘",
+      "version": 1,
+      "at": "2026-11-05T06:16:23.561Z",
+      "inputHash": "e497c97e3ce1c97531c56812341880b1c34ce42bdff0bf9e6fa6c8be1adc6a73",
+      "inputSnapshot": {
+        "project": "research",
+        "attemptId": "dad57312-0ed3-4611-b35b-028d92f3d759",
+        "stageId": "opportunity",
+        "legacy": {
+          "tasks": [
+            {
+              "id": "opportunity-trigger",
+              "status": "未开始",
+              "notes": "",
+              "evidence": "当前练习访谈与案例资料",
+              "owner": "当前练习者",
+              "updatedAt": "2026-11-05T05:54:08.577Z"
+            },
+            {
+              "id": "opportunity-baseline",
+              "status": "未开始",
+              "notes": "",
+              "evidence": "当前练习访谈与案例资料",
+              "owner": "当前练习者",
+              "updatedAt": "2026-11-05T05:54:17.153Z"
+            },
+            {
+              "id": "opportunity-mandate",
+              "status": "未开始",
+              "notes": "",
+              "evidence": "当前练习访谈与案例资料",
+              "owner": "当前练习者",
+              "updatedAt": "2026-11-05T05:54:20.290Z"
+            }
+          ],
+          "documents": {}
+        },
+        "reportRefs": [
+          {
+            "id": "REPORT-69c5f417-bf06-4947-99ab-418c73eb69b6",
+            "version": 1,
+            "moduleId": "research",
+            "signature": "50d89028b216efa4a346533f6aae4bf6880ede29b9fdcd69134a2c0955d621a5",
+            "current": "83d1734aa83dc5ef2dc85d3cf6814235a6d9763cf8da4528f9385fbdd34428c7"
+          }
+        ],
+        "previous": null,
+        "scope": [
+          "research"
+        ],
+        "roi": null,
+        "runtime": [],
+        "jobs": [],
+        "evidence": [
+          {
+            "id": "research-f01",
+            "topic": "流程",
+            "text": "目前员工提交 → 财务初审 → 项目负责人确认 → 财务复核 → 出纳付款，补材料会退回员工。",
+            "evidence": "科研-002 · 业务事件样本",
+            "requirement": "建立节点事件台账和超时提醒",
+            "acceptance": "先在一个项目组试点，补件率从 38% 降到 15% 以下，不能以绕过审批换速度。",
+            "characterId": "research-r0",
+            "character": "顾明岚",
+            "role": "财务共享负责人",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f00",
+            "topic": "目标",
+            "text": "大家觉得审核慢，但还没有测过每个节点的等待时间；管理层希望普通报销从 9 天缩短到 3 天。",
+            "evidence": "科研-001 · 访谈事实记录",
+            "requirement": "建立节点事件台账和超时提醒",
+            "acceptance": "先在一个项目组试点，补件率从 38% 降到 15% 以下，不能以绕过审批换速度。",
+            "characterId": "research-r0",
+            "character": "顾明岚",
+            "role": "财务共享负责人",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f02",
+            "topic": "验收",
+            "text": "先在一个项目组试点，补件率从 38% 降到 15% 以下，不能以绕过审批换速度。",
+            "evidence": "科研-003 · 流程与约束说明",
+            "requirement": "建立节点事件台账和超时提醒",
+            "acceptance": "先在一个项目组试点，补件率从 38% 降到 15% 以下，不能以绕过审批换速度。",
+            "characterId": "research-r0",
+            "character": "顾明岚",
+            "role": "财务共享负责人",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f03",
+            "topic": "预算",
+            "text": "本次合成试点预算为 10 万元，需要扣除接口、培训、复核和维护成本；既有系统采购不纳入节省额。",
+            "evidence": "科研-019 · 执行条件记录",
+            "requirement": "建立节点事件台账和超时提醒",
+            "acceptance": "先在一个项目组试点，补件率从 38% 降到 15% 以下，不能以绕过审批换速度。",
+            "characterId": "research-r0",
+            "character": "顾明岚",
+            "role": "财务共享负责人",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f04",
+            "topic": "决策",
+            "text": "业务立项由财务共享负责人牵头，制度与审计负责人有风险否决权，出纳参与交接结果验收。",
+            "evidence": "科研-020 · 协作规则记录",
+            "requirement": "建立节点事件台账和超时提醒",
+            "acceptance": "先在一个项目组试点，补件率从 38% 降到 15% 以下，不能以绕过审批换速度。",
+            "characterId": "research-r0",
+            "character": "顾明岚",
+            "role": "财务共享负责人",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f05",
+            "topic": "范围",
+            "text": "首期只覆盖一个项目组的境内普通差旅单。先历史回放、再并行试点，不能直接关掉现有人工流程。",
+            "evidence": "科研-021 · 验证与反馈记录",
+            "requirement": "建立节点事件台账和超时提醒",
+            "acceptance": "先在一个项目组试点，补件率从 38% 降到 15% 以下，不能以绕过审批换速度。",
+            "characterId": "research-r0",
+            "character": "顾明岚",
+            "role": "财务共享负责人",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f10",
+            "topic": "痛点",
+            "text": "我上周一提交差旅单，周四才被通知缺项目编码；在系统里只能看到“待审核”。",
+            "evidence": "科研-004 · 访谈事实记录",
+            "requirement": "提交前检查缺件及项目分摊",
+            "acceptance": "上月抽样 50 单，19 单补件；员工重复录入平均花 22 分钟。",
+            "characterId": "research-r1",
+            "character": "林亦舟",
+            "role": "项目现场工程师",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f11",
+            "topic": "异常",
+            "text": "一张交通票涉及两个项目，财务让我分摊，但系统只能选一个项目。",
+            "evidence": "科研-005 · 业务事件样本",
+            "requirement": "提交前检查缺件及项目分摊",
+            "acceptance": "上月抽样 50 单，19 单补件；员工重复录入平均花 22 分钟。",
+            "characterId": "research-r1",
+            "character": "林亦舟",
+            "role": "项目现场工程师",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f12",
+            "topic": "指标",
+            "text": "上月抽样 50 单，19 单补件；员工重复录入平均花 22 分钟。",
+            "evidence": "科研-006 · 流程与约束说明",
+            "requirement": "提交前检查缺件及项目分摊",
+            "acceptance": "上月抽样 50 单，19 单补件；员工重复录入平均花 22 分钟。",
+            "characterId": "research-r1",
+            "character": "林亦舟",
+            "role": "项目现场工程师",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f13",
+            "topic": "现场",
+            "text": "在一个项目组的境内普通差旅单现场，使用现有终端；需要保留待补信息和最后同步时间，不能要求一线重复登录多个系统才能办完一项业务。",
+            "evidence": "科研-022 · 执行条件记录",
+            "requirement": "提交前检查缺件及项目分摊",
+            "acceptance": "上月抽样 50 单，19 单补件；员工重复录入平均花 22 分钟。",
+            "characterId": "research-r1",
+            "character": "林亦舟",
+            "role": "项目现场工程师",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f14",
+            "topic": "习惯",
+            "text": "遇到餐补新旧制度冲突或同一票据跨项目分摊时，同事会在群聊或个人表里补充说明，再回系统补录。关键原因目前没有作为结构化字段随业务交接。",
+            "evidence": "科研-023 · 协作规则记录",
+            "requirement": "提交前检查缺件及项目分摊",
+            "acceptance": "上月抽样 50 单，19 单补件；员工重复录入平均花 22 分钟。",
+            "characterId": "research-r1",
+            "character": "林亦舟",
+            "role": "项目现场工程师",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f15",
+            "topic": "复核",
+            "text": "每条辅助结果必须显示原记录。涉及餐补新旧制度冲突或同一票据跨项目分摊时，先由财务审核员核对；未经确认的结果不能覆盖原记录。",
+            "evidence": "科研-024 · 验证与反馈记录",
+            "requirement": "提交前检查缺件及项目分摊",
+            "acceptance": "上月抽样 50 单，19 单补件；员工重复录入平均花 22 分钟。",
+            "characterId": "research-r1",
+            "character": "林亦舟",
+            "role": "项目现场工程师",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f20",
+            "topic": "流程",
+            "text": "初审先查发票、项目余额和制度，再核对出差申请；每天两次批量处理，中间排队。",
+            "evidence": "科研-007 · 访谈事实记录",
+            "requirement": "带版本和条款引用的审核辅助",
+            "acceptance": "我只有审核权，不能改项目余额，也不能付款；AI 可以提示缺件，但不能代替我签字。",
+            "characterId": "research-r2",
+            "character": "唐映秋",
+            "role": "财务审核员",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f23",
+            "topic": "交接",
+            "text": "交接要带报销单、项目编码、状态事件和制度条款、当前版本和未解决事项。接手人明确确认后才结束本岗待办，发送消息不等于责任已转移。",
+            "evidence": "科研-025 · 执行条件记录",
+            "requirement": "带版本和条款引用的审核辅助",
+            "acceptance": "我只有审核权，不能改项目余额，也不能付款；AI 可以提示缺件，但不能代替我签字。",
+            "characterId": "research-r2",
+            "character": "唐映秋",
+            "role": "财务审核员",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f22",
+            "topic": "权限",
+            "text": "我只有审核权，不能改项目余额，也不能付款；AI 可以提示缺件，但不能代替我签字。",
+            "evidence": "科研-009 · 流程与约束说明",
+            "requirement": "带版本和条款引用的审核辅助",
+            "acceptance": "我只有审核权，不能改项目余额，也不能付款；AI 可以提示缺件，但不能代替我签字。",
+            "characterId": "research-r2",
+            "character": "唐映秋",
+            "role": "财务审核员",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f24",
+            "topic": "规则",
+            "text": "规则由业务负责人维护，保存生效日期与适用范围。对餐补新旧制度冲突或同一票据跨项目分摊产生的争议，需要记录使用版本并由制度与审计负责人确认。",
+            "evidence": "科研-026 · 协作规则记录",
+            "requirement": "带版本和条款引用的审核辅助",
+            "acceptance": "我只有审核权，不能改项目余额，也不能付款；AI 可以提示缺件，但不能代替我签字。",
+            "characterId": "research-r2",
+            "character": "唐映秋",
+            "role": "财务审核员",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f25",
+            "topic": "责任",
+            "text": "我分派异常时要写明处理人、截止时间与退回原因，超时交给财务共享负责人协调；不能只把状态改成“已转交”。",
+            "evidence": "科研-027 · 验证与反馈记录",
+            "requirement": "带版本和条款引用的审核辅助",
+            "acceptance": "我只有审核权，不能改项目余额，也不能付款；AI 可以提示缺件，但不能代替我签字。",
+            "characterId": "research-r2",
+            "character": "唐映秋",
+            "role": "财务审核员",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f30",
+            "topic": "系统",
+            "text": "ERP 存单据，OA 存出差申请；两边人员标识不一致，通过工号表映射。",
+            "evidence": "科研-010 · 访谈事实记录",
+            "requirement": "对齐 ERP/OA 身份与状态",
+            "acceptance": "ERP 只有测试环境的只读接口，生产写入需另行审批；没有发票验真实时接口。",
+            "characterId": "research-r3",
+            "character": "秦芮",
+            "role": "信息中心管理员",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f31",
+            "topic": "数据",
+            "text": "状态事件可导出 CSV，但“已补交”不等于“已复核”；需要按事件时间重建节点。",
+            "evidence": "科研-011 · 业务事件样本",
+            "requirement": "对齐 ERP/OA 身份与状态",
+            "acceptance": "ERP 只有测试环境的只读接口，生产写入需另行审批；没有发票验真实时接口。",
+            "characterId": "research-r3",
+            "character": "秦芮",
+            "role": "信息中心管理员",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f32",
+            "topic": "接口",
+            "text": "ERP 只有测试环境的只读接口，生产写入需另行审批；没有发票验真实时接口。",
+            "evidence": "科研-012 · 流程与约束说明",
+            "requirement": "对齐 ERP/OA 身份与状态",
+            "acceptance": "ERP 只有测试环境的只读接口，生产写入需另行审批；没有发票验真实时接口。",
+            "characterId": "research-r3",
+            "character": "秦芮",
+            "role": "信息中心管理员",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f33",
+            "topic": "质量",
+            "text": "报销单、项目编码、状态事件和制度条款需要校验主编号、事件时间、来源和版本；缺少关键字段进入人工修复队列，不用猜测值补齐。",
+            "evidence": "科研-028 · 执行条件记录",
+            "requirement": "对齐 ERP/OA 身份与状态",
+            "acceptance": "ERP 只有测试环境的只读接口，生产写入需另行审批；没有发票验真实时接口。",
+            "characterId": "research-r3",
+            "character": "秦芮",
+            "role": "信息中心管理员",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f34",
+            "topic": "更新",
+            "text": "试点数据按每日两次刷新，原文按版本同步。超过一个周期的结果标注待刷新；历史快照不能伪装成当前状态。",
+            "evidence": "科研-029 · 协作规则记录",
+            "requirement": "对齐 ERP/OA 身份与状态",
+            "acceptance": "ERP 只有测试环境的只读接口，生产写入需另行审批；没有发票验真实时接口。",
+            "characterId": "research-r3",
+            "character": "秦芮",
+            "role": "信息中心管理员",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f35",
+            "topic": "故障",
+            "text": "接口失败时继续原人工流程，保留只读快照与时间戳；恢复后按业务编号去重补齐，不能重复创建同一待办。",
+            "evidence": "科研-030 · 验证与反馈记录",
+            "requirement": "对齐 ERP/OA 身份与状态",
+            "acceptance": "ERP 只有测试环境的只读接口，生产写入需另行审批；没有发票验真实时接口。",
+            "characterId": "research-r3",
+            "character": "秦芮",
+            "role": "信息中心管理员",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f41",
+            "topic": "权限",
+            "text": "报销附件含身份证与银行卡号；按项目和财务角色授权，日志不要记录完整卡号。",
+            "evidence": "科研-014 · 业务事件样本",
+            "requirement": "按角色脱敏并保留审计依据",
+            "acceptance": "每条审核建议要能追到制度条款和单据字段；缺少依据时转人工。",
+            "characterId": "research-r4",
+            "character": "傅景",
+            "role": "制度与审计负责人",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f44",
+            "topic": "兜底",
+            "text": "出现餐补新旧制度冲突或同一票据跨项目分摊、依据缺失或关键系统不可用时，停止自动建议并标明原因、接手人及人工确认时间。",
+            "evidence": "科研-032 · 协作规则记录",
+            "requirement": "按角色脱敏并保留审计依据",
+            "acceptance": "每条审核建议要能追到制度条款和单据字段；缺少依据时转人工。",
+            "characterId": "research-r4",
+            "character": "傅景",
+            "role": "制度与审计负责人",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f42",
+            "topic": "验收",
+            "text": "每条审核建议要能追到制度条款和单据字段；缺少依据时转人工。",
+            "evidence": "科研-015 · 流程与约束说明",
+            "requirement": "按角色脱敏并保留审计依据",
+            "acceptance": "每条审核建议要能追到制度条款和单据字段；缺少依据时转人工。",
+            "characterId": "research-r4",
+            "character": "傅景",
+            "role": "制度与审计负责人",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f43",
+            "topic": "留存",
+            "text": "本轮合成试点评价记录暂留 90 天，到期由制度与审计负责人确认删除或归档；真实组织的资料留存期限需另行核实。",
+            "evidence": "科研-031 · 执行条件记录",
+            "requirement": "按角色脱敏并保留审计依据",
+            "acceptance": "每条审核建议要能追到制度条款和单据字段；缺少依据时转人工。",
+            "characterId": "research-r4",
+            "character": "傅景",
+            "role": "制度与审计负责人",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f45",
+            "topic": "审计",
+            "text": "审核日志保留报销单、项目编码、状态事件和制度条款的版本、建议内容、人工修正与签核人，能重建当次处理；不记录口令或非必要个人信息。",
+            "evidence": "科研-033 · 验证与反馈记录",
+            "requirement": "按角色脱敏并保留审计依据",
+            "acceptance": "每条审核建议要能追到制度条款和单据字段；缺少依据时转人工。",
+            "characterId": "research-r4",
+            "character": "傅景",
+            "role": "制度与审计负责人",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f40",
+            "topic": "风险",
+            "text": "制度存在版本冲突，先确定生效日期和适用项目，不能让模型自行选一个标准。",
+            "evidence": "科研-013 · 访谈事实记录",
+            "requirement": "按角色脱敏并保留审计依据",
+            "acceptance": "每条审核建议要能追到制度条款和单据字段；缺少依据时转人工。",
+            "characterId": "research-r4",
+            "character": "傅景",
+            "role": "制度与审计负责人",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f50",
+            "topic": "协作",
+            "text": "付款清单只接收已经复核通过的单据；财务初审通过不是付款依据。",
+            "evidence": "科研-016 · 访谈事实记录",
+            "requirement": "复核到付款的交接清单",
+            "acceptance": "支付和银行卡修改在本次范围外；我需要准确的审核完成时间和复核记录。",
+            "characterId": "research-r5",
+            "character": "叶书",
+            "role": "出纳",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f52",
+            "topic": "边界",
+            "text": "支付和银行卡修改在本次范围外；我需要准确的审核完成时间和复核记录。",
+            "evidence": "科研-018 · 流程与约束说明",
+            "requirement": "复核到付款的交接清单",
+            "acceptance": "支付和银行卡修改在本次范围外；我需要准确的审核完成时间和复核记录。",
+            "characterId": "research-r5",
+            "character": "叶书",
+            "role": "出纳",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f53",
+            "topic": "口径",
+            "text": "各部门的完成时间要分别记录。普通报销 3 天内完成，补件率低于 15% 的分母、统计周期和排除规则由业务负责人固定，不能用消息发送量代替实际完成量。",
+            "evidence": "科研-034 · 执行条件记录",
+            "requirement": "复核到付款的交接清单",
+            "acceptance": "支付和银行卡修改在本次范围外；我需要准确的审核完成时间和复核记录。",
+            "characterId": "research-r5",
+            "character": "叶书",
+            "role": "出纳",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f54",
+            "topic": "投诉",
+            "text": "下游反馈必须关联原业务编号和当时的资料版本；由出纳受理，财务审核员核实，未确认前不承诺赔偿或结果。",
+            "evidence": "科研-035 · 协作规则记录",
+            "requirement": "复核到付款的交接清单",
+            "acceptance": "支付和银行卡修改在本次范围外；我需要准确的审核完成时间和复核记录。",
+            "characterId": "research-r5",
+            "character": "叶书",
+            "role": "出纳",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f55",
+            "topic": "反馈",
+            "text": "每周复盘与一个项目组的境内普通差旅单相关的误判和未解决问题，由财务共享负责人指定改进负责人，复测“普通报销 3 天内完成，补件率低于 15%”后才更新规则。",
+            "evidence": "科研-036 · 验证与反馈记录",
+            "requirement": "复核到付款的交接清单",
+            "acceptance": "支付和银行卡修改在本次范围外；我需要准确的审核完成时间和复核记录。",
+            "characterId": "research-r5",
+            "character": "叶书",
+            "role": "出纳",
+            "moduleId": "research",
+            "status": "待核实"
+          },
+          {
+            "id": "research-f21",
+            "topic": "资料",
+            "text": "现有报销规则散落在 2024 制度和 2026 补充通知里，餐补上限两个版本不一致。",
+            "evidence": "科研-008 · 业务事件样本",
+            "requirement": "带版本和条款引用的审核辅助",
+            "acceptance": "我只有审核权，不能改项目余额，也不能付款；AI 可以提示缺件，但不能代替我签字。",
+            "characterId": "research-r2",
+            "character": "唐映秋",
+            "role": "财务审核员",
+            "moduleId": "research",
+            "status": "待核实"
+          }
+        ]
+      },
+      "scope": [
+        "research"
+      ],
+      "inputRefs": [
+        {
+          "id": "REPORT-69c5f417-bf06-4947-99ab-418c73eb69b6",
+          "version": 1,
+          "moduleId": "research"
+        }
+      ],
+      "summary": "围绕报销审核与跨部门协作整理业务挖掘。以下为基于已保存输入的待完善草稿。",
+      "sections": [
+        {
+          "title": "业务机会清单",
+          "content": "上游输入：澄岳研究院 · 业务需求发现报告 v1：现有事实已能定位三类瓶颈：一是节点等待不可见，普通报销9天目标与3天目标之间缺少分节点计时（research-f00、research-f01、research-f31）；二是补件与跨项目分摊导致返工，抽样50单中19单补件、重复录入22分钟（research-f10、research-f11、research-f12）；三是制度版本冲突与交接责任不清，餐补两版上限不一致、交接需接手人确认（research-f21、research-f23、research-f40）。切入点应优先做“节点事件台账+提交前缺件与分摊检查”，因其可测、可回放、不触碰审批与付款红线；AI审核建议须带条款与字段依据、冲突即停、人工签字（research-f42、research-f44、research-f22）。出纳端单量、耗时、催问次数均无样本，不能作为验收基线（research-f52、research-f53）。\n\n本步整理：收集最近一次异常事件，区分客户提出的功能和真正要改善的业务结果。\n\n待明确：哪个具体事件触发了需求？如果维持现状，会产生什么损失？\n边界：只读核对与人工交接；合成训练不代表真实授权、业务执行或客户验收",
+          "evidenceIds": [
+            "research-f00",
+            "research-f01",
+            "research-f31",
+            "research-f53",
+            "research-f10",
+            "research-f11",
+            "research-f12",
+            "research-f14",
+            "research-f21",
+            "research-f40",
+            "research-f42",
+            "research-f44",
+            "research-f22",
+            "research-f23",
+            "research-f50",
+            "research-f52",
+            "research-f30",
+            "research-f32",
+            "research-f33",
+            "research-f35",
+            "research-f41",
+            "research-f43",
+            "research-f45"
+          ]
+        },
+        {
+          "title": "指标基线与价值假设",
+          "content": "上游输入：澄岳研究院 · 业务需求发现报告 v1：现有事实已能定位三类瓶颈：一是节点等待不可见，普通报销9天目标与3天目标之间缺少分节点计时（research-f00、research-f01、research-f31）；二是补件与跨项目分摊导致返工，抽样50单中19单补件、重复录入22分钟（research-f10、research-f11、research-f12）；三是制度版本冲突与交接责任不清，餐补两版上限不一致、交接需接手人确认（research-f21、research-f23、research-f40）。切入点应优先做“节点事件台账+提交前缺件与分摊检查”，因其可测、可回放、不触碰审批与付款红线；AI审核建议须带条款与字段依据、冲突即停、人工签字（research-f42、research-f44、research-f22）。出纳端单量、耗时、催问次数均无样本，不能作为验收基线（research-f52、research-f53）。\n\n本步整理：定义指标分子、分母、时间窗、样本来源和测量责任人，缺失数据列为待采集。\n\n待明确：现状耗时、返工和错误如何计算？哪些数字还只是估计？\n边界：只读核对与人工交接；合成训练不代表真实授权、业务执行或客户验收",
+          "evidenceIds": [
+            "research-f00",
+            "research-f01",
+            "research-f31",
+            "research-f53",
+            "research-f10",
+            "research-f11",
+            "research-f12",
+            "research-f14",
+            "research-f21",
+            "research-f40",
+            "research-f42",
+            "research-f44",
+            "research-f22",
+            "research-f23",
+            "research-f50",
+            "research-f52",
+            "research-f30",
+            "research-f32",
+            "research-f33",
+            "research-f35",
+            "research-f41",
+            "research-f43",
+            "research-f45"
+          ]
+        },
+        {
+          "title": "项目章程与利益相关者地图",
+          "content": "上游输入：澄岳研究院 · 业务需求发现报告 v1：现有事实已能定位三类瓶颈：一是节点等待不可见，普通报销9天目标与3天目标之间缺少分节点计时（research-f00、research-f01、research-f31）；二是补件与跨项目分摊导致返工，抽样50单中19单补件、重复录入22分钟（research-f10、research-f11、research-f12）；三是制度版本冲突与交接责任不清，餐补两版上限不一致、交接需接手人确认（research-f21、research-f23、research-f40）。切入点应优先做“节点事件台账+提交前缺件与分摊检查”，因其可测、可回放、不触碰审批与付款红线；AI审核建议须带条款与字段依据、冲突即停、人工签字（research-f42、research-f44、research-f22）。出纳端单量、耗时、催问次数均无样本，不能作为验收基线（research-f52、research-f53）。\n\n本步整理：明确业务发起人、使用者、出资者、审批者，记录访谈授权与调查边界。\n\n待明确：谁承担结果？谁批准范围、数据访问及继续或停止？\n边界：只读核对与人工交接；合成训练不代表真实授权、业务执行或客户验收",
+          "evidenceIds": [
+            "research-f00",
+            "research-f01",
+            "research-f31",
+            "research-f53",
+            "research-f10",
+            "research-f11",
+            "research-f12",
+            "research-f14",
+            "research-f21",
+            "research-f40",
+            "research-f42",
+            "research-f44",
+            "research-f22",
+            "research-f23",
+            "research-f50",
+            "research-f52",
+            "research-f30",
+            "research-f32",
+            "research-f33",
+            "research-f35",
+            "research-f41",
+            "research-f43",
+            "research-f45"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "id": "REQ-1",
+          "statement": "节点等待不可见是“慢”的主因，需先建事件台账再谈AI提速",
+          "owner": "财务共享负责人顾明岚（牵头）、信息中心秦芮（取数）",
+          "evidenceIds": [
+            "research-f00",
+            "research-f01",
+            "research-f31",
+            "research-f53"
+          ],
+          "reasoning": "流程有五节点且补件退回员工（research-f01），但管理层只有9天到3天的目标，从未测过各节点等待（research-f00）；状态事件可导出但“已补交”不等于“已复核”，须按事件时间重建（research-f31）。因此“慢在审核”只是印象，等待分布尚未证实。",
+          "acceptance": "用历史单据回放，按事件时间重建各节点耗时与补件等待，先在一个项目组试点；验收看能否输出分节点耗时且口径由顾明岚固定，不以消息量代替完成量。",
+          "scope": "候选范围，需人工确认",
+          "moduleId": "research"
+        },
+        {
+          "id": "REQ-2",
+          "statement": "提交前缺件与跨项目分摊检查可显著降低补件率",
+          "owner": "项目现场工程师侧需求人林亦舟、财务审核员唐映秋",
+          "evidenceIds": [
+            "research-f10",
+            "research-f11",
+            "research-f12",
+            "research-f14"
+          ],
+          "reasoning": "抽样50单19单补件、重复录入22分钟（research-f12）；缺项目编码到周四才通知（research-f10）；一张交通票跨两项目但系统只能选一个（research-f11）；冲突说明目前只在群聊或个人表，未结构化随单交接（research-f14）。补件原因与分摊字段缺失的因果关系仍需按退回原因分类验证。",
+          "acceptance": "先做只读的提交前检查清单（缺件、项目编码、分摊提示），不改单据；试点对比补件率是否从38%降至15%以下，并核对退回原因台账是否可得。",
+          "scope": "候选范围，需人工确认",
+          "moduleId": "research"
+        },
+        {
+          "id": "REQ-3",
+          "statement": "AI审核辅助只能提示、须带条款版本与字段依据，冲突即转人工",
+          "owner": "制度与审计负责人傅景（否决）、财务审核员唐映秋",
+          "evidenceIds": [
+            "research-f21",
+            "research-f40",
+            "research-f42",
+            "research-f44",
+            "research-f22"
+          ],
+          "reasoning": "餐补上限两版不一致（research-f21），制度冲突须先定生效日期与适用项目，不能让模型自选（research-f40）；每条建议要能追到条款与字段，缺依据转人工（research-f42）；冲突或依据缺失时停止自动建议并标明接手人（research-f44）；审核员只有审核权、不能代签字（research-f22）。条款到字段的映射是否完整尚未核实。",
+          "acceptance": "先由傅景确认餐补冲突的生效版本与适用范围，再抽样验证建议可回溯率；未确认前不输出唯一结论，只列冲突待确认项。",
+          "scope": "候选范围，需人工确认",
+          "moduleId": "research"
+        },
+        {
+          "id": "REQ-4",
+          "statement": "交接责任以接手人确认为准，需补齐状态事件与复核记录",
+          "owner": "财务审核员唐映秋、出纳叶书",
+          "evidenceIds": [
+            "research-f23",
+            "research-f50",
+            "research-f52"
+          ],
+          "reasoning": "交接须带报销单、项目编码、状态事件、条款版本与未解决事项，接手人确认才结束待办（research-f23）；付款清单只收已复核单据，初审通过不是付款依据（research-f50）；出纳需要准确审核完成时间与复核记录（research-f52）。复核记录缺失的实际单量尚无样本。",
+          "acceptance": "在试点交接清单上按单标注复核状态、完成时间与记录出处，缺项退回；由秦芮确认系统能否按复核状态与完成时间导出，再统计缺失率。",
+          "scope": "候选范围，需人工确认",
+          "moduleId": "research"
+        },
+        {
+          "id": "REQ-5",
+          "statement": "身份与状态对齐是前置条件，接口受限须保留人工兜底",
+          "owner": "信息中心管理员秦芮",
+          "evidenceIds": [
+            "research-f30",
+            "research-f32",
+            "research-f33",
+            "research-f35"
+          ],
+          "reasoning": "ERP存单据、OA存出差申请，人员标识靠工号表映射（research-f30）；ERP仅有测试环境只读接口，生产写入需另行审批，且无发票验真实时接口（research-f32）；接口失败时继续人工流程、保留只读快照并按编号去重（research-f35）；关键字段缺失进人工修复队列，不猜值补齐（research-f33）。映射准确率尚未测。",
+          "acceptance": "在测试环境做只读映射与去重验证，统计工号映射失败与关键字段缺失比例；生产写入另行审批，试点期保留原人工流程并行。",
+          "scope": "候选范围，需人工确认",
+          "moduleId": "research"
+        },
+        {
+          "id": "REQ-6",
+          "statement": "敏感信息与留存须按角色脱敏，正式留存年限待核实",
+          "owner": "制度与审计负责人傅景、信息中心秦芮",
+          "evidenceIds": [
+            "research-f41",
+            "research-f43",
+            "research-f45"
+          ],
+          "reasoning": "附件含身份证与银行卡号，按项目和财务角色授权，日志不记完整卡号（research-f41）；审核日志保留版本、建议、人工修正与签核人，可重建当次处理（research-f45）；试点评价记录暂留90天，真实组织留存年限需另行核实（research-f43）。分级留存的技术可行性尚未确认。",
+          "acceptance": "由傅景明确正式留存依据文件，秦芮确认能否按角色分级留存与调阅授权；先以脱敏样本验证日志可重建且不含完整卡号。",
+          "scope": "候选范围，需人工确认",
+          "moduleId": "research"
+        }
+      ],
+      "model": null,
+      "demoSpec": null,
+      "openQuestions": [
+        "书面Brief、行业可行性与现场测量是否已经核对？",
+        "本阶段责任人应补齐具体决定、执行证据与未解决事项。"
+      ],
+      "contentHash": "e3065258a99d5f0b2b675004932abe2a667067b575a32add8f33a608a013504a",
+      "status": "draft",
+      "mode": "scaffold",
+      "audit": null
+    }
+  },
+  "history": []
+}

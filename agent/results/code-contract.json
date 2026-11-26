@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "python_functions_checked": 111,
+  "issues": [],
+  "scope": "手写Python逐行注释与函数契约，JS/CSS/HTML逐行注释标记；不替代浏览器视觉验收",
+  "frontend_nonempty_lines_checked": 456,
+  "frontend_comment_issues": []
+}

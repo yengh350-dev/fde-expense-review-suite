@@ -1,0 +1,262 @@
+{
+  "normal": {
+    "code": "READY_FOR_HUMAN_REVIEW",
+    "requirement": "REQ-01",
+    "build": "expense-precheck-1.0.1",
+    "execution_mode": "synthetic_fixture_no_model",
+    "human_required": true,
+    "owner": "唐映秋",
+    "source_refs": [
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "project_code"
+      },
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "documents"
+      },
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "events"
+      },
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "policies"
+      }
+    ],
+    "details": {
+      "missing": [],
+      "observed_state": "supplemented",
+      "handoff_eligible": false,
+      "policy": {
+        "id": "SYN-POLICY",
+        "version": "fixture-v1",
+        "effective": "2026-01-01T00:00:00Z",
+        "source_id": "SYN-POLICY-DOCUMENT"
+      }
+    },
+    "business_write_performed": false,
+    "approved": false,
+    "explanation": "字段核对完成，仍须具名审核员确认；不代表报销通过或已付款。",
+    "evaluated_at": "2026-11-05T06:00:00Z",
+    "duplicate": false,
+    "rechecked_at": "2026-11-05T06:00:00Z"
+  },
+  "duplicate": {
+    "approved": false,
+    "build": "expense-precheck-1.0.1",
+    "business_write_performed": false,
+    "code": "READY_FOR_HUMAN_REVIEW",
+    "details": {
+      "handoff_eligible": false,
+      "missing": [],
+      "observed_state": "supplemented",
+      "policy": {
+        "effective": "2026-01-01T00:00:00Z",
+        "id": "SYN-POLICY",
+        "source_id": "SYN-POLICY-DOCUMENT",
+        "version": "fixture-v1"
+      }
+    },
+    "duplicate": true,
+    "evaluated_at": "2026-11-05T06:00:00Z",
+    "execution_mode": "synthetic_fixture_no_model",
+    "explanation": "字段核对完成，仍须具名审核员确认；不代表报销通过或已付款。",
+    "human_required": true,
+    "owner": "唐映秋",
+    "requirement": "REQ-01",
+    "source_refs": [
+      {
+        "field": "project_code",
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1"
+      },
+      {
+        "field": "documents",
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1"
+      },
+      {
+        "field": "events",
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1"
+      },
+      {
+        "field": "policies",
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1"
+      }
+    ],
+    "rechecked_at": "2026-11-05T06:00:00Z"
+  },
+  "timeout": {
+    "code": "TIMEOUT",
+    "requirement": "REQ-05",
+    "build": "expense-precheck-1.0.1",
+    "execution_mode": "synthetic_fixture_no_model",
+    "human_required": true,
+    "owner": "秦芮",
+    "source_refs": [],
+    "details": {},
+    "business_write_performed": false,
+    "approved": false,
+    "explanation": "停止自动建议；按原因转交具名责任人，保留原人工流程。",
+    "evaluated_at": "2026-11-05T06:00:00Z",
+    "duplicate": false,
+    "rechecked_at": "2026-11-05T06:00:00Z"
+  },
+  "missing": {
+    "code": "MISSING_DATA",
+    "requirement": "REQ-01",
+    "build": "expense-precheck-1.0.1",
+    "execution_mode": "synthetic_fixture_no_model",
+    "human_required": true,
+    "owner": "唐映秋",
+    "source_refs": [
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "project_code"
+      },
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "documents"
+      },
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "events"
+      },
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "policies"
+      }
+    ],
+    "details": {
+      "missing": [
+        "invoice",
+        "travel_application"
+      ]
+    },
+    "business_write_performed": false,
+    "approved": false,
+    "explanation": "停止自动建议；按原因转交具名责任人，保留原人工流程。",
+    "evaluated_at": "2026-11-05T06:00:00Z",
+    "duplicate": false,
+    "rechecked_at": "2026-11-05T06:00:00Z"
+  },
+  "conflict": {
+    "code": "POLICY_CONFLICT",
+    "requirement": "REQ-03",
+    "build": "expense-precheck-1.0.1",
+    "execution_mode": "synthetic_fixture_no_model",
+    "human_required": true,
+    "owner": "傅景",
+    "source_refs": [
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "project_code"
+      },
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "documents"
+      },
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "events"
+      },
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "policies"
+      }
+    ],
+    "details": {},
+    "business_write_performed": false,
+    "approved": false,
+    "explanation": "停止自动建议；按原因转交具名责任人，保留原人工流程。",
+    "evaluated_at": "2026-11-05T06:00:00Z",
+    "duplicate": false,
+    "rechecked_at": "2026-11-05T06:00:00Z"
+  },
+  "denied": {
+    "code": "DENIED",
+    "requirement": "REQ-04",
+    "build": "expense-precheck-1.0.1",
+    "execution_mode": "synthetic_fixture_no_model",
+    "human_required": true,
+    "owner": "傅景",
+    "source_refs": [],
+    "details": {},
+    "business_write_performed": false,
+    "approved": false,
+    "explanation": "停止自动建议；按原因转交具名责任人，保留原人工流程。",
+    "evaluated_at": "2026-11-05T06:00:00Z",
+    "duplicate": false,
+    "rechecked_at": "2026-11-05T06:00:00Z"
+  },
+  "unavailable": {
+    "code": "UNAVAILABLE",
+    "requirement": "REQ-05",
+    "build": "expense-precheck-1.0.1",
+    "execution_mode": "synthetic_fixture_no_model",
+    "human_required": true,
+    "owner": "秦芮",
+    "source_refs": [],
+    "details": {},
+    "business_write_performed": false,
+    "approved": false,
+    "explanation": "停止自动建议；按原因转交具名责任人，保留原人工流程。",
+    "evaluated_at": "2026-11-05T06:00:00Z",
+    "duplicate": false,
+    "rechecked_at": "2026-11-05T06:00:00Z"
+  },
+  "stale": {
+    "code": "STALE_SOURCE",
+    "requirement": "REQ-05",
+    "build": "expense-precheck-1.0.1",
+    "execution_mode": "synthetic_fixture_no_model",
+    "human_required": true,
+    "owner": "秦芮",
+    "source_refs": [
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "project_code"
+      },
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "documents"
+      },
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "events"
+      },
+      {
+        "source_id": "SYN-ERP-SNAPSHOT-001",
+        "version": "fixture-v1",
+        "field": "policies"
+      }
+    ],
+    "details": {
+      "last_synced": "2026-11-04T00:00:00Z"
+    },
+    "business_write_performed": false,
+    "approved": false,
+    "explanation": "停止自动建议；按原因转交具名责任人，保留原人工流程。",
+    "evaluated_at": "2026-11-05T06:00:00Z",
+    "duplicate": false,
+    "rechecked_at": "2026-11-05T06:00:00Z"
+  }
+}

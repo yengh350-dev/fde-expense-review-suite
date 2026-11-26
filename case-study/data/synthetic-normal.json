@@ -1,0 +1,24 @@
+{
+  "provenance": "AUTHOR_CREATED_SYNTHETIC_FIXTURE_NOT_CUSTOMER_ATTACHMENT",
+  "request_id": "SYN-001",
+  "project": "P001",
+  "action": "precheck",
+  "tool_mode": "fixture",
+  "max_age_seconds": 43200,
+  "snapshot": {
+    "bill_id": "SYN-BILL-001",
+    "employee": "EMP001",
+    "project_code": "P001",
+    "source_id": "SYN-ERP-SNAPSHOT-001",
+    "version": "fixture-v1",
+    "synced_at": "2026-11-05T00:00:00Z",
+    "amount_cents": 10000,
+    "allocations": [{"project": "P001", "cents": 10000}],
+    "documents": ["invoice", "travel_application"],
+    "events": [
+      {"id": "SYN-E1", "state": "submitted", "at": "2026-11-04T00:00:00Z", "source_id": "SYN-ERP-EVENTS"},
+      {"id": "SYN-E2", "state": "supplemented", "at": "2026-11-04T08:00:00Z", "source_id": "SYN-ERP-EVENTS"}
+    ],
+    "policies": [{"id": "SYN-POLICY", "version": "fixture-v1", "effective": "2026-01-01T00:00:00Z", "source_id": "SYN-POLICY-DOCUMENT"}]
+  }
+}

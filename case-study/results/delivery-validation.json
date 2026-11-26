@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "source_hashes": true,
+    "markdown_local_links": true,
+    "nine_stage_exports": true,
+    "27_scores_at_least_70": true,
+    "first_report_in_docs_markdown": true,
+    "before_and_after_ui_evidence": true,
+    "platform_persistence_limitation_disclosed": true
+  },
+  "files_hashed": 119,
+  "production_release": "NO-GO"
+}

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1840" viewBox="0 0 1640 1840" role="img" aria-labelledby="title desc">
+<title id="title">报销审核与跨部门协作：现状流程及来源</title>
+<desc id="desc">根据原始合成资料与36组在线角色问答重建。角色陈述、规则、归纳和范围外业务分层；未取得真实节点台账。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#486860"/></marker></defs>
+<rect width="1640" height="1840" fill="#f8faf8"/>
+<style>text{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#193b35}.title{font-size:32px;font-weight:700}.sub{font-size:18px;fill:#4d655d}.label{font-size:21px;font-weight:600}.small{font-size:16px;fill:#48635a}.tag{font-size:15px;font-weight:600}.edge{fill:none;stroke:#486860;stroke-width:2;marker-end:url(#arrow)}</style>
+<text x="60" y="60" class="title">报销审核与跨部门协作 · 现状流程</text>
+<text x="60" y="96" class="sub">依据：research-01—04原始训练资料 + 36组在线角色问答；未取得现实单据／节点CSV。</text>
+<text x="60" y="127" class="sub">C 角色陈述　 R 现行规则、执行待核　 I 分析归纳／虚线　 B 原人工流程中的范围外业务</text>
+<path class="edge" d="M 810 288 V 320" stroke-dasharray="7 5"/>
+<path class="edge" d="M510 234 H400" stroke-dasharray="7 5"/>
+<path class="edge" d="M230 312 V374 H510"/>
+<path class="edge" d="M 810 428 V 460" stroke-dasharray="7 5"/>
+<path class="edge" d="M 810 568 V 600"/>
+<path class="edge" d="M 810 708 V 740"/>
+<path class="edge" d="M 810 848 V 880" stroke-dasharray="7 5"/>
+<path class="edge" d="M 810 988 V 1020"/>
+<path class="edge" d="M 810 1128 V 1160" stroke-dasharray="7 5"/>
+<path class="edge" d="M 810 1268 V 1300" stroke-dasharray="7 5"/>
+<path class="edge" d="M 810 1408 V 1440" stroke-dasharray="7 5"/>
+<path class="edge" d="M 810 1548 V 1580"/>
+<path class="edge" d="M510 654 H400"/>
+<path class="edge" d="M400 680 H450 V400 H510" stroke-dasharray="7 5"/>
+<path class="edge" d="M1110 654 H1180" stroke-dasharray="7 5"/>
+<path class="edge" d="M1350 600 V564 H1145 V620 H1110" stroke-dasharray="7 5"/>
+<g id="A01"><title>准备发票、出差申请与项目编码；材料构成有陈述，准备动作的先后顺序为分析归纳。</title>
+<rect x="510" y="180" width="600" height="108" rx="12" fill="#edf0f7" stroke="#8ba79c"/>
+<text x="525" y="204" class="tag">A01 · I</text>
+<text x="525" y="230" class="label">准备发票、出差申请与项目编码</text>
+<text x="525" y="252" class="small">员工 · 准备顺序为归纳</text>
+<text x="525" y="276" class="small">f10 / f20 / f23</text></g>
+<g id="A02"><title>提交报销单／回系统补录；ERP存单据、OA存申请；具体提交页面与字段尚缺系统原件。</title>
+<rect x="510" y="320" width="600" height="108" rx="12" fill="#e6f3ef" stroke="#8ba79c"/>
+<text x="525" y="344" class="tag">A02 · C</text>
+<text x="525" y="370" class="label">提交报销单／回系统补录</text>
+<text x="525" y="392" class="small">员工 · ERP存单据，OA存申请</text>
+<text x="525" y="416" class="small">f01 / f14 / f30</text></g>
+<g id="A03"><title>排队等待每天两次批量初审；批次事实已陈述，具体钟点、等待分布和当前积压未测。</title>
+<rect x="510" y="460" width="600" height="108" rx="12" fill="#e6f3ef" stroke="#8ba79c"/>
+<text x="525" y="484" class="tag">A03 · C</text>
+<text x="525" y="510" class="label">排队等待每天两次批量初审</text>
+<text x="525" y="532" class="small">唐映秋 · 批次钟点和排队时长未测</text>
+<text x="525" y="556" class="small">f20</text></g>
+<g id="A04"><title>初审核发票、项目余额和制度；不等于发票已具备实时验真；2024/2026制度存在冲突。</title>
+<rect x="510" y="600" width="600" height="108" rx="12" fill="#e6f3ef" stroke="#8ba79c"/>
+<text x="525" y="624" class="tag">A04 · C</text>
+<text x="525" y="650" class="label">初审：核发票、项目余额和制度</text>
+<text x="525" y="672" class="small">唐映秋 · 初审不表示复核通过</text>
+<text x="525" y="696" class="small">f20 / f21</text></g>
+<g id="A05"><title>再核对出差申请；OA申请与ERP单据关联需工号映射，真实字段和匹配质量待核。</title>
+<rect x="510" y="740" width="600" height="108" rx="12" fill="#e6f3ef" stroke="#8ba79c"/>
+<text x="525" y="764" class="tag">A05 · C</text>
+<text x="525" y="790" class="label">再核对出差申请</text>
+<text x="525" y="812" class="small">唐映秋 · ERP/OA通过工号表映射</text>
+<text x="525" y="836" class="small">f20 / f30</text></g>
+<g id="A06"><title>项目负责人确认；角色来自总体流程；该单确认记录、具名负责人及耗时未取得。</title>
+<rect x="510" y="880" width="600" height="108" rx="12" fill="#e6f3ef" stroke="#8ba79c"/>
+<text x="525" y="904" class="tag">A06 · C</text>
+<text x="525" y="930" class="label">项目负责人确认</text>
+<text x="525" y="952" class="small">具体负责人、确认痕迹与耗时待核实</text>
+<text x="525" y="976" class="small">f01</text></g>
+<g id="A07"><title>财务复核；复核不由AI代签；具体人名和原始签核尚未取得。</title>
+<rect x="510" y="1020" width="600" height="108" rx="12" fill="#e6f3ef" stroke="#8ba79c"/>
+<text x="525" y="1044" class="tag">A07 · C</text>
+<text x="525" y="1070" class="label">财务复核</text>
+<text x="525" y="1092" class="small">具名人工审核；具体签核原件未取得</text>
+<text x="525" y="1116" class="small">f01 / f22 / f50</text></g>
+<g id="A08"><title>交接单据、编码、事件、条款和版本；这是访谈陈述的现行协作要求，不表示所有单据已实际遵守。</title>
+<rect x="510" y="1160" width="600" height="108" rx="12" fill="#fff1d2" stroke="#8ba79c"/>
+<text x="525" y="1184" class="tag">A08 · R</text>
+<text x="525" y="1210" class="label">交接单据、编码、事件、条款／版本</text>
+<text x="525" y="1232" class="small">现行规则 · 未解决事项随单交接</text>
+<text x="525" y="1256" class="small">f23</text></g>
+<g id="A09"><title>接手人明确确认接收；接收确认是既有交接口径；具体签收记录未取得。情境复述不是实际签收。</title>
+<rect x="510" y="1300" width="600" height="108" rx="12" fill="#fff1d2" stroke="#8ba79c"/>
+<text x="525" y="1324" class="tag">A09 · R</text>
+<text x="525" y="1350" class="label">接手人明确确认接收</text>
+<text x="525" y="1372" class="small">现行规则 · 发消息不等于责任转移</text>
+<text x="525" y="1396" class="small">f23 / f50</text></g>
+<g id="A10"><title>仅已复核单据进入出纳付款清单；这是出纳接收条件；不能由初审或补交状态推定满足。</title>
+<rect x="510" y="1440" width="600" height="108" rx="12" fill="#fff1d2" stroke="#8ba79c"/>
+<text x="525" y="1464" class="tag">A10 · R</text>
+<text x="525" y="1490" class="label">仅已复核单据进入付款清单</text>
+<text x="525" y="1512" class="small">叶书 · 核审核完成时间与复核记录</text>
+<text x="525" y="1536" class="small">f50 / f52</text></g>
+<g id="A11"><title>原人工出纳付款流程；现有总体业务的下一步，排除在本项目实现和训练执行之外。</title>
+<rect x="510" y="1580" width="600" height="108" rx="12" fill="#ecefee" stroke="#8ba79c"/>
+<text x="525" y="1604" class="tag">A11 · B</text>
+<text x="525" y="1630" class="label">原人工出纳付款流程</text>
+<text x="525" y="1652" class="small">本项目范围外 · 没有执行真实付款</text>
+<text x="525" y="1676" class="small">f01 / f52</text></g>
+<g id="E01"><title>争议先在群聊／个人表说明；跨项目票据或制度争议时的系统外做法；发生频次与审批效力未核。</title>
+<rect x="60" y="180" width="340" height="132" rx="12" fill="#e6f3ef" stroke="#8ba79c"/>
+<text x="75" y="204" class="tag">E01 · C</text>
+<text x="75" y="230" class="label">跨项目／制度争议</text>
+<text x="75" y="252" class="small">群聊或个人表写说明</text>
+<text x="75" y="274" class="small">再回系统补录</text>
+<text x="75" y="300" class="small">f11 / f14</text></g>
+<g id="E02"><title>因缺件退回员工并补交；初审可因缺件退回；最近一单究竟在哪个节点退回、补几轮未知。</title>
+<rect x="60" y="600" width="340" height="132" rx="12" fill="#e6f3ef" stroke="#8ba79c"/>
+<text x="75" y="624" class="tag">E02 · C</text>
+<text x="75" y="650" class="label">缺件退回员工补交</text>
+<text x="75" y="672" class="small">具体该单退回节点未知</text>
+<text x="75" y="694" class="small">已补交不等于已复核</text>
+<text x="75" y="720" class="small">f01 / f10 / f31</text></g>
+<g id="E03"><title>争议由制度与审计确认版本；现行规则要求明确生效日和适用项目；不是已观察到的自动转派或已完成裁定。</title>
+<rect x="1180" y="600" width="340" height="132" rx="12" fill="#fff1d2" stroke="#8ba79c"/>
+<text x="1195" y="624" class="tag">E03 · R</text>
+<text x="1195" y="650" class="label">制度／分摊争议</text>
+<text x="1195" y="672" class="small">傅景确认版本及适用范围</text>
+<text x="1195" y="694" class="small">现行规则，实际裁定待原件</text>
+<text x="1195" y="720" class="small">f21 / f24 / f40</text></g>
+<text x="60" y="865" class="label">角色陈述中的异常</text>
+<text x="60" y="900" class="sub">缺项目编码通知滞后：f10</text>
+<text x="60" y="929" class="sub">跨项目说明分散：f11/f14</text>
+<text x="60" y="958" class="sub">餐补制度两版冲突：f21</text>
+<text x="60" y="987" class="sub">补交与复核状态不同：f31</text>
+<text x="60" y="1016" class="sub">初审不能作为付款依据：f50</text>
+<text x="1180" y="180" class="label">读图边界</text>
+<text x="1180" y="215" class="sub">实线 ≠ 已核验现实原件</text>
+<text x="1180" y="244" class="sub">主链来自f01，细节逐项展开</text>
+<text x="1180" y="273" class="sub">准备与再入顺序用虚线归纳</text>
+<text x="1180" y="302" class="sub">R为口述规则，未证明已执行</text>
+<text x="1180" y="331" class="sub">没有新增AI或自动审核节点</text>
+<text x="1180" y="900" class="label">系统事实与待取原件</text>
+<text x="1180" y="935" class="sub">ERP：单据；OA：出差申请</text>
+<text x="1180" y="964" class="sub">人员标识：工号表映射 f30</text>
+<text x="1180" y="993" class="sub">CSV事件可导出，但未取得 f31</text>
+<text x="1180" y="1022" class="sub">具体退回节点和轮次待核实</text>
+<text x="1180" y="1051" class="sub">批审两次 ≠ 数据刷新两次</text>
+<text x="1180" y="1220" class="label">完成状态要分别记录</text>
+<text x="1180" y="1255" class="sub">已提交 ≠ 已补交 ≠ 已复核</text>
+<text x="1180" y="1284" class="sub">已复核 ≠ 接收人已确认</text>
+<text x="1180" y="1313" class="sub">发消息 ≠ 责任已经转移</text>
+<text x="1180" y="1342" class="sub">技术恢复 ≠ 业务已经完成</text>
+<text x="1180" y="1371" class="sub">依据：f23/f31/f50/f52</text>
+<line x1="60" x2="1580" y1="1740" y2="1740" stroke="#ccd9d2"/>
+<text x="60" y="1775" class="sub">每个节点和16条连线均有事实ID与INT问答定位；完整出处、限制和可编辑源码见 docs/现状流程图.md。</text>
+<text x="60" y="1807" class="small">版本 as-is-2.0 ｜ C为合成角色陈述，现实组织的逐单流程仍待原始事件、签核和接收记录验证。</text>
+</svg>

@@ -1,0 +1,11 @@
+repository: https://github.com/yengh350-dev/fde-expense-collaboration # 用户指定的私有业务来源
+commit: 5e625bfdf9c6f8018119a99311f2d1b6f751e6aa # 读取时固定的提交
+files: # 保留原文的证据文件
+  - path: docs/架构与权限.md # 相对原仓库路径
+    blob_sha: 20e41854021144ec8c2329622996502c6f412cce # 原文 Git blob 身份
+  - path: stages/03-需求定义.md # 相对原仓库路径
+    blob_sha: 0313d91b61bd6c0309945f26f459cae7ebe28667 # 原文 Git blob 身份
+  - path: stages/04-方案设计.md # 相对原仓库路径
+    blob_sha: 400903dd065a871f73172013e38fc1fa8c0dc18e # 原文 Git blob 身份
+  - path: NOTICE.md # 相对原仓库路径
+    blob_sha: 4944af38450cba6001b5a503543ce869ad8ca8f0 # 原文 Git blob 身份

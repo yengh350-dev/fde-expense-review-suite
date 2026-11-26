@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "qa_pairs": 36,
+  "messages": 72,
+  "roles": {
+    "顾明岚": 4,
+    "林亦舟": 4,
+    "唐映秋": 8,
+    "秦芮": 5,
+    "傅景": 5,
+    "叶书": 10
+  },
+  "more_than_30_qa_pairs": true,
+  "discovery_qa_pairs": 27,
+  "review_and_incident_qa_pairs": 9,
+  "original_materials": 4,
+  "flow_nodes": 14,
+  "flow_edges": 16,
+  "checks": {
+    "interview_md_json_csv_match_source_verbatim": true,
+    "four_html_sections_unchanged": true,
+    "all_material_text_retained_in_markdown": true,
+    "every_node_and_edge_resolves_to_actual_fact_and_interview": true,
+    "editable_svg_matches_model_nodes": true,
+    "png_source_hash_current": true,
+    "existing_code_and_test_hashes_unchanged": true,
+    "mit_and_required_documents_present": true
+  },
+  "manual_review": "流程来源、规则/归纳分类及PNG显示已逐项复核；程序仅验证定位与一致性，不替代现实原件核验。",
+  "limitations": [
+    "合成在线角色访谈，非现实实地观察",
+    "重复主题追问不代表新增独立事实",
+    "原始业务附件、授权及真实验收未补齐",
+    "平台任务刷新归零的外部保存异常未修复"
+  ]
+}

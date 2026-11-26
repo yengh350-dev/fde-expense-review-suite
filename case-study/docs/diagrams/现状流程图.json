@@ -1,0 +1,555 @@
+{
+  "title": "报销审核与跨部门协作：现状流程（证据分层）",
+  "version": "as-is-2.0",
+  "source_report_sha256": "dc5926c806867d40d021c4bb73269e68d89b99320ab0a0e1113f802496b638be",
+  "materials_sha256": "fcf28638051a2fd4a9a9d9c3f3adf233a49fd4af65d94c3cd16fb421041710ef",
+  "nature_legend": {
+    "C": "合成角色对现状的陈述，非真实原件验证",
+    "R": "访谈陈述的现行规则，实际执行待核",
+    "I": "为连通流程所作的分析归纳，虚线",
+    "B": "既有业务存在但本项目排除"
+  },
+  "public_material_scope": {
+    "research-01": "问题、场景、只读范围",
+    "research-02": "原始资料索取清单",
+    "research-03": "访谈方法",
+    "research-04": "岗位分工"
+  },
+  "nodes": [
+    {
+      "id": "A01",
+      "label": "准备发票、出差申请与项目编码",
+      "role": "员工／林亦舟",
+      "nature": "I",
+      "fact_ids": [
+        "research-f10",
+        "research-f20",
+        "research-f23"
+      ],
+      "interview_ids": [
+        "INT-004",
+        "INT-007",
+        "INT-008"
+      ],
+      "caveat": "材料构成有陈述，准备动作的先后顺序为分析归纳。",
+      "x": 510,
+      "y": 180,
+      "lines": [
+        "准备发票、出差申请与项目编码",
+        "员工 · 准备顺序为归纳"
+      ]
+    },
+    {
+      "id": "A02",
+      "label": "提交报销单／回系统补录",
+      "role": "员工",
+      "nature": "C",
+      "fact_ids": [
+        "research-f01",
+        "research-f14",
+        "research-f30"
+      ],
+      "interview_ids": [
+        "INT-001",
+        "INT-006",
+        "INT-011"
+      ],
+      "caveat": "ERP存单据、OA存申请；具体提交页面与字段尚缺系统原件。",
+      "x": 510,
+      "y": 320,
+      "lines": [
+        "提交报销单／回系统补录",
+        "员工 · ERP存单据，OA存申请"
+      ]
+    },
+    {
+      "id": "A03",
+      "label": "排队等待每天两次批量初审",
+      "role": "财务审核／唐映秋",
+      "nature": "C",
+      "fact_ids": [
+        "research-f20"
+      ],
+      "interview_ids": [
+        "INT-007"
+      ],
+      "caveat": "批次事实已陈述，具体钟点、等待分布和当前积压未测。",
+      "x": 510,
+      "y": 460,
+      "lines": [
+        "排队等待每天两次批量初审",
+        "唐映秋 · 批次钟点和排队时长未测"
+      ]
+    },
+    {
+      "id": "A04",
+      "label": "初审核发票、项目余额和制度",
+      "role": "财务审核／唐映秋",
+      "nature": "C",
+      "fact_ids": [
+        "research-f20",
+        "research-f21"
+      ],
+      "interview_ids": [
+        "INT-007",
+        "INT-024"
+      ],
+      "caveat": "不等于发票已具备实时验真；2024/2026制度存在冲突。",
+      "x": 510,
+      "y": 600,
+      "lines": [
+        "初审：核发票、项目余额和制度",
+        "唐映秋 · 初审不表示复核通过"
+      ]
+    },
+    {
+      "id": "A05",
+      "label": "再核对出差申请",
+      "role": "财务审核／唐映秋",
+      "nature": "C",
+      "fact_ids": [
+        "research-f20",
+        "research-f30"
+      ],
+      "interview_ids": [
+        "INT-007",
+        "INT-011"
+      ],
+      "caveat": "OA申请与ERP单据关联需工号映射，真实字段和匹配质量待核。",
+      "x": 510,
+      "y": 740,
+      "lines": [
+        "再核对出差申请",
+        "唐映秋 · ERP/OA通过工号表映射"
+      ]
+    },
+    {
+      "id": "A06",
+      "label": "项目负责人确认",
+      "role": "项目负责人（姓名待核实）",
+      "nature": "C",
+      "fact_ids": [
+        "research-f01"
+      ],
+      "interview_ids": [
+        "INT-001"
+      ],
+      "caveat": "角色来自总体流程；该单确认记录、具名负责人及耗时未取得。",
+      "x": 510,
+      "y": 880,
+      "lines": [
+        "项目负责人确认",
+        "具体负责人、确认痕迹与耗时待核实"
+      ]
+    },
+    {
+      "id": "A07",
+      "label": "财务复核",
+      "role": "具名财务复核人（待核实）",
+      "nature": "C",
+      "fact_ids": [
+        "research-f01",
+        "research-f22",
+        "research-f50"
+      ],
+      "interview_ids": [
+        "INT-001",
+        "INT-008",
+        "INT-018"
+      ],
+      "caveat": "复核不由AI代签；具体人名和原始签核尚未取得。",
+      "x": 510,
+      "y": 1020,
+      "lines": [
+        "财务复核",
+        "具名人工审核；具体签核原件未取得"
+      ]
+    },
+    {
+      "id": "A08",
+      "label": "交接单据、编码、事件、条款和版本",
+      "role": "移交岗／接收岗",
+      "nature": "R",
+      "fact_ids": [
+        "research-f23"
+      ],
+      "interview_ids": [
+        "INT-007",
+        "INT-009"
+      ],
+      "caveat": "这是访谈陈述的现行协作要求，不表示所有单据已实际遵守。",
+      "x": 510,
+      "y": 1160,
+      "lines": [
+        "交接单据、编码、事件、条款／版本",
+        "现行规则 · 未解决事项随单交接"
+      ]
+    },
+    {
+      "id": "A09",
+      "label": "接手人明确确认接收",
+      "role": "接收岗；出纳端为叶书",
+      "nature": "R",
+      "fact_ids": [
+        "research-f23",
+        "research-f50"
+      ],
+      "interview_ids": [
+        "INT-007",
+        "INT-033"
+      ],
+      "caveat": "接收确认是既有交接口径；具体签收记录未取得。情境复述不是实际签收。",
+      "x": 510,
+      "y": 1300,
+      "lines": [
+        "接手人明确确认接收",
+        "现行规则 · 发消息不等于责任转移"
+      ]
+    },
+    {
+      "id": "A10",
+      "label": "仅已复核单据进入出纳付款清单",
+      "role": "出纳／叶书",
+      "nature": "R",
+      "fact_ids": [
+        "research-f50",
+        "research-f52"
+      ],
+      "interview_ids": [
+        "INT-018",
+        "INT-019"
+      ],
+      "caveat": "这是出纳接收条件；不能由初审或补交状态推定满足。",
+      "x": 510,
+      "y": 1440,
+      "lines": [
+        "仅已复核单据进入付款清单",
+        "叶书 · 核审核完成时间与复核记录"
+      ]
+    },
+    {
+      "id": "A11",
+      "label": "原人工出纳付款流程",
+      "role": "出纳",
+      "nature": "B",
+      "fact_ids": [
+        "research-f01",
+        "research-f52"
+      ],
+      "interview_ids": [
+        "INT-001",
+        "INT-019"
+      ],
+      "caveat": "现有总体业务的下一步，排除在本项目实现和训练执行之外。",
+      "x": 510,
+      "y": 1580,
+      "lines": [
+        "原人工出纳付款流程",
+        "本项目范围外 · 没有执行真实付款"
+      ]
+    },
+    {
+      "id": "E01",
+      "label": "争议先在群聊／个人表说明",
+      "role": "员工／林亦舟",
+      "nature": "C",
+      "fact_ids": [
+        "research-f11",
+        "research-f14"
+      ],
+      "interview_ids": [
+        "INT-004",
+        "INT-006"
+      ],
+      "caveat": "跨项目票据或制度争议时的系统外做法；发生频次与审批效力未核。",
+      "x": 60,
+      "y": 180,
+      "lines": [
+        "跨项目／制度争议",
+        "群聊或个人表写说明",
+        "再回系统补录"
+      ]
+    },
+    {
+      "id": "E02",
+      "label": "因缺件退回员工并补交",
+      "role": "审核岗／员工",
+      "nature": "C",
+      "fact_ids": [
+        "research-f01",
+        "research-f10",
+        "research-f31"
+      ],
+      "interview_ids": [
+        "INT-001",
+        "INT-004",
+        "INT-007",
+        "INT-011"
+      ],
+      "caveat": "初审可因缺件退回；最近一单究竟在哪个节点退回、补几轮未知。",
+      "x": 60,
+      "y": 600,
+      "lines": [
+        "缺件退回员工补交",
+        "具体该单退回节点未知",
+        "已补交不等于已复核"
+      ]
+    },
+    {
+      "id": "E03",
+      "label": "争议由制度与审计确认版本",
+      "role": "傅景／业务规则负责人",
+      "nature": "R",
+      "fact_ids": [
+        "research-f21",
+        "research-f24",
+        "research-f40"
+      ],
+      "interview_ids": [
+        "INT-009",
+        "INT-017",
+        "INT-024"
+      ],
+      "caveat": "现行规则要求明确生效日和适用项目；不是已观察到的自动转派或已完成裁定。",
+      "x": 1180,
+      "y": 600,
+      "lines": [
+        "制度／分摊争议",
+        "傅景确认版本及适用范围",
+        "现行规则，实际裁定待原件"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "A01",
+      "to": "A02",
+      "nature": "I",
+      "label": "准备后提交（顺序归纳）",
+      "fact_ids": [
+        "research-f01",
+        "research-f23"
+      ],
+      "interview_ids": [
+        "INT-001",
+        "INT-007"
+      ]
+    },
+    {
+      "from": "A01",
+      "to": "E01",
+      "nature": "I",
+      "label": "遇争议时（分支位置归纳）",
+      "fact_ids": [
+        "research-f14"
+      ],
+      "interview_ids": [
+        "INT-006"
+      ]
+    },
+    {
+      "from": "E01",
+      "to": "A02",
+      "nature": "C",
+      "label": "说明后回系统补录",
+      "fact_ids": [
+        "research-f14"
+      ],
+      "interview_ids": [
+        "INT-006"
+      ]
+    },
+    {
+      "from": "A02",
+      "to": "A03",
+      "nature": "I",
+      "label": "提交进入批审队列（两角色归纳）",
+      "fact_ids": [
+        "research-f01",
+        "research-f20"
+      ],
+      "interview_ids": [
+        "INT-001",
+        "INT-007"
+      ]
+    },
+    {
+      "from": "A03",
+      "to": "A04",
+      "nature": "C",
+      "label": "按批次初审",
+      "fact_ids": [
+        "research-f20"
+      ],
+      "interview_ids": [
+        "INT-007"
+      ]
+    },
+    {
+      "from": "A04",
+      "to": "A05",
+      "nature": "C",
+      "label": "先查票／余额／制度，再查申请",
+      "fact_ids": [
+        "research-f20"
+      ],
+      "interview_ids": [
+        "INT-007"
+      ]
+    },
+    {
+      "from": "A05",
+      "to": "A06",
+      "nature": "I",
+      "label": "无缺件阻断时继续（放行条件待核）",
+      "fact_ids": [
+        "research-f01",
+        "research-f20"
+      ],
+      "interview_ids": [
+        "INT-001",
+        "INT-007"
+      ]
+    },
+    {
+      "from": "A06",
+      "to": "A07",
+      "nature": "C",
+      "label": "总体业务主链",
+      "fact_ids": [
+        "research-f01"
+      ],
+      "interview_ids": [
+        "INT-001"
+      ]
+    },
+    {
+      "from": "A07",
+      "to": "A08",
+      "nature": "R",
+      "label": "按交接要求移交",
+      "fact_ids": [
+        "research-f23",
+        "research-f50"
+      ],
+      "interview_ids": [
+        "INT-007",
+        "INT-018"
+      ]
+    },
+    {
+      "from": "A08",
+      "to": "A09",
+      "nature": "R",
+      "label": "接手人明确确认",
+      "fact_ids": [
+        "research-f23"
+      ],
+      "interview_ids": [
+        "INT-007"
+      ]
+    },
+    {
+      "from": "A09",
+      "to": "A10",
+      "nature": "R",
+      "label": "满足出纳接收条件，具体执行待核",
+      "fact_ids": [
+        "research-f23",
+        "research-f50"
+      ],
+      "interview_ids": [
+        "INT-007",
+        "INT-018",
+        "INT-033"
+      ]
+    },
+    {
+      "from": "A10",
+      "to": "A11",
+      "nature": "B",
+      "label": "进入原人工付款流程（范围外）",
+      "fact_ids": [
+        "research-f01",
+        "research-f52"
+      ],
+      "interview_ids": [
+        "INT-001",
+        "INT-019"
+      ]
+    },
+    {
+      "from": "A04",
+      "to": "E02",
+      "nature": "C",
+      "label": "初审可因缺件退回；该单具体节点待核",
+      "fact_ids": [
+        "research-f01",
+        "research-f10"
+      ],
+      "interview_ids": [
+        "INT-001",
+        "INT-004",
+        "INT-007"
+      ]
+    },
+    {
+      "from": "E02",
+      "to": "A02",
+      "nature": "I",
+      "label": "再次补交；具体再入点待事件台账",
+      "fact_ids": [
+        "research-f01",
+        "research-f31"
+      ],
+      "interview_ids": [
+        "INT-001",
+        "INT-011"
+      ]
+    },
+    {
+      "from": "A04",
+      "to": "E03",
+      "nature": "R",
+      "label": "争议按制度角色核定",
+      "fact_ids": [
+        "research-f21",
+        "research-f24",
+        "research-f40"
+      ],
+      "interview_ids": [
+        "INT-009",
+        "INT-017",
+        "INT-024"
+      ]
+    },
+    {
+      "from": "E03",
+      "to": "A04",
+      "nature": "R",
+      "label": "核定版本后再核对；不是已完成裁定",
+      "fact_ids": [
+        "research-f24",
+        "research-f40"
+      ],
+      "interview_ids": [
+        "INT-009",
+        "INT-017"
+      ]
+    }
+  ],
+  "unverified": [
+    "最近一单真实事件路径和退回节点",
+    "各节点处理与等待时长",
+    "制度版本的实际适用",
+    "项目确认／复核／接收原件",
+    "映射质量、实际数据刷新钟点"
+  ],
+  "excluded_from_as_is": [
+    "自建预检查",
+    "AI自动审批",
+    "新增模型裁定",
+    "自动付款",
+    "以新方案错误码充当现有系统状态"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "incident": "INC-SIM-002",
+  "mode": "executed_local_synthetic_incident",
+  "root_cause": "Injected stale source version; not an observed production outage",
+  "requirements": [
+    "REQ-05",
+    "REQ-07"
+  ],
+  "timeline": [
+    {
+      "at": "2026-11-05T07:14:53.498536+00:00",
+      "action": "training_customer_report_observed",
+      "evidence": "Simulated user asks whether supplemented means reviewed/ready for payment"
+    },
+    {
+      "at": "2026-11-05T07:14:53.499212+00:00",
+      "action": "inject_refresh_failure",
+      "evidence": {
+        "active": "fixture-v2-stale-injection",
+        "production": false
+      }
+    },
+    {
+      "at": "2026-11-05T07:14:53.501277+00:00",
+      "action": "detect_and_stop_advice",
+      "evidence": {
+        "code": "STALE_SOURCE",
+        "requirement": "REQ-05",
+        "build": "expense-precheck-1.0.1",
+        "execution_mode": "synthetic_fixture_no_model",
+        "human_required": true,
+        "owner": "秦芮",
+        "source_refs": [
+          {
+            "source_id": "SYN-ERP-SNAPSHOT-001",
+            "version": "fixture-v2-stale-injection",
+            "field": "project_code"
+          },
+          {
+            "source_id": "SYN-ERP-SNAPSHOT-001",
+            "version": "fixture-v2-stale-injection",
+            "field": "documents"
+          },
+          {
+            "source_id": "SYN-ERP-SNAPSHOT-001",
+            "version": "fixture-v2-stale-injection",
+            "field": "events"
+          },
+          {
+            "source_id": "SYN-ERP-SNAPSHOT-001",
+            "version": "fixture-v2-stale-injection",
+            "field": "policies"
+          }
+        ],
+        "details": {
+          "last_synced": "2026-11-04T00:00:00Z"
+        },
+        "business_write_performed": false,
+        "approved": false,
+        "explanation": "停止自动建议；按原因转交具名责任人，保留原人工流程。",
+        "evaluated_at": "2026-11-05T07:14:53.499254+00:00",
+        "duplicate": false,
+        "rechecked_at": "2026-11-05T07:14:53.499254+00:00"
+      }
+    },
+    {
+      "at": "2026-11-05T07:14:53.501280+00:00",
+      "action": "manual_fallback",
+      "evidence": "Keep the original business process; no approval or payment; technical owner investigates refresh"
+    },
+    {
+      "at": "2026-11-05T07:14:53.501366+00:00",
+      "action": "rollback_to_known_fixture",
+      "evidence": {
+        "sha256": "a98e6a354c74884394216e2914a96b5a7cf0fbf1b4d522b0107859807d261e47",
+        "exact_bytes_restored": true
+      }
+    },
+    {
+      "at": "2026-11-05T07:14:53.501838+00:00",
+      "action": "verify_recovery_without_false_completion",
+      "evidence": {
+        "code": "READY_FOR_HUMAN_REVIEW",
+        "requirement": "REQ-01",
+        "build": "expense-precheck-1.0.1",
+        "execution_mode": "synthetic_fixture_no_model",
+        "human_required": true,
+        "owner": "唐映秋",
+        "source_refs": [
+          {
+            "source_id": "SYN-ERP-SNAPSHOT-001",
+            "version": "fixture-v1",
+            "field": "project_code"
+          },
+          {
+            "source_id": "SYN-ERP-SNAPSHOT-001",
+            "version": "fixture-v1",
+            "field": "documents"
+          },
+          {
+            "source_id": "SYN-ERP-SNAPSHOT-001",
+            "version": "fixture-v1",
+            "field": "events"
+          },
+          {
+            "source_id": "SYN-ERP-SNAPSHOT-001",
+            "version": "fixture-v1",
+            "field": "policies"
+          }
+        ],
+        "details": {
+          "missing": [],
+          "observed_state": "supplemented",
+          "handoff_eligible": false,
+          "policy": {
+            "id": "SYN-POLICY",
+            "version": "fixture-v1",
+            "effective": "2026-01-01T00:00:00Z",
+            "source_id": "SYN-POLICY-DOCUMENT"
+          }
+        },
+        "business_write_performed": false,
+        "approved": false,
+        "explanation": "字段核对完成，仍须具名审核员确认；不代表报销通过或已付款。",
+        "evaluated_at": "2026-11-05T07:14:53.501405+00:00",
+        "duplicate": false,
+        "rechecked_at": "2026-11-05T07:14:53.501405+00:00"
+      }
+    }
+  ],
+  "closure": "Local guard and rollback verified; business review and actual customer closure remain separate",
+  "sla_validation": "Not measured; local execution durations do not prove human response times"
+}

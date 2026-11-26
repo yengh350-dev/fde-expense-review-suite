@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "data": {
+    "source_commit": "5e625bfdf9c6f8018119a99311f2d1b6f751e6aa",
+    "checks": [
+      {
+        "path": "docs/架构与权限.md",
+        "ok": true,
+        "expected": "20e41854021144ec8c2329622996502c6f412cce",
+        "actual": "20e41854021144ec8c2329622996502c6f412cce"
+      },
+      {
+        "path": "stages/03-需求定义.md",
+        "ok": true,
+        "expected": "0313d91b61bd6c0309945f26f459cae7ebe28667",
+        "actual": "0313d91b61bd6c0309945f26f459cae7ebe28667"
+      },
+      {
+        "path": "stages/04-方案设计.md",
+        "ok": true,
+        "expected": "400903dd065a871f73172013e38fc1fa8c0dc18e",
+        "actual": "400903dd065a871f73172013e38fc1fa8c0dc18e"
+      },
+      {
+        "path": "NOTICE.md",
+        "ok": true,
+        "expected": "4944af38450cba6001b5a503543ce869ad8ca8f0",
+        "actual": "4944af38450cba6001b5a503543ce869ad8ca8f0"
+      },
+      {
+        "path": "PROJECT_PROMPT.md",
+        "ok": true
+      },
+      {
+        "path": "API_CONTRACT.md",
+        "ok": true
+      }
+    ]
+  },
+  "error": {
+    "code": "",
+    "msg": ""
+  }
+}

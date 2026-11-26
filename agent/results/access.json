@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "access_mode": "public",
+  "access_policy_revision": 2,
+  "url": "https://expense-review-agent-yengh350.yengh350.chatgpt.site",
+  "cookies_sent": false,
+  "authorization_sent": false,
+  "scope": "全新HTTP客户端，无Cookie/Authorization，不跟随重定向；首页与静态资产均可匿名读取",
+  "checked_at": "2026-11-20T00:46:06.072863+00:00",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "redirected": false,
+      "expected_content": true,
+      "verification_method": "核对中文标题及原有静态资源引用；允许托管平台追加脚本",
+      "bytes": 2721
+    },
+    {
+      "path": "/app.js",
+      "status": 200,
+      "redirected": false,
+      "expected_content": true,
+      "verification_method": "静态资产SHA256与已发布源码一致",
+      "bytes": 51932
+    },
+    {
+      "path": "/styles.css",
+      "status": 200,
+      "redirected": false,
+      "expected_content": true,
+      "verification_method": "静态资产SHA256与已发布源码一致",
+      "bytes": 23018
+    }
+  ]
+}

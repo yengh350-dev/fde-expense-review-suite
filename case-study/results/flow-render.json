@@ -1,0 +1,10 @@
+{
+  "renderer": "Sharp 0.35.5",
+  "dimensions": [
+    1640,
+    1840
+  ],
+  "svg_sha256": "49d2822ad6e28cdf0ae10c2b121d41ad8f58130056c54813674c38121db27f15",
+  "png_sha256": "18378eea23c0e7d897475083f7b05a394b88d4eb63ef0187eedf07473f2c75b3",
+  "visual_qa": "Rendered PNG inspected; Chinese text and flow routes legible; labels do not overlap."
+}

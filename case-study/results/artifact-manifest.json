@@ -1,0 +1,597 @@
+[
+  {
+    "path": ".gitignore",
+    "bytes": 55,
+    "sha256": "f9c13c9d8415159d3db6cb6cb84687ee08dc86dc4684b6e89e25b7e63c4b9118"
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 1069,
+    "sha256": "dc96953c83b3afd101e5dcfda66c3ae7270b6e51dca3dc1410e89e5e1db9db68"
+  },
+  {
+    "path": "NOTICE.md",
+    "bytes": 1312,
+    "sha256": "62bacace582fdc6c0644a4ff38cfcc7755811ee5f2e69d657a4b88b89c4b9ec3"
+  },
+  {
+    "path": "README.md",
+    "bytes": 6261,
+    "sha256": "21856aeabd710342dbef08c689be33b2b91cf3a038622288b3069761e66a2fe5"
+  },
+  {
+    "path": "data/synthetic-identity.json",
+    "bytes": 160,
+    "sha256": "a7b4e555bb917251cba2c4a4664ba08341e127d9de6c3749fb52b5a83175ca08"
+  },
+  {
+    "path": "data/synthetic-normal.json",
+    "bytes": 935,
+    "sha256": "a98e6a354c74884394216e2914a96b5a7cf0fbf1b4d522b0107859807d261e47"
+  },
+  {
+    "path": "docs/01-业务挖掘-平台评分报告.md",
+    "bytes": 22854,
+    "sha256": "15e1919ff24bad7a6d0a8ff003e9adc0ba4f0fe79d81abafbf6b2564419749fc"
+  },
+  {
+    "path": "docs/01-业务需求发现报告.md",
+    "bytes": 57959,
+    "sha256": "fd16bd52851d3d11ada92469569e255ee9eb8978fd61bc8e92c2b22db7e53ace"
+  },
+  {
+    "path": "docs/02-现场调研-平台评分报告.md",
+    "bytes": 25008,
+    "sha256": "16456502dbaad118295e53853a8ba39b12c4de14a00fd31fbb54e8717a9366ca"
+  },
+  {
+    "path": "docs/03-需求定义-平台评分报告.md",
+    "bytes": 24185,
+    "sha256": "354b49dc4aa167364f1e96cb2642218d18f7206e3136d1b455cea93d61de79b8"
+  },
+  {
+    "path": "docs/04-ROI-平台测算.md",
+    "bytes": 2818,
+    "sha256": "566e8194a1679c24c4e13f182d969749374ecf678a82b20d936a26a673118d76"
+  },
+  {
+    "path": "docs/04-方案设计-平台评分报告.md",
+    "bytes": 22375,
+    "sha256": "38e1f96432adef4ba0e16ae3113c1fab2d3cc8fe2b4c9a7c2b340e03413218ee"
+  },
+  {
+    "path": "docs/05-构建集成-平台评分报告.md",
+    "bytes": 25174,
+    "sha256": "7d0336db5846280f9ddb2afd2fa156a93c40ece273070bb3c011c8e77c0a1772"
+  },
+  {
+    "path": "docs/06-测试评估-平台评分报告.md",
+    "bytes": 23380,
+    "sha256": "f64fab5c5d875c526ac987ea71e2136ef11f55f76ae9a439e8a0fd05eafe6441"
+  },
+  {
+    "path": "docs/07-客户试点-平台评分报告.md",
+    "bytes": 21311,
+    "sha256": "f9661aa178e4465a183ed7f5eff6381764ca8cc6392309d458ea5ee23ff2d9f4"
+  },
+  {
+    "path": "docs/08-上线交接-平台评分报告.md",
+    "bytes": 20686,
+    "sha256": "a83bd55e1d885f315cb089d74c90f87ea7c4ff2ee622b8d8049c36b66719bf16"
+  },
+  {
+    "path": "docs/09-运营迭代-平台评分报告.md",
+    "bytes": 21818,
+    "sha256": "168261dd5334b2f03f8979626561f0eb4500e21091e5b1201201b12c90b8c772"
+  },
+  {
+    "path": "docs/30-60-90天运营计划.md",
+    "bytes": 2940,
+    "sha256": "310ff96f526dfc2eb2f841ddab441df2b3034f5fa7acbfc5331f6c2692b8730b"
+  },
+  {
+    "path": "docs/README.md",
+    "bytes": 1449,
+    "sha256": "349a1943048c23c36cfb33dd00150561b115cbfc334528bba5d786b9b7989426"
+  },
+  {
+    "path": "docs/diagrams/现状流程图.json",
+    "bytes": 13237,
+    "sha256": "317ecd35b646d5de0d0f165489904f94eb8d398cbdaacbd9f3b6f249758a888e"
+  },
+  {
+    "path": "docs/diagrams/现状流程图.mmd",
+    "bytes": 2098,
+    "sha256": "bb6c85f9a85ce72f92a00a38f7062b5769cc09a31d9ada72677997ac98aede57"
+  },
+  {
+    "path": "docs/diagrams/现状流程图.png",
+    "bytes": 366983,
+    "sha256": "18378eea23c0e7d897475083f7b05a394b88d4eb63ef0187eedf07473f2c75b3"
+  },
+  {
+    "path": "docs/diagrams/现状流程图.svg",
+    "bytes": 11705,
+    "sha256": "49d2822ad6e28cdf0ae10c2b121d41ad8f58130056c54813674c38121db27f15"
+  },
+  {
+    "path": "docs/diagrams/现状流程节点证据.csv",
+    "bytes": 2728,
+    "sha256": "16010d645a467f9e5d9a56b400f32fad4ef7d5e5f4091e06625d579a2126e751"
+  },
+  {
+    "path": "docs/diagrams/现状流程连线证据.csv",
+    "bytes": 1381,
+    "sha256": "8a7304262367488f32d268969bbf05ddd79e30edb0551fafb30dc20051416986"
+  },
+  {
+    "path": "docs/业务挖掘.md",
+    "bytes": 7264,
+    "sha256": "3ba342053ff651faba1677149a6799e592109c3467677bc15857b273071fdb55"
+  },
+  {
+    "path": "docs/九阶段完成记录.md",
+    "bytes": 1717,
+    "sha256": "b21f89eca17820fed490daf100ffb60a8766db71ea0607f2528154c58d3276eb"
+  },
+  {
+    "path": "docs/事实证据索引.json",
+    "bytes": 16057,
+    "sha256": "07d6ea5f8a34d67f118fa8b3747d26ce3973bb722cdf1dd24a2bec9ae350bdc4"
+  },
+  {
+    "path": "docs/交付清单与验收.md",
+    "bytes": 2425,
+    "sha256": "d84466f697fc8c04be4c69f3cee82b2648de93868e9c0b10a9c622b143908d72"
+  },
+  {
+    "path": "docs/原始资料/README.md",
+    "bytes": 1475,
+    "sha256": "a1b899874a0e8eb0bd69db9a21bea47957cbf4f8f84806324ded4ff25f855e15"
+  },
+  {
+    "path": "docs/原始资料/research-01-客户简报.html",
+    "bytes": 2404,
+    "sha256": "c120774b8d9ca294db8fb4379df658fa5242a51d28121c366c3e7bd7078e9fec"
+  },
+  {
+    "path": "docs/原始资料/research-01-客户简报.md",
+    "bytes": 2002,
+    "sha256": "a3235cab211902850eb2c42f81ec431875a2d9113f35bd3a3add1196ce56b931"
+  },
+  {
+    "path": "docs/原始资料/research-02-现状信息请求表.html",
+    "bytes": 3470,
+    "sha256": "e8d0e7f1405e057e7780c8451fb89ecca9519077730a91b5753ab4c651643faf"
+  },
+  {
+    "path": "docs/原始资料/research-02-现状信息请求表.md",
+    "bytes": 2913,
+    "sha256": "687b56668f3e8738ac0e36b64fdad584e219fc2f53fe52e248b3a5f198d77e9b"
+  },
+  {
+    "path": "docs/原始资料/research-03-业务发现访谈问题库.html",
+    "bytes": 6879,
+    "sha256": "fe0f94df36638fc144640bc36cb5ce83bd84c836fd5a7e5b78e5a7ad2621ce87"
+  },
+  {
+    "path": "docs/原始资料/research-03-业务发现访谈问题库.md",
+    "bytes": 6193,
+    "sha256": "0e495a4ec4954644cf0b52a1b667a42f3edb23d69be8020dde63700a07369571"
+  },
+  {
+    "path": "docs/原始资料/research-04-利益相关者资料与分工.html",
+    "bytes": 3825,
+    "sha256": "ef4b929b126da5cb69eced1c1b4ae72d3ba5acaceab844ffd824b0ae4ccf8273"
+  },
+  {
+    "path": "docs/原始资料/research-04-利益相关者资料与分工.md",
+    "bytes": 3241,
+    "sha256": "929095be43369e3f226ef658c39aff1bc497550cb7e20e2efe86bdd03a597355"
+  },
+  {
+    "path": "docs/原始资料/来源清单.json",
+    "bytes": 1701,
+    "sha256": "bbd4c9183b6a74efaa50a729c45a0c56a0faf54e7c3d7be751c697b0c4d3a677"
+  },
+  {
+    "path": "docs/平台保存异常.md",
+    "bytes": 2797,
+    "sha256": "696b726e50c091b64356f4f17dff8788669a0fa8a1ebb0b2287cae95bfcf72e4"
+  },
+  {
+    "path": "docs/架构与权限.md",
+    "bytes": 2175,
+    "sha256": "5e3c4a8f5469ab8a211ad134ae99f9f2213d1ad567bd74f62ecd027217a18f41"
+  },
+  {
+    "path": "docs/现场调研分析.md",
+    "bytes": 9232,
+    "sha256": "704d07f72f7271b54a75083eae55940e363d0fae35a438bd40f5d79e05eba664"
+  },
+  {
+    "path": "docs/现状流程.md",
+    "bytes": 359,
+    "sha256": "e9bb779d7337fcac5919bdf117687ada8275826ae9e783c1a1e7a1d36310e3f0"
+  },
+  {
+    "path": "docs/现状流程图.md",
+    "bytes": 8718,
+    "sha256": "eed5e013bb0914b7660c75a0ad743787c30bd4fb590a526446e744555da2d1b7"
+  },
+  {
+    "path": "docs/访谈记录.csv",
+    "bytes": 86271,
+    "sha256": "48320f8b5221d813dcea3a24da0122e31e0287b03683b18ec2d0c8e4a269d9d7"
+  },
+  {
+    "path": "docs/访谈记录.json",
+    "bytes": 113052,
+    "sha256": "29eae2b9659f2932d03e5da30fe6281102874d2614431dbbece472aa8024cc42"
+  },
+  {
+    "path": "docs/访谈记录.md",
+    "bytes": 67292,
+    "sha256": "91410ca493a9d2ab370c3d08ffb74b4e77896c4ba55846290562cbf197ee521b"
+  },
+  {
+    "path": "docs/证据缺口清单.md",
+    "bytes": 1199,
+    "sha256": "5151fc0c2d4dd7b429d3a107749a51206bcb020f954a92ef6a44259115c55066"
+  },
+  {
+    "path": "docs/运行手册与交接清单.md",
+    "bytes": 4257,
+    "sha256": "4e572040b4149456724ea4951170a67a7177b7ee9adbd46d03a51909d025912c"
+  },
+  {
+    "path": "docs/需求追溯矩阵.csv",
+    "bytes": 1665,
+    "sha256": "7d61cc759039221dbd4cacc905f6e0cf8e7bb68cdc2a5a854e505fe536b2893a"
+  },
+  {
+    "path": "evidence/FDE九阶段流程课件.html",
+    "bytes": 98838,
+    "sha256": "8470c0558d313ef3d05526b2935395308a7e759c10c9d2bde18a71d0f2723651"
+  },
+  {
+    "path": "evidence/interviews.json",
+    "bytes": 94415,
+    "sha256": "43b423fcdf1ed4fc6bab40de64511b5449a55e8a272b934b039908b7a35ede55"
+  },
+  {
+    "path": "evidence/platform-online-model.png",
+    "bytes": 493238,
+    "sha256": "d90f2556922e3e935ed665e719fa1092b0c885c1d4478e29c9208a02885e3522"
+  },
+  {
+    "path": "evidence/training-after-refresh.png",
+    "bytes": 519604,
+    "sha256": "ba6596e651e5d547935692dd7c0e5940ebd512c90c8987859043609f8056d068"
+  },
+  {
+    "path": "evidence/training-complete-before-refresh.png",
+    "bytes": 380070,
+    "sha256": "1f021bd4c8ece91f13fa0a9f8cf0a26b73c70693c844f1e0432171b736ab9071"
+  },
+  {
+    "path": "evidence/四份资料-文本摘录.txt",
+    "bytes": 13031,
+    "sha256": "327aaba83f54106881ada937727d614eb77b239d5b8355b7c744f54c8dfb6330"
+  },
+  {
+    "path": "evidence/四来源台账.csv",
+    "bytes": 2302,
+    "sha256": "52d71cf82ecff153223b61137b330c313dd06746ff24b44deac73ec7557c05a1"
+  },
+  {
+    "path": "evidence/平台全流程导出-刷新后.md",
+    "bytes": 57182,
+    "sha256": "a43457bb3df22d209312dc8cad5a6a006c0c26eab244475fd30e1421c0524ee3"
+  },
+  {
+    "path": "evidence/平台刷新后任务状态.txt",
+    "bytes": 28135,
+    "sha256": "8b35aea5c935e15428c2480f464fc4c1f9206e865f04aa5e5e1aba5f4352e062"
+  },
+  {
+    "path": "evidence/平台完整访谈报告.json",
+    "bytes": 133816,
+    "sha256": "dc5926c806867d40d021c4bb73269e68d89b99320ab0a0e1113f802496b638be"
+  },
+  {
+    "path": "evidence/平台模型运行.md",
+    "bytes": 1912,
+    "sha256": "0e90dc8d615323d791f611f1f03b4e3dd1c91d8351db9d61433a7175804e9f3e"
+  },
+  {
+    "path": "evidence/平台评分完成-刷新前任务状态.txt",
+    "bytes": 23315,
+    "sha256": "d5fcc18c70bcb13112de9b6f3a30f2f53556e67ebaf6d859b7ca468ed25d4bcc"
+  },
+  {
+    "path": "evidence/来源说明.md",
+    "bytes": 830,
+    "sha256": "3b75d487420d1e854277e8cfc2bbc00768b3d247b8d7d432aea293cd2f718238"
+  },
+  {
+    "path": "evidence/澄岳研究院-差旅报销的漫长旅程-四份可核对资料.html",
+    "bytes": 14991,
+    "sha256": "fcf28638051a2fd4a9a9d9c3f3adf233a49fd4af65d94c3cd16fb421041710ef"
+  },
+  {
+    "path": "evidence/确认访谈与会议纪要.md",
+    "bytes": 4230,
+    "sha256": "0278774994b0f7c5d1ed3bfabf715007aed85310615a9daef51c9ce9c9720bcb"
+  },
+  {
+    "path": "evidence/行业依据.md",
+    "bytes": 1268,
+    "sha256": "eea08601fe0b450cb6bcbbb4e3daa48fecb9aa53530d9b3668f0595785ad75cc"
+  },
+  {
+    "path": "evidence/访谈逐字记录.md",
+    "bytes": 52176,
+    "sha256": "d83711eca3212ba128911560ee54807599dbe8d19c182574d4c9e7dc3012f5f4"
+  },
+  {
+    "path": "incident_drill.py",
+    "bytes": 2987,
+    "sha256": "d2002acf87478bf1f7f9b3ea27c7334779481465b23abe6dceed939ec8813719"
+  },
+  {
+    "path": "platform-demo/README.md",
+    "bytes": 1430,
+    "sha256": "c4228a910a93fccc3460f33a6b3b38fdb407708fbe7e9092030bde1e10ab2b9b"
+  },
+  {
+    "path": "platform-demo/app.js",
+    "bytes": 13058,
+    "sha256": "dd2f3673b5137baeb8c90d14ca9f7208d2af2d7c01ab9b819a6d6529f6b79649"
+  },
+  {
+    "path": "platform-demo/delivery/01-opportunity.md",
+    "bytes": 754,
+    "sha256": "5ee04048d187d99cb2feb32890695c111b2cb642a36b2e64f14f83926e33271a"
+  },
+  {
+    "path": "platform-demo/delivery/02-discovery.md",
+    "bytes": 1256,
+    "sha256": "542420194dc997847c23041a098335a23758f8c86265200a178445a92a410ffc"
+  },
+  {
+    "path": "platform-demo/delivery/03-requirements.md",
+    "bytes": 824,
+    "sha256": "bf1ef69a8308406de89ee28f6a7e90206b7920ed1f5cb606d56bbea661623494"
+  },
+  {
+    "path": "platform-demo/delivery/04-solution.md",
+    "bytes": 855,
+    "sha256": "d41ec792a106d181abeb25af320823c601d452d558a7f76a72b764a8284a86b3"
+  },
+  {
+    "path": "platform-demo/delivery/05-build.md",
+    "bytes": 908,
+    "sha256": "fd9f53d0d3ada5c72e2a0e3a0ec6b38587313bba942cb6ef088fd3c998c1e407"
+  },
+  {
+    "path": "platform-demo/delivery/06-evaluation.md",
+    "bytes": 706,
+    "sha256": "3838cede9d6777931bf4d1f6c7809f88fdafa9d2a68d9afaca6d92064ab7a7b7"
+  },
+  {
+    "path": "platform-demo/delivery/07-pilot.md",
+    "bytes": 728,
+    "sha256": "7029da45212d896baeb753960f4f24b46d8c9faac8b53db98501c45260dafaf9"
+  },
+  {
+    "path": "platform-demo/delivery/08-handoff.md",
+    "bytes": 776,
+    "sha256": "70b71100be66d57f4a16f8453b1642da9916dac6598f5cd9b02f3ce29b9e3677"
+  },
+  {
+    "path": "platform-demo/delivery/09-operation.md",
+    "bytes": 715,
+    "sha256": "ed97c8347c17e3783fbe6d7db003be3cea961e9c61689665a8c1a12c3a54a91c"
+  },
+  {
+    "path": "platform-demo/delivery/FDE-walkthrough.md",
+    "bytes": 9100,
+    "sha256": "3d15d0739f02e2d065d5b6a22202c168eaff560c2c1436c83d70976e164e3f5b"
+  },
+  {
+    "path": "platform-demo/delivery/evaluation.json",
+    "bytes": 12750,
+    "sha256": "f70e9b86c989567e38d4f46a4c17494f3838cf11bc6c5bc5aab807c2e4a82563"
+  },
+  {
+    "path": "platform-demo/delivery/flow-records.md",
+    "bytes": 14165,
+    "sha256": "b6dbe78a9456ac947a56c7509631bef856aaef01ed4ab6294d5eb128dc40c0de"
+  },
+  {
+    "path": "platform-demo/delivery/project-stage-artifacts.json",
+    "bytes": 153514,
+    "sha256": "0cbb42e4d21361ae426c4814ffb456c30ccd7b79eb740a6ee386b010e1145591"
+  },
+  {
+    "path": "platform-demo/delivery/project-stage-artifacts.md",
+    "bytes": 17005,
+    "sha256": "ca05583e08821d3afec6451735090889f3b0a8bce58df263e6f9c44e5011ab9f"
+  },
+  {
+    "path": "platform-demo/delivery/roi-example.md",
+    "bytes": 1912,
+    "sha256": "bc3b897ba2aebe4947e65d3823ce6b8ddfe05946234ebad0b0e110b0919416b6"
+  },
+  {
+    "path": "platform-demo/demo.test.mjs",
+    "bytes": 698,
+    "sha256": "cd10b12c23cf964f4b938780e2a96a65f403b8892c80413376044c306297bb29"
+  },
+  {
+    "path": "platform-demo/index.html",
+    "bytes": 389,
+    "sha256": "73c9f817a9141ce9f30d4534780f865c2c5179cd639b5992eb782c058bf7bfd6"
+  },
+  {
+    "path": "platform-demo/package.json",
+    "bytes": 231,
+    "sha256": "faed938f5113226ae7391bd7bbf0f9562bd2bfd294334beb4af61802b68624ad"
+  },
+  {
+    "path": "platform-demo/project.json",
+    "bytes": 624,
+    "sha256": "d77f93285c603238fd5881ee4a9f16330212a07f96d5bc9a3974e1933d62345d"
+  },
+  {
+    "path": "platform-demo/runtime.js",
+    "bytes": 18499,
+    "sha256": "5ff34bea90b9785d3b30c903d71aa94d18a629d7b4d2e4adb507c3c0feff44d5"
+  },
+  {
+    "path": "platform-demo/server.mjs",
+    "bytes": 1010,
+    "sha256": "fab55abea41133336265ba0004ecd48cde25ef8e746366670ca7a305d5272e57"
+  },
+  {
+    "path": "platform-demo/style.css",
+    "bytes": 9773,
+    "sha256": "403e2dd805829838302e6346a66569fde2ecf510a0aa33af657c1dcff7a3998b"
+  },
+  {
+    "path": "results/audit-index.json",
+    "bytes": 1606,
+    "sha256": "a0dc3a80c8ae5751a392c53fa12ebec5a09a9da586f152ba4cc37a6658b890c7"
+  },
+  {
+    "path": "results/environment.json",
+    "bytes": 52,
+    "sha256": "610861b91e149f54fc04866b2aead7f486f642db2ffbb3b509e63e1f22017d3d"
+  },
+  {
+    "path": "results/exception-audit-examples.json",
+    "bytes": 7494,
+    "sha256": "e77088c996f5b7f622fa9a161dbcf64224658aea7716215b0fd7e3faa03bf502"
+  },
+  {
+    "path": "results/flow-render.json",
+    "bytes": 346,
+    "sha256": "8c58377ae3bd38587d0065cb53a04cfc166f42c7e6094e98b6ee384b8d831973"
+  },
+  {
+    "path": "results/incident-drill.json",
+    "bytes": 4420,
+    "sha256": "b216d2ddcdc33ca58ed86487fcc83f4efaf1bb6e79e115862203be5ef8104225"
+  },
+  {
+    "path": "results/platform-source-test.log",
+    "bytes": 339,
+    "sha256": "597ee07ed3b38f550bdac5104876de24a205a8e4e9c84aacfbfb6e0b5c430737"
+  },
+  {
+    "path": "results/research-document-validation.json",
+    "bytes": 1185,
+    "sha256": "f831521413d79605182a0c7c6fbc3cbb8f308c5f073db1cb2d4c3447390e90db"
+  },
+  {
+    "path": "results/roi-scenarios.json",
+    "bytes": 1207,
+    "sha256": "d8a1fa4f4b45fc898d3cf7cd399a3cfa6e39ad4e0e13079abc4d47870b990ef1"
+  },
+  {
+    "path": "results/test-run-1.log",
+    "bytes": 1427,
+    "sha256": "ee021ca69f7ff1df877f22a29e7c64dd54d9a05b305d6a2ed1569248571a8843"
+  },
+  {
+    "path": "results/test-run-2.log",
+    "bytes": 1427,
+    "sha256": "9319da5b5dd46394f81a7699f6ca947e47fd8a865ba0f02f3f19dedd8aad56e3"
+  },
+  {
+    "path": "results/test-run-3.log",
+    "bytes": 1427,
+    "sha256": "9319da5b5dd46394f81a7699f6ca947e47fd8a865ba0f02f3f19dedd8aad56e3"
+  },
+  {
+    "path": "results/training-completion.json",
+    "bytes": 4578,
+    "sha256": "168375c0ffe1b56fc9e1495e8bff970af1967af45b988f893fb8bdaeda274587"
+  },
+  {
+    "path": "results/verification.json",
+    "bytes": 4186,
+    "sha256": "b152eb34e07adbeb95cb9c4afd4adc049b632edfe7631df5d4313a13137b9383"
+  },
+  {
+    "path": "scripts/build_research_docs.py",
+    "bytes": 31681,
+    "sha256": "1345d5456cb4080712bc538dbac4f730f12a781ecbc17b56f85541b53e2cb508"
+  },
+  {
+    "path": "scripts/validate_research_docs.py",
+    "bytes": 8907,
+    "sha256": "167a12253333a89e2938f67703ff80c5bdc6478b6c6b420d16d83cda9cf0cbab"
+  },
+  {
+    "path": "src/expense_review.py",
+    "bytes": 10332,
+    "sha256": "09a2b67904cd03706abd40085899ab05c0c3270f6236ce6ec2d337fb785397b0"
+  },
+  {
+    "path": "stages/01-业务挖掘.md",
+    "bytes": 4426,
+    "sha256": "c3322d6bdba4a59b75734d30a0249e2f649fd848609e581b02b754da6a607efd"
+  },
+  {
+    "path": "stages/02-现场调研.md",
+    "bytes": 4430,
+    "sha256": "1a7ff25cf2e572ea3d2ac2404ec9cec99b45c5601da9a2b9e556a4dbb1b832e5"
+  },
+  {
+    "path": "stages/03-需求定义.md",
+    "bytes": 4664,
+    "sha256": "3a527e82270dea18f4413016bb928b3cfc36808a6643d36e621b8261af9f9c83"
+  },
+  {
+    "path": "stages/04-方案设计.md",
+    "bytes": 4373,
+    "sha256": "f53eca31a0e2eb54d0b68bb1a432f0a07ba08d5d6883c020280d935352a69ff2"
+  },
+  {
+    "path": "stages/05-构建集成.md",
+    "bytes": 3221,
+    "sha256": "1da12e09dc9b84c375c4a1ac111b475a8b99d2eddfd8543ede837f089647d735"
+  },
+  {
+    "path": "stages/06-测试评估.md",
+    "bytes": 3429,
+    "sha256": "d5cfe52e39e4bd9900877909b24fbd26ee37e5319c1a8396386b31eb503df3cb"
+  },
+  {
+    "path": "stages/07-客户试点.md",
+    "bytes": 3199,
+    "sha256": "9758a46fc47ea24ab14753bb7a8792feb0c7af34f253e235c7676298c3bdd153"
+  },
+  {
+    "path": "stages/08-上线交接.md",
+    "bytes": 3161,
+    "sha256": "18aaf716de9bb044eb5fd2848640c32e8a1acc09add8372a0567f8f25a223327"
+  },
+  {
+    "path": "stages/09-运营迭代.md",
+    "bytes": 3135,
+    "sha256": "db9e32cfd9788ae8d44e7cf4eeff9f2acb740e1905ade769b45a3fdc297557d8"
+  },
+  {
+    "path": "tests/test_review.py",
+    "bytes": 6313,
+    "sha256": "ad696527c797155e3cfc150ca3ece494d2c00ab854e666c4795cffafd2a6056e"
+  },
+  {
+    "path": "verify.py",
+    "bytes": 4889,
+    "sha256": "d04635e4aec854234fd16b70453f4861969dba5980dd7a5626546409f81b698c"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "status": "illustrative_assumptions_not_observed_savings",
+  "currency": "CNY",
+  "implementation_quote": 60000,
+  "monthly_cost": 1500,
+  "year_one_cost": 78000,
+  "assumptions": {
+    "return_rate_before": 0.38,
+    "return_rate_target": 0.15,
+    "minutes_per_avoided_return": 22,
+    "adoption": 0.8,
+    "hourly_cost": 100,
+    "cash_realization": 0.5
+  },
+  "scenarios": [
+    {
+      "monthly_volume_assumption": 200,
+      "gross_monthly": 674.67,
+      "net_monthly": -825.33,
+      "first_year_net": -69904.0,
+      "first_year_roi_percent": -89.62,
+      "simple_payback_months": null
+    },
+    {
+      "monthly_volume_assumption": 1000,
+      "gross_monthly": 3373.33,
+      "net_monthly": 1873.33,
+      "first_year_net": -37520.0,
+      "first_year_roi_percent": -48.1,
+      "simple_payback_months": 32.03
+    },
+    {
+      "monthly_volume_assumption": 2500,
+      "gross_monthly": 8433.33,
+      "net_monthly": 6933.33,
+      "first_year_net": 23200.0,
+      "first_year_roi_percent": 29.74,
+      "simple_payback_months": 8.65
+    }
+  ],
+  "sensitivity": "cash realization 0 implies no cash benefit at any volume; do not equate released time with cash",
+  "approval": "not_approved"
+}

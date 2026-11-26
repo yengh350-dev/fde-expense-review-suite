@@ -1,0 +1,148 @@
+:root { --accent: #287968; --accent-dark: #1c5c4f; --ink: #233b38; --muted: #586d67; --line: #dce6df; --bg: #f4f7f5; --wash: #eaf3ee; --warning: #82591e; --danger: #a43b36; --radius: 10px; font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color: var(--ink); background: var(--bg); } /* 继承原平台青绿与纸面工作台的视觉身份。 */
+* { box-sizing: border-box; } /* 所有元素统一计算边框与内边距。 */
+body { margin: 0; font-size: 1rem; line-height: 1.65; } /* 正文使用可读的 16px 基准字号。 */
+button, input, select, textarea { font: inherit; color: inherit; } /* 表单控件保持统一字形。 */
+button { cursor: pointer; } /* 明确可点击控件。 */
+button, input, select, textarea, a { -webkit-tap-highlight-color: transparent; } /* 移动端采用自有焦点状态。 */
+button:disabled { opacity: .55; cursor: not-allowed; } /* 区分无权限与请求中的禁用状态。 */
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #4a9b84; outline-offset: 3px; } /* 键盘焦点具有足够对比。 */
+::selection { color: #fff; background: var(--accent); } /* 文本选区沿用项目配色。 */
+input, textarea { caret-color: var(--accent); } /* 输入光标使用高对比主题色。 */
+input::placeholder, textarea::placeholder { color: #667a73; opacity: 1; } /* 提示文字保持可读对比。 */
+a { color: var(--accent-dark); text-underline-offset: .2em; } /* 链接与正文具有可识别差异。 */
+h1, h2, h3, p { margin-top: 0; } /* 标题与正文统一垂直节奏。 */
+h1 { font-size: 1.75rem; line-height: 1.4; letter-spacing: -.015em; margin-bottom: 8px; text-wrap: balance; } /* 工作页标题不过度占用屏幕。 */
+h2 { font-size: 1.125rem; line-height: 1.5; margin-bottom: 12px; } /* 面板标题形成清楚层级。 */
+h3 { font-size: 1rem; margin-bottom: 10px; } /* 业务分组采用正文一级字号。 */
+p { margin-bottom: 16px; } /* 正文段落保留呼吸空间。 */
+small, .small { font-size: .875rem; } /* 常用元数据不小于 14px。 */
+.muted { color: var(--muted); } /* 次级文字保持足够深度。 */
+.mono { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: .875rem; overflow-wrap: anywhere; } /* 仅标识符和时间使用等宽字体。 */
+.skip-link { position: fixed; z-index: 100; top: -70px; left: 20px; padding: 12px 20px; background: #fff; border: 2px solid var(--accent); } /* 跳过导航链接默认收起。 */
+.skip-link:focus { top: 12px; } /* 获得键盘焦点时显示跳转入口。 */
+.button { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 17px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: #fff; font-weight: 600; text-decoration: none; transition: background-color 160ms, border-color 160ms; } /* 所有按钮采用统一词汇与点击范围。 */
+.button:hover:not(:disabled) { border-color: #83aa98; background: #f0f6f2; } /* 悬停反馈仅改变材质与边框。 */
+.button.primary { background: var(--accent); color: #fff; border-color: var(--accent); } /* 主要动作使用单一强调色。 */
+.button.primary:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); } /* 主要动作悬停加深。 */
+.button.quiet { background: transparent; border-color: transparent; padding-inline: 10px; } /* 次级动作减少边框噪声。 */
+.button.danger { color: var(--danger); border-color: #d9b2ac; } /* 退回意见使用语义色。 */
+.icon { display: inline-block; width: 20px; height: 20px; flex: 0 0 20px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; } /* 手工线性图标采用统一笔画。 */
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); } /* 品牌组合保持简洁可识别。 */
+.brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; background: var(--accent); color: #fff; } /* 沿用原平台方形青绿标记。 */
+.brand-mark .icon { width: 24px; height: 24px; } /* 品牌图标以同一绘图语言呈现。 */
+.brand strong { display: block; font-size: 1rem; line-height: 1.45; } /* 品牌主文案采用中文。 */
+.brand span { display: block; font-size: .875rem; color: var(--muted); } /* 品牌副文案说明工作范围。 */
+.entry { max-width: 1160px; margin: 0 auto; padding: 32px 28px; min-height: 100vh; display: flex; flex-direction: column; } /* 登录入口使用宽松的阅读布局。 */
+.entry-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px; align-items: start; margin: auto 0; padding: 68px 0; } /* 左侧介绍与右侧入口形成清楚任务分区。 */
+.entry-copy h1 { font-size: 2.25rem; max-width: 13em; margin: 0 0 18px; } /* 入口标题直接说明产品任务。 */
+.entry-copy > p { max-width: 36em; font-size: 1.0625rem; color: var(--muted); } /* 保持介绍段落适合阅读。 */
+.entry-proof { margin-top: 34px; border-top: 1px solid var(--line); padding-top: 22px; } /* 用业务事实组织介绍而非装饰卡片。 */
+.entry-proof p { display: flex; gap: 12px; margin: 0 0 15px; } /* 入口约束列表保持明确对齐。 */
+.entry-proof .icon { color: var(--accent); margin-top: 3px; } /* 图标辅助扫描业务能力。 */
+.entry-foot { border-top: 1px solid var(--line); padding-top: 19px; color: var(--muted); font-size: .875rem; } /* 页脚持续说明合成与只读边界。 */
+.entry-panel { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 28px; } /* 入口面板集中登录和演示操作。 */
+.entry-panel > .button { width: 100%; margin: 4px 0 10px; } /* 明确的演示入口优先展示。 */
+.divider { display: flex; align-items: center; gap: 13px; color: var(--muted); margin: 24px 0; font-size: .875rem; } /* 分隔真实登录与浏览器演示。 */
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); } /* 分隔线不承担信息语义。 */
+.field { display: grid; gap: 6px; font-size: .875rem; font-weight: 600; margin-bottom: 16px; } /* 表单标签始终可见。 */
+.field input, .field textarea, .field select, .search input, .role-select { width: 100%; border: 1px solid #b9cec2; border-radius: 6px; padding: 10px 12px; background: #fff; font-size: 1rem; font-weight: 400; min-height: 44px; } /* 输入控件有足够点击面积和边界对比。 */
+.field textarea { min-height: 96px; resize: vertical; } /* 意见区域允许用户调整高度。 */
+.field-note { font-size: .875rem; color: var(--muted); font-weight: 400; margin: 2px 0 0; } /* 补充说明与输入关联。 */
+.form-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; } /* 动作布局支持小屏换行。 */
+.form-error { color: var(--danger); font-size: .875rem; min-height: 1.5em; margin: 12px 0 0; } /* 原地错误信息不会触发静默模拟。 */
+.shell { display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 100vh; } /* 工作台继承固定侧栏与弹性主区。 */
+.sidebar { background: #fff; border-right: 1px solid var(--line); padding: 26px 18px; display: flex; flex-direction: column; gap: 28px; } /* 导航在桌面保持稳定位置。 */
+.sidebar .brand { align-items: flex-start; } /* 品牌长文案在侧栏自然换行。 */
+.sidebar .brand strong { font-size: .9375rem; } /* 保持侧栏品牌紧凑可读。 */
+.sidebar nav { display: grid; gap: 7px; } /* 相关导航形成一致分组。 */
+.nav-button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 47px; border: 0; border-radius: 6px; padding: 11px 12px; background: transparent; color: var(--muted); text-align: left; font-size: .9375rem; } /* 导航采用熟悉的任务工作台样式。 */
+.nav-button:hover { background: #f5f8f6; color: var(--ink); } /* 非当前导航悬停有明确反馈。 */
+.nav-button[aria-current="page"] { background: var(--wash); color: var(--accent-dark); font-weight: 600; } /* 当前页面通过语义属性与色彩共同标记。 */
+.sidebar-note { margin-top: auto; border-top: 1px solid var(--line); padding: 20px 8px 0; font-size: .875rem; color: var(--muted); } /* 重要边界固定在导航底部。 */
+.sidebar-note strong { display: block; color: var(--ink); margin-bottom: 8px; } /* 将只读边界作为工作台事实而非装饰。 */
+.main-wrap { min-width: 0; padding: 0 32px 24px; } /* 主内容避免网格项目溢出。 */
+.topbar { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .875rem; } /* 项目上下文与会话动作保持在顶栏。 */
+.account { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } /* 会话信息在窄屏允许换行。 */
+.role-select { width: auto; max-width: 220px; min-height: 39px; font-size: .875rem; padding: 6px 12px; } /* 演示身份切换具有清楚标签。 */
+.mode-banner { display: flex; align-items: center; gap: 10px; background: #edf4ef; border: 1px solid #c6dcd0; padding: 11px 15px; border-radius: 6px; margin-top: 22px; font-size: .875rem; color: #365e50; } /* 演示状态持续可见，避免误认完整后端上线。 */
+.mode-banner.live { background: #f7f9f7; } /* 真实本地 API 状态仍保留合成数据标记。 */
+.page-heading { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; padding: 25px 0 24px; } /* 页面标题与当前范围并列展示。 */
+.page-heading p { color: var(--muted); margin-bottom: 0; } /* 标题说明直接服务当前任务。 */
+.scope-label { border: 1px solid var(--line); background: #fff; padding: 5px 10px; border-radius: 5px; font-size: .875rem; white-space: nowrap; margin-top: 8px; } /* 项目范围以轻量标签展示。 */
+.workspace { display: grid; grid-template-columns: 300px minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--radius); background: #fff; overflow: clip; min-height: 670px; } /* 单据列表与核验内容构成一个连贯工作区。 */
+.case-list { border-right: 1px solid var(--line); background: #fbfcfb; } /* 列表与详情使用材质层次而非嵌套卡片。 */
+.list-heading { padding: 21px 20px 17px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; } /* 列表标题和数量保持对齐。 */
+.list-heading h2 { font-size: 1rem; margin: 0; } /* 列表标题不抢占详情层级。 */
+.case-button { display: block; width: 100%; text-align: left; padding: 17px 20px; border: 0; border-bottom: 1px solid #e6ece7; background: transparent; position: relative; } /* 每个单据行是独立可聚焦按钮。 */
+.case-button:hover { background: #f0f6f2; } /* 鼠标悬停提供列表反馈。 */
+.case-button[aria-pressed="true"] { background: #eaf3ee; color: var(--accent-dark); } /* 当前选项由颜色与细线明确标记。 */
+.case-title { display: block; font-weight: 600; font-size: .9375rem; margin: 0 0 5px; } /* 单据用途作为列表主信息。 */
+.case-meta { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: .875rem; } /* 金额和员工编码支持快速扫描。 */
+.case-hint { display: inline-block; margin-top: 9px; font-size: .8125rem; color: #526b5e; } /* 合成情境属于次要辅助信息。 */
+.detail { padding: 26px 28px 30px; min-width: 0; } /* 详情保持足够留白与可读行宽。 */
+.detail-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; } /* 单据标题和动作并排。 */
+.detail-top h2 { font-size: 1.25rem; margin: 0 0 4px; } /* 单据标题形成第二层视觉重点。 */
+.meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; margin: 0 0 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line); } /* 单据元数据用定义列表展示。 */
+.meta-grid dt { color: var(--muted); font-size: .875rem; margin-bottom: 5px; } /* 元数据标题保持可读层级。 */
+.meta-grid dd { margin: 0; font-size: .9375rem; overflow-wrap: anywhere; } /* 长标识符在小屏自然换行。 */
+.amount { font-variant-numeric: tabular-nums; } /* 金额使用等宽数字以便比较。 */
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 23px 0 13px; } /* 结果、来源和轨迹采用一致标题结构。 */
+.section-head h3 { margin: 0; } /* 避免标题产生重复间距。 */
+.pill { display: inline-flex; align-items: center; border-radius: 5px; background: #eef3ef; color: #3e6554; padding: 4px 9px; font-size: .8125rem; font-weight: 500; } /* 状态标签同时包含明确文字。 */
+.pill.warning { color: var(--warning); background: #f8f0e1; } /* 需要人工处理的结果使用温和警示色。 */
+.pill.danger { color: var(--danger); background: #faece9; } /* 阻断错误使用高对比语义色。 */
+.result-summary { font-size: 1rem; margin: 10px 0 15px; max-width: 67ch; } /* 核验解释保持可读长度。 */
+.empty-state { padding: 35px 24px; color: var(--muted); text-align: center; } /* 空态提供明确操作而非空白屏幕。 */
+.empty-state h3 { color: var(--ink); margin-bottom: 8px; } /* 空态标题说明当前真实状态。 */
+.empty-state p { margin: 0 auto 14px; max-width: 45ch; font-size: .9375rem; } /* 空态说明如何继续。 */
+.empty-state.compact { padding: 28px 12px; border: 1px dashed #c7d8ce; border-radius: 6px; text-align: left; } /* 未运行预检查使用低强调占位状态。 */
+.empty-state.compact p { margin: 0; max-width: none; } /* 占位说明无需额外居中。 */
+.findings { margin: 15px 0 0; padding: 14px 20px 14px 36px; background: #faf6ed; border: 1px solid #eadcbd; border-radius: 6px; color: #725425; font-size: .9375rem; } /* 缺项列表以真实内容而非大警告图标呈现。 */
+.findings li + li { margin-top: 5px; } /* 多项缺失之间留出阅读间隙。 */
+.steps { list-style: none; margin: 0; padding: 0; } /* 执行轨迹使用语义有序内容而非伪进度。 */
+.step { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: start; padding: 12px 0; border-bottom: 1px solid #edf1ee; } /* 每步同时呈现名称、事实与状态。 */
+.step-index { width: 24px; height: 24px; display: grid; place-items: center; background: #edf4ef; color: var(--accent-dark); border-radius: 50%; font-size: .8125rem; margin-top: 2px; } /* 顺序编号表示真实执行顺序。 */
+.step strong { font-size: .875rem; font-weight: 600; } /* 步骤标题不抢主结果重点。 */
+.step p { margin: 2px 0 0; font-size: .875rem; color: var(--muted); overflow-wrap: anywhere; } /* 步骤详情保留解释与失败行为。 */
+.step-state { font-size: .8125rem; color: var(--accent-dark); padding-top: 2px; white-space: nowrap; } /* 每步状态有可读文本。 */
+.step-state.blocked, .step-state.failed { color: var(--danger); } /* 阻断步骤与通过步骤使用不同语义色。 */
+.step-state.pending, .step-state.skipped { color: var(--muted); } /* 未执行步骤明确显示跳过或等待。 */
+.evidence-list { list-style: none; padding: 0; margin: 0; } /* 来源列表保留清楚的数据结构。 */
+.evidence-list li { padding: 11px 0; border-bottom: 1px solid #edf1ee; font-size: .875rem; overflow-wrap: anywhere; } /* 长来源标识在各种屏幕安全换行。 */
+.evidence-list strong { display: block; font-weight: 500; } /* 来源 ID 与版本分行便于核对。 */
+.evidence-list span { color: var(--muted); } /* 来源字段标签作为次级信息。 */
+.safety-line { color: var(--muted); font-size: .875rem; margin: 17px 0 0; } /* 每次结果均说明不会发生业务写入。 */
+.confirmation { margin-top: 24px; padding-top: 23px; border-top: 1px solid var(--line); } /* 人工意见是独立业务阶段，不嵌套卡片。 */
+.confirmation > p { font-size: .875rem; color: var(--muted); } /* 解释确认不代表财务审批。 */
+.confirmed { padding: 15px 17px; border: 1px solid #c8ddd0; border-radius: 6px; background: #f1f7f3; } /* 已记录意见提供明确持久反馈。 */
+.confirmed p { margin-bottom: 4px; } /* 确认记录内容紧凑排列。 */
+.panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; margin-bottom: 20px; } /* 非单据页面使用单层内容面板。 */
+.search { display: flex; align-items: end; gap: 12px; padding-bottom: 23px; border-bottom: 1px solid var(--line); margin-bottom: 8px; } /* 搜索操作与检索结果明确分开。 */
+.search .field { margin: 0; flex: 1; } /* 搜索输入合理占用可用宽度。 */
+.knowledge-row { padding: 23px 0; border-bottom: 1px solid var(--line); } /* 条款采用阅读型行布局。 */
+.knowledge-row:last-child { border-bottom: 0; padding-bottom: 0; } /* 删除末尾多余边线。 */
+.knowledge-row h3 { font-size: 1.0625rem; margin-bottom: 7px; } /* 条款名称作为检索重点。 */
+.knowledge-row p { max-width: 72ch; margin-bottom: 10px; font-size: .9375rem; } /* 引文不让文本行无限延伸。 */
+.knowledge-row small { display: block; color: var(--muted); overflow-wrap: anywhere; } /* 来源版本与生效日期保持完整。 */
+.graph-layout { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(0, 1.8fr); gap: 30px; } /* 关系索引使用节点目录和连线清单。 */
+.graph-nodes { list-style: none; margin: 0; padding: 0; } /* 节点采用语义列表而不是不可读小图。 */
+.graph-nodes li { border-bottom: 1px solid var(--line); padding: 12px 0; font-size: .9375rem; } /* 每个节点保持完整文字。 */
+.graph-nodes small { display: block; color: var(--muted); } /* 节点类别用于解释索引关系。 */
+.table-wrap { width: 100%; overflow-x: auto; } /* 小屏表格允许横向滚动。 */
+table { width: 100%; border-collapse: collapse; font-size: .875rem; } /* 审计与关系表采用原生表格语义。 */
+th, td { padding: 13px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; } /* 数据单元格保持对齐与换行。 */
+th { background: #f4f7f5; font-weight: 600; color: var(--muted); white-space: nowrap; } /* 表头与数据明显区分。 */
+.audit-table { min-width: 650px; } /* 保证审计列在移动端仍可读。 */
+.boundary-list { margin: 0; padding-left: 22px; max-width: 75ch; } /* 系统边界以明确的业务清单表达。 */
+.boundary-list li { padding: 7px 0; font-size: .9375rem; } /* 边界条目适合逐项复核。 */
+.source-note { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 20px; color: var(--muted); font-size: .875rem; max-width: 75ch; } /* 来源说明保留原项目归因与生产边界。 */
+.footer { padding: 23px 0 0; font-size: .8125rem; color: var(--muted); } /* 页脚作为次要信息而不挤占工作区。 */
+.notice { position: fixed; z-index: 50; right: 26px; bottom: 26px; max-width: min(540px, calc(100vw - 36px)); padding: 14px 20px; background: #244e40; color: #fff; border-radius: 7px; box-shadow: 0 8px 26px #16382926; font-size: .9375rem; } /* 状态消息不遮挡主任务。 */
+.notice.error { background: #823c35; } /* 错误反馈清楚区别于成功。 */
+.noscript { max-width: 720px; padding: 60px 25px; margin: auto; } /* 无脚本状态仍可读。 */
+[hidden] { display: none !important; } /* hidden 属性在所有组件上保持一致。 */
+@media (max-width: 1240px) { .shell { grid-template-columns: 198px minmax(0, 1fr); } .main-wrap { padding-inline: 22px; } .sidebar { padding-inline: 14px; } .workspace { grid-template-columns: 255px minmax(0, 1fr); } .detail { padding: 23px 22px; } .detail-top { flex-wrap: wrap; } .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* 中等桌面屏收紧导航并保持详情可用。 */
+@media (max-width: 1000px) { .shell { grid-template-columns: 178px minmax(0, 1fr); } .main-wrap { padding-inline: 18px; } .workspace { grid-template-columns: 225px minmax(0, 1fr); } .case-button { padding-inline: 16px; } .sidebar .brand { flex-wrap: wrap; } .sidebar .brand strong { font-size: .875rem; } .nav-button { gap: 9px; padding-inline: 10px; } .entry-grid { gap: 40px; } .graph-layout { grid-template-columns: 1fr; gap: 20px; } .topbar { padding-block: 15px; flex-wrap: wrap; gap: 10px; } } /* 平板横屏减少拥挤并让顶栏自然换行。 */
+@media (max-width: 780px) { .shell { display: block; } .sidebar { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px 20px 12px; gap: 16px; } .sidebar .brand { flex-wrap: nowrap; } .sidebar nav { display: flex; gap: 6px; overflow-x: auto; } .nav-button { width: auto; white-space: nowrap; min-height: 44px; } .sidebar-note { display: none; } .main-wrap { padding-inline: 20px; } .workspace { grid-template-columns: 1fr; min-height: auto; } .case-list { border-right: 0; border-bottom: 1px solid var(--line); } .case-items { display: flex; overflow-x: auto; } .case-button { min-width: 230px; border-right: 1px solid var(--line); border-bottom: 0; padding: 15px 18px; } .case-button[aria-pressed="true"] { background: #eaf3ee; color: var(--accent-dark); } .list-heading { padding: 15px 18px; } .detail { padding: 23px 21px; } .entry-grid { grid-template-columns: 1fr; gap: 30px; padding: 42px 0; } .entry { padding-inline: 22px; } .entry-copy h1 { font-size: 1.9375rem; max-width: 20em; } .entry-proof { margin-top: 22px; } .entry-panel { padding: 24px; max-width: 600px; width: 100%; } .page-heading { padding-block: 23px; } .scope-label { display: none; } .panel { padding: 22px; } } /* 移动端将单据变为横向可选列表，避免详情被挤压。 */
+@media (max-width: 440px) { .sidebar { padding-inline: 14px; } .main-wrap { padding-inline: 14px; } .nav-button { font-size: .875rem; padding-inline: 9px; gap: 7px; } .nav-button .icon { display: none; } .topbar { font-size: .8125rem; } .account { gap: 7px; } .role-select { max-width: 190px; } .detail { padding: 21px 17px; } .detail-top .button { width: 100%; } .meta-grid { gap: 14px; } .mode-banner { align-items: flex-start; } .mode-banner .icon { margin-top: 2px; } .search { flex-wrap: wrap; } .search .field { flex-basis: 100%; } .search .button { width: 100%; } .entry-copy h1 { font-size: 1.75rem; } .entry-panel { padding: 22px 18px; } .panel { padding: 20px 17px; } .step { grid-template-columns: 24px 1fr; } .step-state { grid-column: 2; padding-top: 0; margin-top: -6px; } } /* 小手机保持所有关键动作和文字完整可见。 */
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } } /* 尊重减少动画的系统偏好。 */

@@ -1,0 +1,20 @@
+{
+  "pipeline": {
+    "projectId": "research",
+    "attemptId": "dad57312-0ed3-4611-b35b-028d92f3d759",
+    "requirements": [],
+    "solution": null,
+    "build": null,
+    "note": "本次方案的实现约定；现有Demo仍需逐项验证覆盖，绑定不代表功能或验收已经完成。"
+  },
+  "projectId": "research",
+  "attemptId": "dad57312-0ed3-4611-b35b-028d92f3d759",
+  "modules": [
+    {
+      "id": "research",
+      "title": "报销审核与跨部门协作",
+      "company": "澄岳研究院"
+    }
+  ],
+  "trainingHref": "/group-training?project=research&attemptId=dad57312-0ed3-4611-b35b-028d92f3d759"
+}
