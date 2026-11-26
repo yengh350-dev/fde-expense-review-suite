@@ -1,0 +1,32 @@
+{
+  "verified_commit": "36e7c408173d784ac58582591a0125b10b22c168",
+  "finished_at": "2026-11-26T06:25:53.298656+00:00",
+  "github_blobs_matched": 28,
+  "pricing_recalculation": "PASS",
+  "static_build_files": [
+    "app.js",
+    "index.html",
+    "styles.css"
+  ],
+  "mvp": {
+    "entry_point": "agent/scripts/run_demo.py",
+    "transport": "HTTP on 127.0.0.1; one isolated server process stopped after verification",
+    "served_assets": [
+      "index.html",
+      "app.js",
+      "styles.css"
+    ],
+    "mode": "synthetic_demo",
+    "model_enabled": false,
+    "source_reference_count": 5,
+    "precheck": "READY_FOR_HUMAN_REVIEW",
+    "duplicate_preserved": true,
+    "reviewer_confirmation_read_back": "acknowledge",
+    "observed_state_before": "supplemented",
+    "observed_state_after": "supplemented",
+    "approved": false,
+    "human_required": true,
+    "handoff_eligible": false,
+    "business_write_performed": false
+  }
+}
