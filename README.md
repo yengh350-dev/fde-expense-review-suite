@@ -14,6 +14,10 @@
 
 两套实现保留各自的运行目录与依赖。进入 `case-study/` 可运行 `python3 verify.py`。进入 `agent/` 按其 README 安装依赖并启动本地服务。报价包在仓库根目录执行 `python3 scripts/build_pricing.py --check`。
 
+## 合并后复测
+
+2026 年 11 月 26 日在全新 Python 3.12 环境运行 MVP 后端集成测试，79 项全部通过，0 失败、0 跳过。前端 6 项复测通过，原始需求来源校验通过。复测使用合成数据和本地临时数据库。执行命令、依赖版本、逐项结果和 1 条 Starlette 弃用警告见[后端复测记录](results/agent-backend-rerun.json)。
+
 ## 来源与交付状态
 
 | 目录 | 导入的原始快照 |
