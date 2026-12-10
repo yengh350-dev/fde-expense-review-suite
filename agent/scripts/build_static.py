@@ -8,8 +8,15 @@ def main():  # 定义静态发布准备
     """入参无；出参为构建目录路径；失败时抛错，不生成看似成功的空页面。"""  # 说明构建契约
     destination = ROOT / "dist"  # 使用托管服务支持的构建目录
     destination.mkdir(exist_ok=True)  # 保持构建可重复执行
-    for name in ("index.html", "app.js", "styles.css"):  # 仅打包浏览器必需文件以隔离后端凭据和配置
+    for name in ("app.js", "styles.css"):  # 仅打包浏览器必需文件以隔离后端凭据和配置
         shutil.copyfile(ROOT / "web" / name, destination / name)  # 不将 config.yaml 或数据库发布到静态站点
+    index = (ROOT / "web" / "index.html").read_text(encoding="utf-8")
+    if "<body>" not in index:
+        raise ValueError("静态演示入口缺少 <body> 标签")
+    (destination / "index.html").write_text(
+        index.replace("<body>", '<body data-site-mode="demo">', 1),
+        encoding="utf-8",
+    )
     print(f"静态构建完成：{destination}")  # 输出供用户验证的目录
     return destination  # 返回可复用的构建结果
 

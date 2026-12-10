@@ -1,5 +1,7 @@
 # 澄岳研究院 · 报销审核与跨部门协作
 
+**[打开线上报销审核工作台](https://expense-review-agent-yengh350.yengh350.chatgpt.site/)** · 无需登录，打开即进入合成数据演示。
+
 一个完整的 FDE 合成案例，覆盖业务发现、只读预检查原型、协作智能体 MVP，以及首期实施与运营的报价和 ROI 决策。
 
 | 入口 | 内容 |
@@ -22,11 +24,11 @@
 
 ## 来源与交付状态
 
-| 目录 | 导入的原始快照 |
-| --- | --- |
-| `case-study/` | [fde-expense-collaboration · 5e625bf](https://github.com/yengh350-dev/fde-expense-collaboration/commit/5e625bfdf9c6f8018119a99311f2d1b6f751e6aa) |
-| `agent/` | [expense-review-agent · 1886ed2](https://github.com/yengh350-dev/expense-review-agent/commit/1886ed2f592edf0eff7b8140816ac9b40855f2a4) |
+| 目录 | 源仓库 | 已同步的源提交 |
+| --- | --- | --- |
+| [`case-study/`](case-study/) | `fde-expense-collaboration` | `5e625bfdf9c6f8018119a99311f2d1b6f751e6aa` |
+| [`agent/`](agent/) | `expense-review-agent` | `7cfa561748777717fbfa9fcee127fa8900a64e9d` |
 
-原始提交历史保存在各自源仓库。原许可、第三方材料归属和各阶段验证口径见[案例来源声明](case-study/NOTICE.md)和 [MVP 来源声明](agent/NOTICE.md)。
+原许可、第三方材料归属和各阶段验证口径见[案例来源声明](case-study/NOTICE.md)和 [MVP 来源声明](agent/NOTICE.md)。静态演示部署记录见 [MVP 部署说明](agent/DEPLOYMENT.md)。
 
 案例和演示均使用合成数据。真实数据授权、正式 UAT、预算审批和生产上线仍待客户完成。报价和 ROI 属于训练测算。

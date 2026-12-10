@@ -51,7 +51,7 @@ function emptyState(title, description, compact = false) { // 空态说明继续
 function problem(code, message) { const error = new Error(message); error.code = code; return error; } // 统一保留后端错误码以便排查。
 /** 入参：API 路径、方法与可选 JSON；出参：统一接口 data；失败：抛出可读错误，不切换模拟。 */
 async function request(path, method = "GET", payload = null) { // 真实会话只请求同源 API，防止令牌发往任意地址。
-  if (state.demo) return demoRequest(path, method, payload); const generation = state.generation; // 只有用户显式进入演示才执行浏览器模拟，并将真实请求绑定当前会话代次。
+  if (state.demo) return demoRequest(path, method, payload); const generation = state.generation; // 真实请求绑定当前会话代次。
   const headers = { "Content-Type": "application/json" }; if (state.token) headers.Authorization = "Bearer " + state.token; let response; // 令牌只保存在本页内存。
   try { response = await fetch("/api" + path, { method, headers, body: payload === null ? undefined : JSON.stringify(payload), signal: AbortSignal.timeout(12000), cache: "no-store", credentials: "omit" }); } catch (error) { throw problem("CONNECTION_FAILED", "无法连接 FastAPI 后端，请先在本地启动服务；也可返回入口主动选择合成演示。"); } // 网络失败不能伪装成成功结果。
   let data; try { data = await response.json(); } catch (error) { throw problem("INVALID_RESPONSE", "当前站点未返回 API 结构；静态演示网址不包含 FastAPI 后端。"); } // 非 JSON 响应保持真实失败。
@@ -60,11 +60,16 @@ async function request(path, method = "GET", payload = null) { // 真实会话�
 /** 入参：无；出参：无；失败：无业务异常；清除全部会话派生数据，防止跨模式携带结果。 */
 function resetSession() { state.generation++; state.demo = false; state.token = ""; state.user = null; state.page = "cases"; state.cases = []; state.selected = ""; state.result = null; state.query = ""; state.busy = false; state.requestIds.clear(); state.demoRuns.clear(); state.demoKeys.clear(); state.demoAudit.length = 0; clearTimeout(state.noticeTimer); hideNotice(); } // 登出、会话失效和进入新模式共用同一清理边界。
 /** 入参：无；出参：无；失败：DOM 构造异常由浏览器报告。 */
-function renderEntry() { // 登出和首次打开均回到显式入口。
+function renderEntry() { // 本地站点的首页和退出后的页面共用入口。
   const root = document.getElementById("app"); root.replaceChildren(); const entry = element("main", "entry"); entry.id = "main"; entry.append(brand()); const grid = element("div", "entry-grid"); const copy = element("section", "entry-copy"); copy.append(element("h1", "", "让每一步报销预检查，都有据可查。"), element("p", "", "核对缺项、制度版本与单据状态，把需要判断的地方交给具名审核员。这里演示的是流程与边界，不是自动审批。")); // 首屏用具体任务说明产品。
   const proof = element("div", "entry-proof"); for (const text of ["确定性规则核对，来源与版本逐项保留", "身份与项目先授权，异常即停止建议", "人工确认预检查意见，不审批、不付款"]) { const row = element("p"); row.append(icon("check"), element("span", "", text)); proof.append(row); } copy.append(proof); // 能力清单只表达已经实现的范围。
-  const panel = element("section", "entry-panel"); panel.setAttribute("aria-label", "选择演示或本地服务"); panel.append(element("h2", "", "查看合成数据演示"), element("p", "muted small", "无需账户。运算与记录仅在当前页面内存中运行，未连接 FastAPI，也不具备真实用户权限。"), button("enter-demo", "进入浏览器合成演示", "primary", "login"), element("p", "field-note", "刷新即清除记录，请勿输入真实报销信息。"), element("div", "divider", "或登录本地 FastAPI")); // 用户必须主动选择演示，不自动降级。
-  const form = element("form"); form.id = "login-form"; const username = field("用户名", "username", "text", "例如 reviewer"); username.input.autocomplete = "username"; const password = field("密码", "password", "password", "启动脚本生成的演示密码"); password.input.autocomplete = "current-password"; const submit = button("", "登录本地服务"); submit.type = "submit"; form.append(username.node, password.node, submit); const error = element("p", "form-error"); error.id = "login-error"; error.setAttribute("role", "alert"); form.append(error); panel.append(form); grid.append(copy, panel); entry.append(grid, element("footer", "entry-foot", "报销审核协作智能体 MVP · 仅使用合成训练数据 · 模型调用关闭 · 真实 ERP / SSO / 审批 / 付款尚未接入")); root.append(entry); // 登录密码不会进入日志与浏览器存储。
+  const hostedDemo = document.body.dataset.siteMode === "demo";
+  const panel = element("section", "entry-panel"); panel.setAttribute("aria-label", hostedDemo ? "合成数据演示" : "选择演示或本地服务"); panel.append(element("h2", "", "查看合成数据演示"), element("p", "muted small", "无需账户。运算与记录仅在当前页面内存中运行，未连接 FastAPI，也不具备真实用户权限。"), button("enter-demo", "进入浏览器合成演示", "primary", "login"), element("p", "field-note", "刷新即清除记录，请勿输入真实报销信息。"));
+  if (!hostedDemo) {
+    panel.append(element("div", "divider", "或登录本地 FastAPI"));
+    const form = element("form"); form.id = "login-form"; const username = field("用户名", "username", "text", "例如 reviewer"); username.input.autocomplete = "username"; const password = field("密码", "password", "password", "启动脚本生成的演示密码"); password.input.autocomplete = "current-password"; const submit = button("", "登录本地服务"); submit.type = "submit"; form.append(username.node, password.node, submit); const error = element("p", "form-error"); error.id = "login-error"; error.setAttribute("role", "alert"); form.append(error); panel.append(form); // 登录表单只在本地入口显示。
+  }
+  grid.append(copy, panel); entry.append(grid, element("footer", "entry-foot", "报销审核协作智能体 MVP · 仅使用合成训练数据 · 模型调用关闭 · 真实 ERP / SSO / 审批 / 付款尚未接入")); root.append(entry);
 } // 入口渲染结束。
 /** 入参：标签、名称、类型和占位；出参：标签容器和输入；失败：无业务异常。 */
 function field(label, name, type = "text", placeholder = "") { // 每个输入具有可读的持久标签。
@@ -158,10 +163,17 @@ function stopDemo(result, code, detail, owner) { result.code = code; result.expl
 async function demoAudit(action, runId, code) { // 主体使用单向摘要，且明确不具有正式审计证明力。
   const input = new TextEncoder().encode("browser-synthetic|" + state.user.subject); const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", input)); let hash = ""; for (const byte of digest) hash += byte.toString(16).padStart(2, "0"); state.demoAudit.push({ at: new Date().toISOString(), actor_hash: hash, action, run_id: runId, code }); if (state.demoAudit.length > 500) state.demoAudit.shift(); // 不记录原始身份、意见备注或敏感输入。
 } // 模拟审计记录结束。
+/** 启动新的浏览器演示会话，加载默认审核员工作台。 */
+async function enterDemo() {
+  resetSession();
+  state.demo = true;
+  state.user = { ...roles.reviewer, username: "reviewer", role: "reviewer" };
+  await loadPage();
+}
 /** 入参：点击事件；出参：Promise<void>；失败：显示可读原因并恢复按钮。 */
 async function handleClick(event) { // 统一事件委托，减少重复绑定和隐式操作。
   const target = event.target.closest("[data-action]"); if (!target || target.disabled) return; const action = target.dataset.action; if (!action || state.busy) return; // 忽略无动作、禁用控件及正在提交时的身份切换。
-  try { if (action === "enter-demo") { resetSession(); state.demo = true; state.user = { ...roles.reviewer, username: "reviewer", role: "reviewer" }; await loadPage(); } else if (action === "logout") { resetSession(); renderEntry(); } else if (action === "navigate") { if (state.busy) return; state.page = target.dataset.page; await loadPage(); document.getElementById("main")?.focus(); } else if (action === "select-case") { if (state.busy) return; state.selected = target.dataset.caseId; state.result = null; renderCases(document.getElementById("main")); } else if (action === "refresh") await loadPage(); else if (action === "run" || action === "new-run") await runPrecheck(action === "new-run"); } catch (error) { notify(error.message || "操作未完成，请重试。", true); } // 任何异常都不触发自动演示降级。
+  try { if (action === "enter-demo") await enterDemo(); else if (action === "logout") { resetSession(); renderEntry(); } else if (action === "navigate") { if (state.busy) return; state.page = target.dataset.page; await loadPage(); document.getElementById("main")?.focus(); } else if (action === "select-case") { if (state.busy) return; state.selected = target.dataset.caseId; state.result = null; renderCases(document.getElementById("main")); } else if (action === "refresh") await loadPage(); else if (action === "run" || action === "new-run") await runPrecheck(action === "new-run"); } catch (error) { notify(error.message || "操作未完成，请重试。", true); } // 任何异常都不触发自动演示降级。
 } // 点击分发结束。
 /** 入参：是否明确新建一轮；出参：Promise<void>；失败：保留原键用于网络重试，不更改安全边界。 */
 async function runPrecheck(newRound = false) { // 同一身份同一单据使用稳定幂等键。
@@ -176,8 +188,15 @@ async function handleSubmit(event) { // 所有表单都阻止默认导航，保�
 async function handleChange(event) { // 演示身份切换不能影响真实会话。
   if (event.target.id !== "demo-role" || !state.demo) return; if (state.busy) { event.target.value = state.user.role; notify("当前操作尚未完成，请稍后切换身份。"); return; } const role = event.target.value; if (!roles[role]) return; state.user = { ...roles[role], username: role, role }; state.result = null; state.selected = ""; await loadPage(); // 身份变化后丢弃受保护详情，再根据新身份重取可见内容。
 } // 演示角色变更结束。
-/** 入参：无；出参：无；失败：浏览器不支持必要能力时显示明确说明。 */
-function initialize() { // 页面启动不读取浏览器持久化会话，也不自动连接模型。
-  document.addEventListener("click", handleClick); document.addEventListener("submit", handleSubmit); document.addEventListener("change", handleChange); renderEntry(); // 所有事件绑定只执行一次。
+/** 页面启动时，静态部署直达演示，本地 FastAPI 显示登录入口。 */
+async function initialize() {
+  document.addEventListener("click", handleClick);
+  document.addEventListener("submit", handleSubmit);
+  document.addEventListener("change", handleChange);
+  if (document.body.dataset.siteMode === "demo") {
+    await enterDemo();
+  } else {
+    renderEntry();
+  }
 } // 初始化结束。
-document.addEventListener("DOMContentLoaded", initialize); // DOM 完成后显示明确的演示和登录入口。
+document.addEventListener("DOMContentLoaded", initialize);

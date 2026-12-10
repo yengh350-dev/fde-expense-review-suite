@@ -1,12 +1,12 @@
 # 报销审核协作智能体
 
+**[打开线上报销审核工作台](https://expense-review-agent-yengh350.yengh350.chatgpt.site)** · 无需登录，打开即进入合成数据演示。
+
 面向报销审核与跨部门协作的合成数据 MVP：可追踪预检查、制度依据检索、条款关系、人工意见确认和脱敏审计。
 
 **线上仅部署浏览器合成演示前端；FastAPI 后端本地运行。** 所有结果均不审批、不付款、不写 ERP，知识解释使用规则模板，未调用大模型。
 
-已发布公开演示（无需 ChatGPT 登录）：[报销审核协作智能体](https://expense-review-agent-yengh350.yengh350.chatgpt.site)，平台返回 succeeded。选择“进入浏览器合成演示”即可体验，实际部署证据见 results/deployment.json。
-
-GitHub 私有归档：[yengh350-dev/expense-review-agent](https://github.com/yengh350-dev/expense-review-agent)，包含完整源码、项目提示词、分阶段交付说明和验证记录。
+本仓库包含完整源码、项目提示词、分阶段交付说明和验证记录。
 
 - [项目提示词](PROJECT_PROMPT.md)
 - [接口契约](API_CONTRACT.md)
@@ -49,4 +49,4 @@ node --check web/app.js # 检查浏览器脚本语法
 
 `model.enabled` 默认关闭。当前版本没有模型适配器；开启配置会拒绝启动，避免把规则解释误报为模型生成。条款关系是显式来源索引，不宣称已构建生产知识图谱。
 
-静态演示点击“进入浏览器合成演示”后在浏览器内存运行，刷新清除演示记录；演示角色切换不等于真实认证。API 登录失败会明确提示，不会静默切换模拟成功。
+静态演示打开后直接在浏览器内存运行，刷新清除演示记录；演示角色切换不等于真实认证。API 登录失败会明确提示，不会静默切换模拟成功。

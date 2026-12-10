@@ -99,6 +99,23 @@ async function retryAndNewRoundKeys() { // 来源变化可由用户明确新建�
   sandbox.request = captureRequest; await sandbox.runPrecheck(); await sandbox.runPrecheck(); await sandbox.runPrecheck(true); // 首次阻断、网络重试、用户明确新建依次执行。
   assert.equal(payloads[0].request_id, payloads[1].request_id); assert.notEqual(payloads[1].request_id, payloads[2].request_id); assert.equal(evaluate(sandbox, "state.result.code"), "READY_FOR_HUMAN_REVIEW"); assert.equal(evaluate(sandbox, "state.busy"), false); // 新轮能恢复，重试不重复创建。
 } // 幂等恢复测试结束。
+test("静态站点直达审核员演示，本地站点保留登录入口", async () => {
+  for (const siteMode of ["demo", undefined]) {
+    const sandbox = createSandbox();
+    sandbox.document.body = { dataset: { siteMode } };
+    const isDemo = siteMode === "demo";
+    let entryShown = false;
+    let pageLoaded = false;
+    sandbox.renderEntry = () => { entryShown = true; };
+    sandbox.loadPage = async () => { pageLoaded = true; };
+    await sandbox.initialize();
+    assert.equal(entryShown, !isDemo);
+    assert.equal(pageLoaded, isDemo);
+    assert.equal(evaluate(sandbox, "state.demo"), isDemo);
+    assert.equal(evaluate(sandbox, "state.user?.role"), isDemo ? "reviewer" : undefined);
+    assert.equal(evaluate(sandbox, "state.token"), "");
+  }
+});
 test("浏览器演示八类规则始终保持人工与只读边界", eightScenarios); // 注册规则测试。
 test("演示权限、幂等、人工意见与知识来源", permissionsAndConfirmation); // 注册角色测试。
 test("401和显式进入演示清除所有旧会话数据", sessionResetAndExplicitDemo); // 注册跨模式清理测试。

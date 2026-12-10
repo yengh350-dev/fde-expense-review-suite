@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./styles.css"> <!-- 加载独立样式，不引入外部依赖。 -->
   <script src="./app.js" defer></script> <!-- 延迟执行独立脚本，避免内联事件。 -->
 </head> <!-- 页面元数据结束。 -->
-<body> <!-- 可见内容开始。 -->
+<body data-site-mode="demo"> <!-- 可见内容开始。 -->
   <a class="skip-link" href="#main">跳到工作区</a> <!-- 支持键盘用户跳过导航。 -->
   <div id="app"></div> <!-- 由脚本使用安全 DOM API 构建工作台。 -->
   <div id="notice" class="notice" role="status" aria-live="polite" hidden></div> <!-- 非阻塞反馈保留读屏提示。 -->
