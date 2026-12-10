@@ -1,6 +1,10 @@
 # 报销审核协作智能体 · 部署与归档
 
-**[打开线上报销审核工作台](https://expense-review-agent-yengh350.yengh350.chatgpt.site)** · 无需登录，打开即进入合成数据演示。
+**[打开线上报销审核工作台](https://expense-review-agent-yengh350.yengh350.chatgpt.site)** · 使用已开通的用户名和密码登录。
+
+2026-12-10 发布第 5 版。支持用户名密码登录、单据和附件、分类规则、审核历史、撤回、报销总览及台账。前端和鉴权 API 运行在 Sites Worker，D1 持久化单据与审计，R2 保存受权限保护的附件。发布来源提交 `ceffc8923c2d8ddc24dc28b5db78d06f6591a2f1`，构建与访问配置见[工作台说明](production/README.md)。
+
+## 历史演示发布
 
 2026-12-10 发布了直达审核员工作台的第 2 版，来源提交为 `aa6394cf6964d78314cb97bac54e1cd96c371e11`。初次部署记录见 results/deployment.json。
 

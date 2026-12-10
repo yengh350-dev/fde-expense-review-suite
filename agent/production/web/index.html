@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1b2440" />
+    <title>报销审核工作台</title>
+    <meta
+      name="description"
+      content="费用报销、票据附件、规则预检与人工审核。"
+    />
+    <link rel="stylesheet" href="/workspace.css" />
+    <script type="module" src="/workspace.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主要内容</a>
+    <div id="app" class="entry">
+      <div class="photo">
+        <img
+          class="photo-image"
+          src="/receipt-review.jpg"
+          alt="财务人员整理票据并核对报销清单"
+        />
+        <div class="photo-caption">
+          <h2>票据有出处，<br />审核有记录。</h2>
+          <ol>
+            <li>提交单据</li>
+            <li>规则预检</li>
+            <li>人工审核</li>
+          </ol>
+        </div>
+      </div>
+      <main id="main" class="signin">
+        <div class="brand" aria-label="报销审核工作台">
+          <span class="brand-mark" aria-hidden="true"></span> 报销审核
+        </div>
+        <div class="signin-body">
+          <h1>报销审核工作台</h1>
+          <p>
+            集中提交费用与票据，按部门和分类处理报销。每笔审核都能查到规则依据和操作记录。
+          </p>
+          <form id="signin-form" class="signin-form" method="post" action="/">
+            <label class="field"
+              >用户名<input
+                name="username"
+                autocomplete="username"
+                maxlength="32"
+                required
+            /></label>
+            <label class="field" id="activation-code" hidden
+              >激活码<input name="code" autocomplete="off" maxlength="32"
+            /></label>
+            <label class="field"
+              >密码<input
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                maxlength="128"
+                required
+            /></label>
+            <button class="button primary signin-button" type="submit">
+              登录
+            </button>
+            <p id="signin-message" class="form-error" role="alert"></p>
+          </form>
+          <div class="signin-links">
+            <button class="text-button" id="switch-signin-mode" type="button">
+              首次使用？激活账号
+            </button>
+            <a href="/signin-with-chatgpt?return_to=%2F" target="_top"
+              >管理员设置</a
+            >
+          </div>
+        </div>
+        <footer>费用报销 · 权限管理 · 审核追踪</footer>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

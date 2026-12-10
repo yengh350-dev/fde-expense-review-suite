@@ -1,20 +1,21 @@
 # 澄岳研究院 · 报销审核与跨部门协作
 
-**[打开线上报销审核工作台](https://expense-review-agent-yengh350.yengh350.chatgpt.site/)** · 无需登录，打开即进入合成数据演示。
+**[打开线上报销审核工作台](https://expense-review-agent-yengh350.yengh350.chatgpt.site/)** · 使用已开通的用户名和密码登录，录入和审核实际单据。
 
-一个完整的 FDE 合成案例，覆盖业务发现、只读预检查原型、协作智能体 MVP，以及首期实施与运营的报价和 ROI 决策。
+项目包含报销审核工作台、FDE 九阶段训练案例及首期实施报价与 ROI 测算。
 
 | 入口 | 内容 |
 | --- | --- |
 | [九阶段案例与证据](case-study/README.md) | 业务基线、36 组访谈、需求追溯、确定性原型、测试、回滚和交接 |
-| [报销审核协作智能体 MVP](agent/README.md) | FastAPI、本地认证与角色授权、预检查、条款依据、人工意见和脱敏审计 |
+| [报销审核工作台](agent/production/README.md) | 登录与部门权限、费用分类、单据附件、规则预检、人工审核和持久化审计 |
+| [历史 MVP](agent/README.md) | 原 FastAPI 合成演示及回归记录 |
 | [企业报价与 ROI 测算](docs/企业报价包/README.md) | 项目一页纸、六项课件练习、正式报价样稿、谈判底线与复算脚本 |
 
 ## 怎样连起来
 
 九阶段案例确定问题和边界。协作智能体把同类需求扩展成可操作的演示，保留原型的业务约束。报价以复用现有 MVP 为前提，估算单项目组的内网交付、数据准备与年服务。当前推荐确定性规则和人工交接，模型选项单独测算。
 
-两套实现保留各自的运行目录与依赖。进入 `case-study/` 可运行 `python3 verify.py`。进入 `agent/` 按其 README 安装依赖并启动本地服务。报价包在仓库根目录执行 `python3 scripts/build_pricing.py --check`。
+在 `agent/production/` 执行 `npm test` 可复查现行工作流。在 `case-study/` 执行 `python3 verify.py` 可复查原型。在仓库根目录执行 `python3 scripts/build_pricing.py --check` 可复算报价。
 
 ## 合并后复测
 
@@ -29,6 +30,6 @@
 | [`case-study/`](case-study/) | `fde-expense-collaboration` | `5e625bfdf9c6f8018119a99311f2d1b6f751e6aa` |
 | [`agent/`](agent/) | `expense-review-agent` | `7cfa561748777717fbfa9fcee127fa8900a64e9d` |
 
-原许可、第三方材料归属和各阶段验证口径见[案例来源声明](case-study/NOTICE.md)和 [MVP 来源声明](agent/NOTICE.md)。静态演示部署记录见 [MVP 部署说明](agent/DEPLOYMENT.md)。
+原许可、第三方材料归属和各阶段验证口径见[案例来源声明](case-study/NOTICE.md)和 [MVP 来源声明](agent/NOTICE.md)。当前和历史发布记录见[部署说明](agent/DEPLOYMENT.md)。
 
-案例和演示均使用合成数据。真实数据授权、正式 UAT、预算审批和生产上线仍待客户完成。报价和 ROI 属于训练测算。
+九阶段案例和报价使用合成训练资料。现行工作台从空库开始，真实数据授权与组织验收由使用方负责。

@@ -1,0 +1,8 @@
+{
+  "name": "expense-review-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/*.test.mjs", "build": "node build.mjs" },
+  "dependencies": { "@noble/hashes": "2.4.0" },
+  "devDependencies": { "esbuild": "0.25.12" }
+}
