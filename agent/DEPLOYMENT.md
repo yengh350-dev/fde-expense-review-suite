@@ -13,12 +13,12 @@
 ## GitHub 归档
 
 - 账户：yengh350-dev。
-- 仓库：[expense-review-agent](https://github.com/yengh350-dev/expense-review-agent)，当前可公开查看。
+- 仓库：[fde-expense-review-suite](../README.md)。原 `expense-review-agent` 的文件和提交历史已并入主仓库。
 - 中文标题：报销审核协作智能体。
 - 中文说明：报销审核与跨部门协作的合成数据 MVP，包含 FastAPI 本地后端、预检查 Harness、可引用知识、人工意见与脱敏审计；线上仅演示前端。
 - README、项目提示词、阶段交付、源码、验证证据及本页演示网址一并归档。
 
-Chrome 本机窗口已恢复连接，确认登录账户为 yengh350-dev；已创建私有仓库并将线上演示地址写入仓库 About 的 Website 字段。此提交将源码、中文说明、提示词和验证证据归档到 main 分支，排除密钥、数据库、虚拟环境及临时目录。
+主仓库的 README 和 About 区域均包含线上演示入口。初次发布时，源码、中文说明、提示词和验证证据曾归档在原仓库的 `main` 分支，归档范围包含演示所需的源码和文档。
 
 没有向原仓库或他人仓库创建 Issue、PR 或写入文件。
 

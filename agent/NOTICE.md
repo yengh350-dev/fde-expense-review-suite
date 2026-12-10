@@ -1,6 +1,6 @@
 # 来源与边界
 
-本项目“报销审核协作智能体”依据用户指定的私有仓库 [fde-expense-collaboration](https://github.com/yengh350-dev/fde-expense-collaboration)，固定提交 `5e625bfdf9c6f8018119a99311f2d1b6f751e6aa` 的业务需求重新实现。
+本项目“报销审核协作智能体”依据原 `fde-expense-collaboration` 仓库中[固定提交的业务需求](https://github.com/yengh350-dev/fde-expense-review-suite/commit/5e625bfdf9c6f8018119a99311f2d1b6f751e6aa)重新实现。该案例现收录于[九阶段案例与证据](../case-study/README.md)。
 
 保留其 MIT 许可和署名 `yengh350-dev`。原始架构、需求定义、方案及 NOTICE 原文归档于 source-reference，来源 Git blob 身份在 PROVENANCE.yaml，可通过 scripts/verify_source.py 核验。
 
