@@ -1,6 +1,8 @@
 # 澄岳研究院 · 报销审核与跨部门协作
 
-**[打开线上报销审核工作台](https://expense-review-agent-yengh350.yengh350.chatgpt.site/)** · 使用已开通的用户名和密码登录，录入和审核实际单据。
+**[报销审核系统 · 在线入口](https://expense-review-agent-yengh350.yengh350.chatgpt.site/)**
+
+任何人都可以打开登录页。使用管理员开通的账号登录后，即可进入工作台。
 
 项目包含报销审核工作台、FDE 九阶段训练案例及首期实施报价与 ROI 测算。
 
