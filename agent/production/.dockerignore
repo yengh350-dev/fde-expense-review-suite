@@ -1,0 +1,6 @@
+.git
+.openai
+.railway
+dist
+node_modules
+tests

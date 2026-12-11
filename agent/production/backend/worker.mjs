@@ -94,6 +94,7 @@ async function readLimited(req, limit) {
 async function user(req, env) {
   const existing = await localUser(req, env);
   if (existing) return existing;
+  demand(!env.PASSWORD_ONLY, 401, "请先登录。");
   // Sites Dispatch terminates sign-in and supplies these identity headers.
   const id = req.headers.get("oai-authenticated-user-id");
   const email = req.headers
@@ -731,7 +732,7 @@ async function api(req, env, url) {
   const [resource, id, action, attachmentId] = path;
   const method = req.method;
   if (resource === "health" && path.length === 1 && method === "GET") {
-    demand(db && env.BUCKET && env.EXPENSE_OWNER_EMAIL, 503, "服务仍在配置。");
+    demand(db && env.BUCKET && (env.PASSWORD_ONLY || env.EXPENSE_OWNER_EMAIL), 503, "服务仍在配置。");
     await one(
       db,
       "SELECT EXISTS(SELECT 1 FROM categories), EXISTS(SELECT 1 FROM local_accounts)",
@@ -771,7 +772,7 @@ async function api(req, env, url) {
     );
   }
   if (resource === "session" && path.length === 1 && method === "GET")
-    return json(actor);
+    return json(env.PASSWORD_ONLY ? { ...actor, signout_path: "/" } : actor);
   if (resource === "categories" && path.length === 1 && method === "GET") {
     return json(
       await rows(

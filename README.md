@@ -2,24 +2,29 @@
 
 **[报销审核系统 · 在线入口](https://expense-review-agent-yengh350.yengh350.chatgpt.site/)**
 
-任何人都可以打开登录页。使用管理员开通的账号登录后，即可进入工作台。
+使用管理员开通的用户名和密码登录。首次使用时，可用管理员提供的一次性激活码设置密码。
 
-项目包含报销审核工作台、FDE 九阶段训练案例及首期实施报价与 ROI 测算。
+## 报销审核工作台
+
+现行系统位于 [`agent/production/`](agent/production/README.md)，支持按部门分配角色、维护费用分类与规则、提交单据和票据、自动预检、人工审核、审计和导出台账。新部署从空白业务数据开始。
+
+系统支持 Sites 托管，也可使用 Node.js 24 或 Docker 独立部署。独立部署将 SQLite 数据库和票据写入持久卷。当前在线入口仍指向已有站点，独立部署版的构建和配置见[工作台说明](agent/production/README.md#独立部署)。
+
+## FDE 案例与交付资料
 
 | 入口 | 内容 |
 | --- | --- |
 | [九阶段案例与证据](case-study/README.md) | 业务基线、36 组访谈、需求追溯、确定性原型、测试、回滚和交接 |
-| [报销审核工作台](agent/production/README.md) | 登录与部门权限、费用分类、单据附件、规则预检、人工审核和持久化审计 |
-| [历史 MVP](agent/README.md) | 原 FastAPI 合成演示及回归记录 |
 | [企业报价与 ROI 测算](docs/企业报价包/README.md) | 项目一页纸、六项课件练习、正式报价样稿、谈判底线与复算脚本 |
+| [历史 MVP 与验收记录](agent/README.md) | 原 FastAPI 合成演示源码、接口契约和复测证据 |
 
 ## 怎样连起来
 
-九阶段案例确定问题和边界。协作智能体把同类需求扩展成可操作的演示，保留原型的业务约束。报价以复用现有 MVP 为前提，估算单项目组的内网交付、数据准备与年服务。当前推荐确定性规则和人工交接，模型选项单独测算。
+九阶段案例记录业务需求、设计和验收过程。独立工作台将其中的报销预检和人工审核落实为可操作的工作流。报价以原 MVP 为基础，估算单项目组的内网交付、数据准备与年服务，模型选项单独测算。
 
-在 `agent/production/` 执行 `npm test` 可复查现行工作流。在 `case-study/` 执行 `python3 verify.py` 可复查原型。在仓库根目录执行 `python3 scripts/build_pricing.py --check` 可复算报价。
+在 `agent/production/` 依次执行 `npm ci`、`npm test` 和 `npm run build` 可验证现行工作流并构建应用。在 `case-study/` 执行 `python3 verify.py` 可复查案例。在仓库根目录执行 `python3 scripts/build_pricing.py --check` 可复算报价。
 
-## 合并后复测
+## 历史 MVP 复测
 
 2026 年 11 月 26 日在全新 Python 3.12 环境运行 MVP 后端集成测试，79 项全部通过，0 失败、0 跳过。前端 6 项复测通过，原始需求来源校验通过。复测使用合成数据和本地临时数据库。执行命令、依赖版本、逐项结果和 1 条 Starlette 弃用警告见[后端复测记录](results/agent-backend-rerun.json)。
 

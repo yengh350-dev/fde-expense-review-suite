@@ -17,3 +17,5 @@ work/
 # 系统和本地托管临时状态
 .DS_Store
 .openai/*.local.json
+# 由 scripts/build_static.py 生成的历史演示产物
+/dist/

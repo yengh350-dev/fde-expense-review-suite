@@ -4,6 +4,8 @@
 
 2026-12-10 发布第 5 版。支持用户名密码登录、单据和附件、分类规则、审核历史、撤回、报销总览及台账。前端和鉴权 API 运行在 Sites Worker，D1 持久化单据与审计，R2 保存受权限保护的附件。发布来源提交 `ceffc8923c2d8ddc24dc28b5db78d06f6591a2f1`，构建与访问配置见[工作台说明](production/README.md)。
 
+仓库同时提供 [Node.js 与 Docker 独立部署](production/README.md#独立部署)。该版本保留现行工作流，使用 SQLite 和持久卷，管理员使用一次性激活码设置密码。
+
 ## 历史演示发布
 
 2026-12-10 发布了直达审核员工作台的第 2 版，来源提交为 `aa6394cf6964d78314cb97bac54e1cd96c371e11`。初次部署记录见 results/deployment.json。

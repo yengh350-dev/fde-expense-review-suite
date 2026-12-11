@@ -353,7 +353,7 @@ function logout() {
   item.onclick = async () => {
     try {
       await api("auth/logout", "POST");
-      location.assign(signoutUrl);
+      location.assign(state.actor.signout_path || signoutUrl);
     } catch (error) {
       toast(error.message, true);
     }
