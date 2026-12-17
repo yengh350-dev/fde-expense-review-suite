@@ -8,7 +8,11 @@
 
 ## 报销审核工作台
 
-现行系统位于 [`agent/production/`](agent/production/README.md)，支持按部门分配角色、维护费用分类与规则、提交单据和票据、自动预检、人工审核、审计和导出台账。新部署从空白业务数据开始。
+现行系统位于 [`agent/production/`](agent/production/README.md)，支持按部门分配角色、维护费用分类与规则、提交单据和票据、自动预检、人工审核、审计和导出台账。独立部署可选用 Ollama 生成复核建议。新部署从空白业务数据开始，想试流程可在 `agent/production/` 执行 `npm ci` 和 `npm run demo`，加载五笔隔离的合成单据。
+
+- [查看查重、风险排序和模型复核说明](agent/production/README.md#票据查重与复核顺序)
+- [查看同课程项目对标记录](docs/课程项目对标与改进.md)
+- [查看 1.1.0 复测和本地模型调用记录](docs/报销工作台复测.md)
 
 ## 系统页面
 

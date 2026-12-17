@@ -819,3 +819,28 @@ small,
 .category-bars meter::-webkit-meter-optimum-value {
   background: var(--accent);
 }
+
+.model-result:not(:empty) {
+  margin-top: 14px;
+}
+.model-result p {
+  margin: 6px 0;
+}
+.model-trace {
+  overflow-wrap: anywhere;
+}
+
+
+.review-evidence summary {
+  margin-top: 8px;
+  cursor: pointer;
+}
+.review-evidence dl {
+  margin: 8px 0 0;
+}
+.review-evidence dt {
+  font-weight: 600;
+}
+.review-evidence dd {
+  margin: 0 0 6px;
+}

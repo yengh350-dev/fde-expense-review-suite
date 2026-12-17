@@ -12,5 +12,6 @@ WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json server.mjs storage.mjs ./
 COPY drizzle ./drizzle
+COPY backend/advisor.mjs ./backend/
 COPY --from=build /app/dist ./dist
 CMD ["node", "server.mjs"]

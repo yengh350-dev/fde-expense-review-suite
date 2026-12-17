@@ -4,9 +4,11 @@ import {
   checks,
   date,
   memberRoles,
+  reviewPriority,
   statuses,
   text,
 } from "./rules.mjs";
+import { similarInvoice } from "./duplicate.mjs";
 import {
   enableOwnerPassword,
   localUser,
@@ -232,13 +234,56 @@ async function evaluate(db, claim, policy) {
     claim.id,
     claim.id,
   );
-  return checks(
-    claim,
-    policy,
-    evidence.count,
-    evidence.invoice_duplicate,
-    evidence.file_duplicate,
+  if (!evidence.invoice_duplicate && !evidence.file_duplicate && claim.invoice_key.length >= 8) {
+    const candidates = await rows(
+      db,
+      `SELECT merchant, invoice_key FROM claims
+      WHERE department = ? AND category_id = ? AND amount_cents = ?
+        AND expense_date BETWEEN date(?, '-2 days') AND date(?, '+2 days')
+        AND id <> ? AND status IN ('pending','approved') AND invoice_key <> ''
+      ORDER BY ABS(julianday(expense_date) - julianday(?)), expense_date DESC, id LIMIT 120`,
+      claim.department, claim.category_id, claim.amount_cents, claim.expense_date, claim.expense_date, claim.id, claim.expense_date,
+    );
+    evidence.similar_duplicate = similarInvoice(claim, candidates);
+  }
+  return checks(claim, policy, evidence);
+}
+
+const currentCategory = (db, claim) =>
+  one(db, "SELECT * FROM categories WHERE id = ?", claim.category_id);
+
+async function liveChecks(db, claim, category) {
+  if (!["draft", "returned", "pending"].includes(claim.status)) return undefined;
+  const policy = claim.status === "pending"
+    ? JSON.parse(claim.policy_json)
+    : category ?? await currentCategory(db, claim);
+  return evaluate(db, claim, policy);
+}
+
+function canRequestAdvice(actor, claim) {
+  if (actor.role === "reviewer") return claim.status === "pending";
+  return actor.role === "employee" &&
+    claim.owner_id === actor.id &&
+    ["draft", "returned", "pending"].includes(claim.status);
+}
+
+async function reviewAdvice(req, env, actor, claim) {
+  demand(canRequestAdvice(actor, claim), 403, "当前角色或单据状态不能生成复核建议。");
+  demand(env.advise, 503, "当前部署未启用模型复核建议。");
+  const { version } = await payload(req);
+  demand(version === claim.version, 409, "单据已变更，请刷新后重试。");
+  const before = await liveChecks(env.DB, claim);
+  const result = await env.advise(before);
+  if (result.error) throw new HttpError(result.status, result.error);
+  const currentActor = await user(req, env);
+  const current = await claimFor(env.DB, currentActor, claim.id);
+  demand(
+    canRequestAdvice(currentActor, current) && current.version === version &&
+      JSON.stringify(await liveChecks(env.DB, current)) === JSON.stringify(before),
+    409,
+    "单据或预检依据已更新，请刷新后重新生成建议。",
   );
+  return json(result);
 }
 
 async function workflow(db, req, actor, claim, action) {
@@ -254,7 +299,7 @@ async function workflow(db, req, actor, claim, action) {
     demand(claim.status === "pending", 409, "只有待审核的单据可以撤回。");
     const updated = await one(
       db,
-      `UPDATE claims SET status='draft', version=version+1, policy_json=NULL, checks_json=NULL,
+      `UPDATE claims SET status='draft', version=version+1, policy_json=NULL, checks_json=NULL, review_rank=0,
       event_action='withdraw',event_actor=?,updated_at=? WHERE id=? AND version=? AND status='pending' RETURNING id,version,status`,
       actor.id,
       timestamp,
@@ -284,11 +329,12 @@ async function workflow(db, req, actor, claim, action) {
     const updated = await one(
       db,
       `UPDATE claims SET status = 'pending', version = version + 1, policy_json = ?,
-      checks_json = ?, event_action = 'submit', event_actor = ?, updated_at = ?
+      checks_json = ?, review_rank = ?, event_action = 'submit', event_actor = ?, updated_at = ?
       WHERE id = ? AND version = ? AND EXISTS (SELECT 1 FROM categories WHERE id = ? AND version = ? AND active = 1)
       RETURNING id, version, status`,
       JSON.stringify(policy),
       JSON.stringify(results),
+      reviewPriority(results),
       actor.id,
       timestamp,
       claim.id,
@@ -321,11 +367,12 @@ async function workflow(db, req, actor, claim, action) {
   );
   const updated = await one(
     db,
-    `UPDATE claims SET status = ?, decision_note = ?, checks_json = ?, version = version + 1,
+    `UPDATE claims SET status = ?, decision_note = ?, checks_json = ?, review_rank = ?, version = version + 1,
     event_action = ?, event_actor = ?, updated_at = ? WHERE id = ? AND version = ? AND status = 'pending' RETURNING id, version, status`,
     decision,
     note,
     JSON.stringify(outcome),
+    reviewPriority(outcome),
     decision,
     actor.id,
     timestamp,
@@ -401,12 +448,12 @@ async function upload(req, env, actor, claim) {
       "该附件已存在、单据状态已变更或已达到 8 份附件上限。",
     );
   } catch (err) {
-    const persisted = await one(
-      env.DB,
-      "SELECT id FROM attachments WHERE id = ?",
-      id,
-    ).catch(() => null);
-    if (!persisted) await env.BUCKET.delete(key).catch(() => {});
+    try {
+      const persisted = await one(env.DB, "SELECT id FROM attachments WHERE id = ?", id);
+      if (!persisted) await env.BUCKET.delete(key);
+    } catch {
+      console.error("expense_attachment_cleanup_pending", { key });
+    }
     throw err;
   }
   return json({ id }, 201);
@@ -443,7 +490,9 @@ async function attachment(req, env, actor, claim, id) {
       ),
     ]);
     demand(result[0].meta.changes === 1, 409, "单据已变更，请刷新。");
-    await env.BUCKET.delete(key).catch(() => {});
+    await env.BUCKET.delete(key).catch(() => {
+      console.error("expense_attachment_cleanup_pending", { key });
+    });
     return json({ id });
   }
   demand(req.method === "GET", 405, "此操作不受支持。");
@@ -661,7 +710,7 @@ function claimFilters(actor, params) {
   };
 }
 
-const listSelect = `SELECT c.id,c.title,c.owner_name,c.department,c.project,c.amount_cents,c.status,c.expense_date,c.updated_at,
+const listSelect = `SELECT c.id,c.title,c.owner_name,c.department,c.project,c.amount_cents,c.status,c.expense_date,c.updated_at,c.review_rank,
   t.name AS category_name,t.group_name FROM claims c JOIN categories t ON t.id=c.category_id`;
 
 function csvValue(value) {
@@ -772,7 +821,7 @@ async function api(req, env, url) {
     );
   }
   if (resource === "session" && path.length === 1 && method === "GET")
-    return json(env.PASSWORD_ONLY ? { ...actor, signout_path: "/" } : actor);
+    return json(env.PASSWORD_ONLY ? { ...actor, signout_path: "/", demo: Boolean(env.DEMO) } : actor);
   if (resource === "categories" && path.length === 1 && method === "GET") {
     return json(
       await rows(
@@ -833,10 +882,14 @@ async function api(req, env, url) {
         Number.parseInt(url.searchParams.get("offset"), 10) || 0,
       ),
     );
+    const prioritize = actor.role === "reviewer" &&
+      url.searchParams.get("status") === "pending" && url.searchParams.get("sort") === "review_priority";
+    const pending = prioritize ? " AND c.status = 'pending'" : "";
+    const rank = prioritize ? "c.review_rank DESC," : "";
     return json(
       await rows(
         db,
-        `${listSelect} WHERE ${condition} ORDER BY c.updated_at DESC,c.id LIMIT 51 OFFSET ?`,
+        `${listSelect} WHERE ${condition}${pending} ORDER BY ${rank}c.updated_at DESC,c.id LIMIT 51 OFFSET ?`,
         ...args,
         offset,
       ),
@@ -870,23 +923,24 @@ async function api(req, env, url) {
       "SELECT id,name,bytes,mime,uploaded_at FROM attachments WHERE claim_id = ? ORDER BY uploaded_at,id",
       id,
     );
-    const policy =
-      claim.status === "pending"
-        ? JSON.parse(claim.policy_json)
-        : await one(
-            db,
-            "SELECT * FROM categories WHERE id = ?",
-            claim.category_id,
-          );
-    const results = ["draft", "returned", "pending"].includes(claim.status)
-      ? await evaluate(db, claim, policy)
-      : undefined;
+    const category = await currentCategory(db, claim);
+    const results = await liveChecks(db, claim, category);
     const history = await rows(
       db,
-      "SELECT at,decision,note,version FROM review_history WHERE claim_id = ? ORDER BY version DESC LIMIT 100",
+      "SELECT at,decision,note,version,policy_json,checks_json FROM review_history WHERE claim_id = ? ORDER BY version DESC LIMIT 100",
       id,
     );
-    return json({ ...claimResult(claim, files, results), history });
+    return json({
+      ...claimResult(claim, files, results),
+      checked_at: now(),
+      current_category: { version: category.version, active: Boolean(category.active) },
+      history: history.map(({ policy_json, checks_json, ...event }) => ({
+        ...event,
+        policy_version: JSON.parse(policy_json).version,
+        checks: JSON.parse(checks_json),
+      })),
+      model_advice: env.advise && canRequestAdvice(actor, claim) ? "available" : "unavailable",
+    });
   }
   if (!action && method === "PUT") {
     editAllowed(claim, actor);
@@ -912,6 +966,8 @@ async function api(req, env, url) {
     method === "POST"
   )
     return workflow(db, req, actor, claim, action);
+  if (path.length === 3 && action === "advice" && method === "POST")
+    return reviewAdvice(req, env, actor, claim);
   if (path.length === 3 && action === "attachments" && method === "POST")
     return upload(req, env, actor, claim);
   if (

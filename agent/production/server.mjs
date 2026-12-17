@@ -3,14 +3,19 @@ import { isIP } from "node:net";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import worker from "./dist/server/index.js";
+import { makeOllamaAdvisor } from "./backend/advisor.mjs";
 import { openStorage } from "./storage.mjs";
 
 // SQLite and receipts must live on persistent storage.
 const directory = process.env.RAILWAY_VOLUME_MOUNT_PATH || process.env.EXPENSE_DATA_DIR;
 if (!directory) throw new Error("Mount a persistent data directory before starting.");
+const advise = makeOllamaAdvisor({
+  model: process.env.EXPENSE_OLLAMA_MODEL,
+  origin: process.env.EXPENSE_OLLAMA_URL || undefined,
+});
 process.umask(0o077);
 const { DB, BUCKET, close } = openStorage(directory, process.env.EXPENSE_OWNER_INVITE_SHA256);
-const env = { DB, BUCKET, PASSWORD_ONLY: true };
+const env = { DB, BUCKET, PASSWORD_ONLY: true, advise, DEMO: process.env.EXPENSE_DEMO === "1" };
 const railway = process.env.RAILWAY_PUBLIC_DOMAIN;
 const port = Number(process.env.PORT || 3000);
 const origin = new URL(process.env.EXPENSE_PUBLIC_ORIGIN ||
@@ -66,7 +71,15 @@ const server = createServer({ requestTimeout: 30000 }, async (incoming, outgoing
   }
 });
 
-server.listen(port, process.env.IP || "0.0.0.0");
-for (const signal of ["SIGINT", "SIGTERM"]) {
-  process.once(signal, () => server.close(close));
-}
+const bind = process.env.IP || "0.0.0.0";
+server.listen(port, bind, () => {
+  console.info(`报销审核工作台已启动 · ${origin}（监听 ${bind}）`);
+  if (advise) console.info("Ollama 复核建议已配置，实际连通性由调用结果确认。");
+});
+let stopping = false;
+const shutdown = () => {
+  if (stopping) return;
+  stopping = true;
+  server.close(close);
+};
+for (const signal of ["SIGINT", "SIGTERM"]) process.once(signal, shutdown);

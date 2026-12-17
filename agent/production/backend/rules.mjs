@@ -53,9 +53,7 @@ export function date(value, label) {
 export function checks(
   claim,
   policy,
-  attachments,
-  duplicateInvoice,
-  duplicateFile,
+  { count: attachments, invoice_duplicate, file_duplicate, similar_duplicate },
   now = new Date(),
 ) {
   const money = (value) => (value / 100).toFixed(2);
@@ -66,7 +64,14 @@ export function checks(
     day: "2-digit",
   }).format(now);
   return [
+    ...(policy.active === 0 ? [{
+      code: "category",
+      rule: "分类状态",
+      level: "block",
+      note: "当前费用分类已停用，请改选启用的分类。",
+    }] : []),
     {
+      code: "receipt",
       rule: "附件完整性",
       level: policy.receipt_required && !attachments ? "block" : "pass",
       note:
@@ -75,6 +80,7 @@ export function checks(
           : `已上传 ${attachments} 份附件。`,
     },
     {
+      code: "date",
       rule: "费用日期",
       level: claim.expense_date > today ? "block" : "pass",
       note:
@@ -83,6 +89,7 @@ export function checks(
           : "费用日期有效。",
     },
     {
+      code: "limit",
       rule: "分类限额",
       level:
         policy.limit_cents !== null && claim.amount_cents > policy.limit_cents
@@ -93,20 +100,28 @@ export function checks(
           ? "该分类未设金额上限。"
           : `申报 ¥${money(claim.amount_cents)}，单笔限额 ¥${money(policy.limit_cents)}。`,
     },
-    {
-      rule: "票据去重",
-      level:
-        duplicateInvoice || duplicateFile
-          ? "warn"
-          : claim.invoice_key || attachments
-            ? "pass"
-            : "info",
-      note:
-        duplicateInvoice || duplicateFile
-          ? "票据编号或附件内容与另一笔已提交记录相同，请人工核对。"
-          : claim.invoice_key || attachments
-            ? "未发现与已提交记录完全相同的票据编号或附件。"
-            : "未填写票据编号或上传附件，无法比对。",
-    },
+    duplicateCheck(claim, attachments, invoice_duplicate, file_duplicate, similar_duplicate),
   ];
+}
+
+function duplicateCheck(claim, attachments, invoiceMatch, fileMatch, similarMatch) {
+  const base = { code: "duplicate", rule: "票据去重" };
+  if (fileMatch) return { ...base, level: "warn", match: "file", note: "附件内容与另一笔已提交记录完全相同，请人工核对原票。" };
+  if (invoiceMatch) return { ...base, level: "warn", match: "invoice", note: "标准化票据号与另一笔已提交记录相同，请人工核对原票。" };
+  if (similarMatch) return {
+    ...base,
+    level: "warn",
+    match: "similar",
+    note: "本部门近期同分类、同金额、同商户的记录有近似票据号，请人工比对原票。",
+  };
+  if (claim.invoice_key || attachments) return { ...base, level: "pass", note: "在当前比对范围内未发现票据重复线索。" };
+  return { ...base, level: "info", note: "未填写票据编号或上传附件，无法比对。" };
+}
+
+export function reviewPriority(checks) {
+  if (checks.some((item) => item.level === "block")) return 4;
+  const warnings = checks.filter((item) => item.level === "warn");
+  if (warnings.length > 1 || warnings.some((item) => ["file", "invoice"].includes(item.match))) return 3;
+  if (warnings.length) return 2;
+  return checks.some((item) => item.level === "info") ? 1 : 0;
 }

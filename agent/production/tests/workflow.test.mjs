@@ -30,6 +30,7 @@ function setup() {
       "utf8",
     ),
   );
+  sqlite.exec(readFileSync(new URL("../drizzle/0002_review_priority.sql", import.meta.url), "utf8"));
   const objects = new Map();
   const env = {
     EXPENSE_OWNER_EMAIL: owner[1],
@@ -102,7 +103,7 @@ function setup() {
       : new Uint8Array(await response.arrayBuffer());
     return { status: response.status, result, headers: response.headers };
   }
-  return { call, objects, sqlite };
+  return { call, env, objects, sqlite };
 }
 
 test("initial workspace is empty and restricts APIs to enrolled identities", async () => {
@@ -321,9 +322,7 @@ test("money is exact and business rules use business-local dates", () => {
   const output = checks(
     { amount_cents: 1001, expense_date: "2026-12-10", invoice_key: "1" },
     policy,
-    0,
-    true,
-    false,
+    { count: 0, invoice_duplicate: true, file_duplicate: false },
     new Date("2026-12-09T16:01:00Z"),
   );
   assert.deepEqual(
@@ -414,4 +413,131 @@ test("owner setup, invitation activation, password sign-in, logout and reset", a
     (await post("auth/login", { username: member.username, password })).status,
     401,
   );
+});
+
+
+test("disabled categories block current drafts and advice cannot override rules or survive stale input", async (t) => {
+  const { call, env, sqlite } = setup();
+  t.after(() => sqlite.close());
+  const send = (route, as, body, method = "POST") =>
+    call(`/api/${route}`, { method, as, body });
+  const read = (route, as) => call(`/api/${route}`, { as });
+  for (const [actor, role] of [[employee, "employee"], [reviewer, "reviewer"]]) {
+    assert.equal((await send("members", owner, {
+      email: actor[1], name: actor[0], role, department: "测试", active: true,
+    })).status, 200);
+  }
+  const policy = {
+    group_name: "测试", name: "交通", limit: "300", receipt_required: false, active: true,
+  };
+  const category = await send("categories", owner, policy);
+  const categoryId = category.result.id;
+  const source = {
+    title: "合成场景", project: "TEST", merchant: "演示", category_id: categoryId,
+    expense_date: "2026-01-01", amount: "328.00", invoice: "TEST-1",
+  };
+  const draft = await send("claims", employee, source);
+  assert.equal(draft.status, 201);
+  const path = `claims/${draft.result.id}`;
+  assert.equal((await read(path, employee)).result.model_advice, "unavailable");
+  assert.equal((await send(`${path}/advice`, employee, { version: 1 })).status, 503);
+
+  await send(`categories/${categoryId}`, owner, { ...policy, active: false, version: 1 });
+  assert.equal((await read(path, employee)).result.checks[0].code, "category");
+  assert.equal((await send(`${path}/submit`, employee, { version: 1 })).status, 422);
+  assert.equal((await send(`${path}/advice`, reviewer, { version: 1 })).status, 404);
+
+  env.advise = async () => ({ status: 503, error: "规则预检仍可使用。" });
+  const providerFailure = await send(`${path}/advice`, employee, { version: 1 });
+  assert.equal(providerFailure.status, 503);
+  assert.match(providerFailure.result.error, /规则预检仍可使用/);
+  env.advise = async (items) => ({ focus: items[0].code });
+  assert.equal((await read(path, employee)).result.model_advice, "available");
+  const blockedAdvice = await send(`${path}/advice`, employee, { version: 1 });
+  assert.equal(blockedAdvice.status, 200);
+  assert.equal(blockedAdvice.result.focus, "category");
+  assert.equal((await read(path, employee)).result.status, "draft");
+
+  env.advise = async () => {
+    assert.equal((await send(`categories/${categoryId}`, owner, { ...policy, version: 2 })).status, 200);
+    return { focus: "category" };
+  };
+  const stale = await send(`${path}/advice`, employee, { version: 1 });
+  assert.equal(stale.status, 409);
+  assert.match(stale.result.error, /预检依据已更新/);
+
+  const submitted = await send(`${path}/submit`, employee, { version: 1 });
+  assert.equal(submitted.status, 200);
+  assert.equal((await send(`categories/${categoryId}`, owner, { ...policy, active: false, version: 3 })).status, 200);
+  env.advise = async () => ({ focus: "limit" });
+  const pending = await read(path, reviewer);
+  assert.equal(pending.result.status, "pending");
+  assert.equal(pending.result.checks.some((item) => item.code === "category"), false);
+  assert.equal((await send(`${path}/advice`, reviewer, { version: 2 })).status, 200);
+  const noReason = await send(`${path}/review`, reviewer, { version: 2, decision: "approved" });
+  assert.equal(noReason.status, 422);
+  const confirmed = await send(`${path}/review`, reviewer, {
+    version: 2, decision: "approved", note: "人工核对合成票据和费用用途",
+  });
+  assert.equal(confirmed.result.status, "approved");
+  assert.equal((await send(`${path}/advice`, reviewer, { version: 3 })).status, 403);
+});
+
+test("scopes the near-match search and keeps priority queue and approved evidence consistent", async (t) => {
+  const { call, sqlite } = setup();
+  t.after(() => sqlite.close());
+  const post = (path, as, body) => call(`/api/${path}`, { method: "POST", as, body });
+  const get = (path, as) => call(`/api/${path}`, { as });
+  for (const [actor, role, department] of [
+    [employee, "employee", "费用测试"], [reviewer, "reviewer", "费用测试"],
+    [other, "employee", "另一部门"],
+  ]) {
+    assert.equal((await post("members", owner, {
+      email: actor[1], name: actor[0], role, department, active: true,
+    })).status, 200);
+  }
+  const { result: category } = await post("categories", owner, {
+    group_name: "测试", name: "交通", receipt_required: false, limit: "300.00", active: true,
+  });
+  const sample = {
+    title: "标准票据", project: "合成演练", merchant: "澄岳交通服务",
+    category_id: category.id, expense_date: "2026-01-01",
+    amount: "120.00", invoice: "INV2026045812",
+  };
+  const stage = async (edited, member = employee) => {
+    const created = await post("claims", member, { ...sample, ...edited });
+    assert.equal(created.status, 201);
+    const path = `claims/${created.result.id}`;
+    const submitted = await post(`${path}/submit`, member, { version: 1 });
+    assert.equal(submitted.status, 200);
+    return path;
+  };
+  const original = await stage({});
+  const crossDept = await stage({ invoice: "INV2026045821" }, other);
+  const farDate = await stage({ invoice: "INV2026045819", expense_date: "2026-01-05" });
+  const otherAmount = await stage({ invoice: "INV2026045817", amount: "125.00" });
+  const nearby = await stage({ title: "票据号相近", invoice: "INV2026045218" });
+  const near2 = await stage({ title: "存在一次换位", invoice: "INV2026045182" });
+  assert.equal((await get(crossDept, other)).result.review_rank, 0);
+  assert.equal((await get(farDate, employee)).result.review_rank, 0);
+  assert.equal((await get(otherAmount, employee)).result.review_rank, 0);
+  const exact = await stage({ title: "原票据号重复" });
+  assert.equal((await get(exact, employee)).result.review_rank, 3);
+  assert.equal((await get(nearby, employee)).result.review_rank, 0);
+  const risk = await get(near2, reviewer);
+  assert.equal(risk.result.review_rank, 2);
+  const duplicate = risk.result.checks.find((check) => check.code === "duplicate");
+  assert.equal(duplicate.match, "similar");
+  assert.doesNotMatch(duplicate.note, /INV2026|费用测试/);
+
+  const ranked = await get("claims?status=pending&sort=review_priority", reviewer);
+  assert.deepEqual(ranked.result.map(({ review_rank }) => review_rank), [3, 2, 0, 0, 0, 0]);
+  assert.equal((await post(`${near2}/review`, reviewer, { version: 2, decision: "approved" })).status, 422);
+  assert.equal((await post(`${near2}/review`, reviewer, {
+    version: 2, decision: "approved", note: "已查看合成原票",
+  })).status, 200);
+  const signed = await get(near2, employee);
+  assert.equal(signed.result.history[0].policy_version, 1);
+  assert.equal(signed.result.history[0].checks.find((check) => check.code === "duplicate").match, "similar");
+  assert.equal((await get(original, employee)).result.review_rank, 0);
 });

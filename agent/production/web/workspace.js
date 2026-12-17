@@ -11,6 +11,7 @@ const state = {
   to: "",
   overviewFrom: "",
   overviewTo: "",
+  queueSort: "review_priority",
 };
 const statuses = {
   draft: "草稿",
@@ -133,6 +134,11 @@ function empty(title, info, action) {
 }
 function badge(value) {
   return el("span", { class: `status ${value}` }, statuses[value] || "—");
+}
+function riskBadge(rank) {
+  const labels = ["常规", "依据待补", "需复核", "优先复核", "需补正"];
+  const levels = ["pass", "info", "warn", "warn", "block"];
+  return el("span", { class: `status ${levels[rank] || "info"}` }, labels[rank] || "待核实");
 }
 function link(url, label, attrs = {}) {
   return el("a", { href: url, ...attrs }, label);
@@ -329,7 +335,7 @@ function shell() {
     el(
       "div",
       { class: "topline" },
-      el("span", {}, "费用管理 / 工作台"),
+      el("span", {}, state.actor.demo ? "本机合成演练 / 报销工作台" : "费用管理 / 工作台"),
       el("span", { class: "mobile-person" }, logout()),
     ),
   );
@@ -507,9 +513,34 @@ async function downloadLedger(params) {
     const data = await response.json();
     throw new Error(data.error || "台账导出失败。");
   }
-  const url = URL.createObjectURL(await response.blob());
-  link(url, "下载台账", { download: "expense-ledger.csv" }).click();
+  downloadBlob(await response.blob(), "expense-ledger.csv");
+}
+function downloadBlob(data, filename) {
+  const url = URL.createObjectURL(data);
+  link(url, "下载文件", { download: filename }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exportEvidence(item) {
+  const record = {
+    schema: 1,
+    exported_at: new Date().toISOString(),
+    checked_at: item.checked_at,
+    claim: {
+      id: item.id,
+      version: item.version,
+      status: item.status,
+      amount_cents: item.amount_cents,
+      currency: "CNY",
+      expense_date: item.expense_date,
+    },
+    submitted_policy: item.policy,
+    current_category: item.current_category,
+    checks: item.checks,
+    review_history: item.history,
+  };
+  downloadBlob(new Blob([JSON.stringify(record, null, 2) + "\n"], {
+    type: "application/json",
+  }), `expense-evidence-${short(item.id)}.json`);
 }
 function groupedCategories(list, includeAll = false) {
   const groups = new Map();
@@ -523,6 +554,7 @@ function groupedCategories(list, includeAll = false) {
   ];
 }
 async function claims() {
+  const reviewQueue = state.actor.role === "reviewer" && state.filter === "pending";
   const params = new URLSearchParams({
     status: state.filter,
     q: state.query,
@@ -530,6 +562,7 @@ async function claims() {
     from: state.from,
     to: state.to,
     offset: state.offset,
+    sort: reviewQueue ? state.queueSort : "",
   });
   const [records, list] = await Promise.all([
     api(`claims?${params}`),
@@ -585,6 +618,11 @@ async function claims() {
     }),
     field("费用日期从", "from", { type: "date", value: state.from }),
     field("到", "to", { type: "date", value: state.to }),
+    ...(reviewQueue ? [field("待办排序", "sort", {
+      tag: "select",
+      value: state.queueSort,
+      children: [option("review_priority", "风险优先"), option("recent", "最近更新")],
+    })] : []),
     el("button", { type: "submit", class: "button" }, "筛选"),
   );
   filter.onsubmit = (event) => {
@@ -594,12 +632,13 @@ async function claims() {
     state.category = data.get("category");
     state.from = data.get("from");
     state.to = data.get("to");
+    if (reviewQueue) state.queueSort = data.get("sort");
     state.offset = 0;
     go("claims");
   };
   const grid = records.length
     ? table(
-        ["报销单", "分类与项目", "金额", "费用日期", "状态"],
+        ["报销单", "分类与项目", "金额", "费用日期", "状态", ...(reviewQueue ? ["提交时风险"] : [])],
         records.slice(0, 50).map((item) => {
           const open = el(
             "button",
@@ -613,6 +652,7 @@ async function claims() {
             el("span", { class: "money" }, money(item.amount_cents)),
             item.expense_date,
             badge(item.status),
+            ...(reviewQueue ? [riskBadge(item.review_rank)] : []),
           ];
         }),
       )
@@ -670,7 +710,9 @@ async function claims() {
   return [
     heading(
       title,
-      "按状态、费用分类和项目查找单据，打开查看票据和预检结果。",
+      reviewQueue
+        ? "按提交时风险安排复核顺序。打开单据可查看最新预检依据。"
+        : "按状态、费用分类和项目查找单据，打开查看票据和预检结果。",
       el(
         "div",
         { class: "row-actions" },
@@ -767,6 +809,47 @@ async function claimEditor(claim) {
     panel(edit),
   ];
 }
+function modelPanel(item) {
+  const status = el("div", { role: "status", class: "model-result" });
+  const generate = button("生成复核建议", async (event) => {
+    const trigger = event.currentTarget;
+    trigger.disabled = true;
+    status.textContent = "正在调用模型…";
+    try {
+      const result = await api(`claims/${item.id}/advice`, "POST", {
+        version: item.version,
+      });
+      status.replaceChildren(
+        el("strong", {}, result.rule),
+        el("p", {}, result.evidence),
+        el("p", {}, result.action),
+        el(
+          "p",
+          { class: "small model-trace" },
+          `${result.provider} · ${result.model} · ${(result.duration_ms / 1000).toFixed(2)} 秒`,
+          el("br"),
+          `时间 ${timestamp(result.started_at)} · 调用编号 ${result.request_id}`,
+          ...(result.eval_count === null ? [] : [el("br"), `模型输出 ${result.eval_count} 个词元`]),
+        ),
+      );
+    } catch (error) {
+      const message = el("p", { class: "form-error", role: "alert" }, error.message);
+      status.replaceChildren(message);
+      if (error.status === 409 || error.status === 404) {
+        status.append(button("刷新单据", () => go("detail", item.id)));
+      }
+    } finally {
+      trigger.disabled = false;
+    }
+  });
+  return panel(
+    el("h2", {}, "模型复核建议"),
+    el("p", { class: "small" }, "模型依据预检项目与等级安排核对顺序。审核决定由审核员作出。"),
+    el("div", { class: "form-actions" }, generate),
+    status,
+  );
+}
+
 async function detail(id) {
   const item = await api(`claims/${id}`);
   const canEdit =
@@ -855,6 +938,13 @@ async function detail(id) {
   );
   const result = panel(
     el("h2", {}, "规则预检"),
+    ...(item.policy && item.policy.version !== item.current_category.version
+      ? [el(
+          "p",
+          { class: "notice" },
+          `分类已更新至版本 ${item.current_category.version}（${item.current_category.active ? "启用" : "停用"}）。此轮审核依据提交时版本 ${item.policy.version}。`,
+        )]
+      : []),
     ...(item.policy
       ? [
           el(
@@ -948,6 +1038,16 @@ async function detail(id) {
                 {},
                 el("strong", {}, statuses[event.decision]),
                 el("p", {}, event.note || "未填写备注"),
+                el(
+                  "details",
+                  { class: "review-evidence" },
+                  el("summary", {}, `查看当时依据 · 规则版本 ${event.policy_version ?? "未记录"}`),
+                  el("dl", {},
+                    event.checks.map(({ rule, note }) =>
+                      el("div", {}, el("dt", {}, rule), el("dd", {}, note)),
+                    ),
+                  ),
+                ),
               ),
               el(
                 "time",
@@ -963,6 +1063,7 @@ async function detail(id) {
     "div",
     { class: "sections" },
     result,
+    ...(item.model_advice === "available" ? [modelPanel(item)] : []),
     ...(decision ? [decision] : []),
     ...(history ? [history] : []),
   );
@@ -977,6 +1078,7 @@ async function detail(id) {
         "div",
         { class: "row-actions" },
         button("返回列表", () => go("claims")),
+        button("导出复核依据", () => exportEvidence(item)),
         ...(canEdit ? [button("编辑单据", () => go("edit", id))] : []),
         ...(canWithdraw
           ? [
